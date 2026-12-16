@@ -14,6 +14,9 @@ Veli: "Kırmızı yer Türkiye, biz buradayız!"
 Uçak kalkınca herkes kollarını kanat gibi açar.
 Veli: "Tam 2.834 km! Uçakla 4 saat."
 Veli: "Sarı yer İngiltere. Etrafı deniz, bir ada!"
+Londra'da yıldız parlar, Big Ben, dönme dolap ve otobüs çıkar:
+Veli: "Bizim başkentimiz Ankara, İngiltere'nin başkenti Londra!"
+Herkes: "London!" (landın)
 
 ━━━━━━━━━━━━━━━━━━
 2. BAYRAK

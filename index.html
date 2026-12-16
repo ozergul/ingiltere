@@ -42,6 +42,9 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
 .mapbtn.replay{width:5cqw;left:1.6cqw;top:1.6cqw;visibility:hidden}
 .wflag{position:absolute;filter:drop-shadow(0 1cqw .8cqw rgba(0,0,0,.25))}
 .wflag i{position:absolute;top:0;height:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 300' preserveAspectRatio='none'%3E%3Crect width='500' height='300' fill='white'/%3E%3Crect y='120' width='500' height='60' fill='%23CE1124'/%3E%3Crect x='220' width='60' height='300' fill='%23CE1124'/%3E%3C/svg%3E");background-repeat:no-repeat}
+.ldn{position:absolute;width:0;height:0;pointer-events:none;z-index:4}
+.lstar{position:absolute;left:-3cqw;top:-3cqw;width:6cqw;height:6cqw;display:grid;place-items:center;font-size:6cqw;line-height:1;color:#FFD23F;text-shadow:0 0 1.2cqw #fff,0 0 2.5cqw #FFD23F;-webkit-text-stroke:.25cqw #B98500}
+.lic{position:absolute;height:auto;filter:drop-shadow(0 .5cqw .4cqw rgba(0,0,0,.35))}
 .pin{position:absolute;width:7cqw;opacity:0;pointer-events:none}
 .pin .pflag{width:100%;margin-left:45%;filter:drop-shadow(0 .3cqw .3cqw rgba(0,0,0,.3))}
 .pin .pflag svg{width:100%;display:block}
@@ -146,6 +149,10 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
   <svg class="scene" viewBox="0 0 1600 900"><line id="route" stroke="#fff" stroke-width="7" stroke-dasharray="18 14" stroke-linecap="round" opacity="0"/></svg>
   <div class="pin" id="pinTR"><div class="pflag"><svg viewBox="0 0 300 200"><rect width="300" height="200" rx="10" fill="#E30A17"/><circle cx="112" cy="100" r="50" fill="#fff"/><circle cx="125" cy="100" r="40" fill="#E30A17"/><polygon points="151.0,100.0 172.2,93.3 172.2,71.7 185.3,89.9 206.7,83.3 193.5,100.0 206.7,116.7 185.3,110.1 172.2,128.3 172.2,106.7" fill="#fff"/></svg></div><i></i></div>
   <div class="pin" id="pinEN"><div class="pflag"><svg viewBox="0 0 300 200"><rect width="300" height="200" rx="10" fill="#fff" stroke="#ddd" stroke-width="4"/><rect y="80" width="300" height="40" fill="#CE1124"/><rect x="130" width="40" height="200" fill="#CE1124"/></svg></div><i></i></div>
+  <div class="ldn"><div class="lstar">★</div>
+    <img class="lic l1" src="canva/bigben.png" alt="" style="width:5.5cqw;left:-16cqw;bottom:5cqw">
+    <img class="lic l2" src="canva/londoneye.png" alt="" style="width:11cqw;left:-8cqw;bottom:13cqw">
+    <img class="lic l3" src="canva/bus.png" alt="" style="width:11cqw;left:5cqw;bottom:5cqw"></div>
   <img class="mplane" src="canva/plane.png" alt="">
   <div class="km">✈️ <b>0</b> km</div>
   <div class="intro">
@@ -425,7 +432,8 @@ const NOTES=[
   "Harita Avrupa'ya yaklaşır, uçak Ankara'dan kalkar: “Haydi uçalım!” Çocuklar oturdukları yerden kollarını kanat gibi açsın.",
   "<b>Veli:</b> “Kuş uçuşu tam 2.834 kilometre! Uçakla yaklaşık 4 saat sürüyor.” Sayaç uçakla birlikte sayar.",
   "İngiltere bayrağı düşünce harita İngiltere'ye yaklaşır: “Sarı yer İngiltere! İngiltere bir adanın üstünde, etrafı deniz.”",
-  "Bayrağı gösterin: “İngiltere'nin bayrağı: beyaz üstüne kırmızı bir artı.” Çocuklar havada parmaklarıyla artı çizsin."]},
+  "Bayrağı gösterin: “İngiltere'nin bayrağı: beyaz üstüne kırmızı bir artı.” Çocuklar havada parmaklarıyla artı çizsin.",
+  "Londra'da yıldız parlayınca: “Bizim başkentimiz Ankara, İngiltere'nin başkenti Londra! Başkent, ülkenin en önemli şehri.” Herkes “London!” (landın) desin."]},
  {t:"2. İngiltere'nin bayrağı",l:[
   "<b>Veli:</b> “Bakın, bu İngiltere'nin bayrağı! Rüzgârda dalgalanıyor.”",
   "“Hangi renkler var?” Çocuklar söylesin: <b>beyaz</b> ve <b>kırmızı</b>. “Beyazın üstünde kocaman kırmızı bir artı var.”",
@@ -628,7 +636,7 @@ const ENTER={
    if(!tw.querySelector('span'))tw.innerHTML=[...tw.textContent].map(c=>`<span>${c}</span>`).join('');
    const pulse=gsap.fromTo(R(s,'.en'),{fill:'#FFC93C'},{fill:'#FFF0B0',duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut',paused:true});
    const reset=()=>{Object.assign(C,WORLD);apply();fly.v=0;kmB.textContent='0';pulse.pause(0);
-     gsap.set([pl,line,km,pTR,pEN],{opacity:0});gsap.set(bReplay,{autoAlpha:0})};
+     gsap.set([pl,line,km,pTR,pEN],{opacity:0});gsap.set(R(s,'.ldn'),{autoAlpha:0});gsap.killTweensOf(RA(s,'.lstar,.lic'));gsap.set(bReplay,{autoAlpha:0})};
    gsap.set([pTR,pEN],{xPercent:-45,yPercent:-100});reset();
    gsap.fromTo(R(s,'.introbg'),{scale:1},{scale:1.12,duration:24,ease:'none'});
    gsap.fromTo(R(s,'.tflag'),{y:-cq(8),opacity:0,rotation:-20},{y:0,opacity:1,rotation:0,duration:.9,ease:'back.out(2)',delay:.2});
@@ -653,7 +661,13 @@ const ENTER={
     .to(pl,{opacity:0,duration:.5},9.6)
     .to([line,R(s,'.km')],{opacity:0,duration:.6},10.6)
     .call(()=>pulse.play(),null,9)
-    .add(zoom(EU,EN,2.6),10.6);
+    .add(zoom(EU,EN,2.6),10.6)
+    .call(()=>{const L=R(s,'.ldn'),[x,y]=scr(M.london);L.style.left=x/16+'%';L.style.top=(y/9)+'%';gsap.set(L,{autoAlpha:1});
+      gsap.fromTo(R(s,'.lstar'),{scale:0,rotation:-180},{scale:1,rotation:0,duration:.8,ease:'back.out(2)'});
+      gsap.to(R(s,'.lstar'),{scale:1.15,duration:.7,yoyo:true,repeat:-1,ease:'sine.inOut',delay:.8});
+      RA(s,'.lic').forEach((ic,i)=>{gsap.fromTo(ic,{y:cq(6),scale:0,opacity:0},{y:0,scale:1,opacity:1,duration:.7,ease:'back.out(2.2)',delay:.6+i*.35});
+        gsap.to(ic,{y:-cq(.8),duration:.5,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.4+i*.35})});
+      confetti(90,x/1600,y/900)},null,13.3);
    // Başlat: buton ya da ileri tuşu. Yenile: animasyonu baştan oynatır.
    s._start=()=>{if(tl.progress()>0||s._started)return;s._started=true;reset();
      gsap.to(RA(s,'.tword span'),{y:-cq(40),opacity:0,rotation:()=>gsap.utils.random(-40,40),duration:.6,ease:'power2.in',stagger:.04,overwrite:true});

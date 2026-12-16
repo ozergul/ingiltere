@@ -113,10 +113,8 @@ Herkes oyuncu gibi eğilip selam verir, alkış: "Bravo!"
 ━━━━━━━━━━━━━━━━━━
 12. MANŞ TÜNELİ
 ━━━━━━━━━━━━━━━━━━
-Harita denize yaklaşır, bayraklar düşer, sayaç sayar.
 Veli: "İngiltere bir ada. Ama denizin altında kocaman bir tünel var: Manş Tüneli!"
-Veli: "Bu taraf İngiltere, bu taraf Fransa. Tünel 50 km! 38 km'si denizin altında!"
-Herkes kollarını uzatıp tren olur: "Vınnn!"
+Veli: "Bu taraf İngiltere, bu taraf Fransa. Tünel tam 50 km!"
 
 ━━━━━━━━━━━━━━━━━━
 13-18. SORULAR

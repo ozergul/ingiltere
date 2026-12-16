@@ -75,10 +75,8 @@ const NOTES=[
   "<b>Globe — Veli:</b> “Yazdığı oyunlar bu yuvarlak tiyatroda oynanıyor. Adı Globe (glob). Hâlâ Londra'da!”",
   "<b>Oyun:</b> Herkes oturduğu yerden oyuncu gibi eğilip selam versin, sonra hep birlikte alkış: <b>“Bravo!”</b>"]},
  {t:"12. Manş Tüneli",l:[
-  "<b>Akış:</b> Harita İngiltere'den denize yakınlaşır, bayraklar düşer, tren sesiyle çizgi çizilirken sayaç 50 km'ye kadar sayar, sonra mavi sayaç 38 km'yi gösterir.",
-  "<b>Veli:</b> “İngiltere bir ada, etrafı deniz. Ama denizin altında kocaman bir tünel var: Manş Tüneli! Bu taraf İngiltere, bu taraf Fransa.” Bayrakları gösterin.",
-  "Sayaç sayarken: “Tünel tam 50 kilometre! Bunun 38 kilometresi denizin altında!” Herkes kollarını uzatıp tren olsun: <b>“Vınnn!”</b>",
-  "Bilgi: 1994'te açıldı. Tren denizin altından yaklaşık 20 dakikada geçer."]},
+  "<b>Akış:</b> Harita İngiltere'den denize yakınlaşır, bayraklar düşer, iki ülke arasına çizgi çizilirken sayaç 50 km'ye kadar sayar.",
+  "<b>Veli:</b> “İngiltere bir ada, etrafı deniz. Ama denizin altında kocaman bir tünel var: Manş Tüneli! Bu taraf İngiltere, bu taraf Fransa. Tünel tam 50 kilometre!”"]},
  {t:"13. Hangisi? Otobüsün rengi",l:[
   "<b>Veli:</b> “İngiltere'nin meşhur iki katlı otobüsleri hangi renkti? Mavi mi, kırmızı mı, turuncu mu?” Çocuklar parmakla göstersin ve rengi söylesin.",
   "<b>İleri tuşu:</b> doğru resim (kırmızı otobüs) büyür, konfeti patlar. Hep birlikte <b>“Red bus!”</b> (red bas)."]},

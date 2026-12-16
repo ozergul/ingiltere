@@ -71,7 +71,7 @@ function loop(){const W=cv.clientWidth,H=cv.clientHeight;cx.clearRect(0,0,W,H);p
 
 
 /* ---- ses: kabuğa iletilir (tek başına açıldıysa sayfa kendisi çalar) ---- */
-const SES_DOSYA={bigben:'bigben',ship:'gemi',rain:'yagmur',goal:'gol',bus:'otobus',plane:'ucak',clap:'alkis',whistle:'duduk',train:'tren'};
+const SES_DOSYA={bigben:'bigben',ship:'gemi',rain:'yagmur',goal:'gol',bus:'otobus',plane:'ucak',clap:'alkis',whistle:'duduk'};
 const yerel=[];
 function sesCal(ad,o={}){assert(ad in SES_DOSYA,'bilinmeyen ses: '+ad);
   if(KABUKLU)return post({t:'ses',ad,o});
@@ -81,7 +81,7 @@ function sesDur(){if(KABUKLU)return post({t:'sesDur'});yerel.splice(0).forEach(a
 const snd={alive:()=>true,play:sesCal,stopAll:sesDur,
   bong:()=>sesCal('bigben'),boat:()=>sesCal('ship',{vol:.7}),horn:()=>sesCal('bus'),jet:()=>sesCal('plane',{vol:.6}),
   rainLoop:()=>sesCal('rain',{loop:true,fadeIn:1}),cheer:()=>sesCal('goal'),whistle:()=>sesCal('whistle',{vol:.6}),clap:()=>sesCal('clap',{vol:.7}),
-  train:()=>sesCal('train',{vol:.7}),
+  
   ding(){},chime(){},fanfare(){},firework(){},kick(){},clink(){},pop(){}};
 
 /* ---- sahne temel sınıfı: sayfa açılınca onEnter, kabuk adım gönderince onStep(k) ---- */

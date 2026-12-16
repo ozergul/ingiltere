@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/ortak.css">
+<title>16. Soru Dil</title>
+</head>
+<body class="sayfa">
+<div id="stage">
+<section class="slide active quiz" data-backdrop="radial-gradient(#FFE08A,#FFC94D)" data-steps="1">
+  <div class="scene" style="background:radial-gradient(circle at 50% 110%,#FFE9A8,#FFC94D)"></div>
+  <div class="bunting"></div>
+  <div class="qcard q2" style="left:12%"><svg viewBox="0 0 300 220"><path d="M30 20 H270 Q290 20 290 40 V140 Q290 160 270 160 H130 L80 205 L92 160 H30 Q10 160 10 140 V40 Q10 20 30 20Z" fill="#E30A17" stroke="#14213D" stroke-width="6"/><text x="150" y="108" text-anchor="middle" font-family="Baloo 2,Arial Rounded MT Bold,sans-serif" font-weight="800" font-size="52" fill="#fff" stroke="#14213D" stroke-width="3" paint-order="stroke">Merhaba!</text></svg></div>
+  <div class="qcard q2 right" style="left:54%"><svg viewBox="0 0 300 220"><path d="M30 20 H270 Q290 20 290 40 V140 Q290 160 270 160 H130 L80 205 L92 160 H30 Q10 160 10 140 V40 Q10 20 30 20Z" fill="#1D4E89" stroke="#14213D" stroke-width="6"/><text x="150" y="108" text-anchor="middle" font-family="Baloo 2,Arial Rounded MT Bold,sans-serif" font-weight="800" font-size="52" fill="#fff" stroke="#14213D" stroke-width="3" paint-order="stroke">Hello!</text></svg></div>
+  <div class="qbadge">?</div>
+</section>
+<canvas id="confetti"></canvas>
+</div>
+<script src="../lib/gsap.min.js"></script>
+<script src="../js/sayfa.js"></script>
+<script src="../js/soru.js"></script>
+<script>
+boot(QuizScene);
+</script>
+</body>
+</html>

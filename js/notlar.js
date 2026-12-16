@@ -74,7 +74,7 @@ const NOTES=[
   "<b>Gerçek resim — Veli:</b> “İşte Shakespeare'in gerçek resmi. Boynundaki beyaz yakaya bakın!”",
   "<b>Oyun:</b> Herkes oturduğu yerden oyuncu gibi eğilip selam versin, sonra hep birlikte alkış: <b>“Bravo!”</b>"]},
  {t:"12. Manş Tüneli",l:[
-  "<b>Akış:</b> Harita İngiltere'den denize yakınlaşır, bayraklar düşer, iki ülke arasına çizgi çizilirken sayaç 50 km'ye kadar sayar.",
+  "<b>Akış:</b> Harita İngiltere'den denize yakınlaşır, bayraklar düşer, iki ülke arasına çizgi çizilirken sayaç 50 km'ye kadar sayar. <b>İleri tuşu:</b> tünelden çıkan trenin gerçek fotoğrafı.",
   "<b>Veli:</b> “İngiltere bir ada, etrafı deniz. Ama denizin altında kocaman bir tünel var: Manş Tüneli! Bu taraf İngiltere, bu taraf Fransa. Tünel tam 50 kilometre!”"]},
  {t:"13. Hangisi? Otobüsün rengi",l:[
   "<b>Veli:</b> “İngiltere'nin meşhur iki katlı otobüsleri hangi renkti? Mavi mi, kırmızı mı, turuncu mu?” Çocuklar parmakla göstersin ve rengi söylesin.",

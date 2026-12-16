@@ -10,7 +10,7 @@
 <body class="sayfa">
 <div id="stage">
 <!-- 5. Yağmur ve gökkuşağı -->
-<section class="slide active" id="s-rain" data-auto-photo="foto/rain.jpg" data-auto-delay="6" data-backdrop="linear-gradient(#7F8C9D,#C3CCD6 70%,#6DB844 70%)" data-steps="1">
+<section class="slide active" id="s-rain" data-auto-photo="foto/rain.jpg" data-auto-delay="6" data-backdrop="linear-gradient(#7F8C9D,#C3CCD6 70%,#6DB844 70%)">
   <div class="scene sky-grey" style="background:linear-gradient(#7C8A9C,#C9D2DC 75%)"></div>
   <div class="scene sky-blue" style="background:linear-gradient(#5DB9F2,#D3F1FF 75%);opacity:0"></div>
   <svg class="scene" viewBox="0 0 1600 900">
@@ -39,13 +39,6 @@ class RainScene extends Scene{
   onEnter(){this.setDrops('running');this.snd.rainLoop();
    gsap.to(this.$('.umbrella'),{rotation:4,transformOrigin:'50% 100%',duration:1.6,ease:'sine.inOut',yoyo:true,repeat:-1});
    gsap.to(this.$$('.dark'),{x:cq(1.5),duration:3,ease:'sine.inOut',yoyo:true,repeat:-1})}
-  // Ek adım: yağmur durur, güneş ve gökkuşağı çıkar
-  onStep(){const s=this.el;this.snd.stopAll();this.snd.chime();this.setDrops('paused');gsap.to(R(s,'.rain'),{opacity:0,duration:.8});
-   gsap.to(R(s,'.sky-blue'),{opacity:1,duration:1.5});gsap.to(R(s,'.dl'),{x:cq(-40),opacity:.2,duration:1.8,ease:'power2.in'});gsap.to(R(s,'.dr'),{x:cq(40),opacity:.2,duration:1.8,ease:'power2.in'});
-   gsap.fromTo(R(s,'.sun'),{opacity:0,y:200},{opacity:1,y:0,duration:1.6,ease:'back.out(1.3)',delay:.4});
-   gsap.to(R(s,'.rays'),{rotation:360,transformOrigin:'1360px 170px',duration:20,ease:'none',repeat:-1});
-   gsap.fromTo(R(s,'.rainbow'),{opacity:0},{opacity:1,duration:2,delay:1});
-   gsap.to(R(s,'.umbrella'),{y:cq(-2),duration:.4,yoyo:true,repeat:1,delay:.6})}
   onExit(){this.setDrops('paused')}
 }
 

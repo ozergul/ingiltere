@@ -47,12 +47,11 @@ const NOTES=[
   "<b>Muhafız açılınca — Veli:</b> “Kapıdaki muhafızlar hiç kıpırdamaz, hiç gülmez! Kocaman siyah şapkalarına bakın.”",
   "Fotoğrafı tıklayıp ya da geri tuşuyla kapatın, sonra <b>Freeze oyunu (oturarak):</b> Veli el çırparak ritim tutar, çocuklar oturdukları yerde kollarını asker gibi sallar. Sunan çocuk <b>“Freeze!”</b> (friiz) deyince herkes heykel gibi donar. Veli komik yüz yapar; gülmeyen en iyi muhafızdır. 2-3 tur.",
   "Krala, saraya ya da muhafızlara tıklayınca fotoğrafları yeniden açılır."]},
- {t:"8. Yağmur ve gökkuşağı",l:[
-  "<b>Akış:</b> Gri bulutlar, yağmur ve şemsiye. <b>İleri tuşu:</b> 1) Londra'da sağanak yağmur altında Piccadilly Circus'ın gerçek fotoğrafı, 2) fotoğraf kapanır, güneş ve gökkuşağı çıkar. Bir daha basınca sonraki slayta geçer.",
+ {t:"8. Yağmur",l:[
+  "<b>Akış:</b> Gri bulutlar, yağmur ve şemsiye. <b>İleri tuşu:</b> Londra'da sağanak yağmur altında Piccadilly Circus'ın gerçek fotoğrafı. Bir daha basınca sonraki slayta geçer.",
   "<b>Çizim varken — Veli:</b> “Eyvah, yağmur başladı! İngiltere'de çok sık yağmur yağar, o yüzden İngilizler yanlarında hep şemsiye taşır.”",
   "Herkes parmak uçlarıyla dizlerine önce yavaş, sonra hızlı, sonra yine yavaş vursun: yağmur sesi! “Şşşş” ile dursun.",
   "<b>Fotoğraf açılınca — Veli:</b> “Bakın, Londra'da sağanak yağmur! Yerler ıpıslak, insanlar şemsiyeleriyle yürüyor. Arkada kocaman ışıklı panolar ve kırmızı bir otobüs var. Otobüsü bulabilir misiniz?” Çocuklar parmakla göstersin. İsteğe bağlı: şemsiye İngilizce <b>“umbrella”</b> (ambrela).",
-  "<b>Gökkuşağı çıkınca:</b> Herkes kollarıyla havada kocaman bir gökkuşağı çizsin.",
   "Şemsiyeye tıklayınca yağmur fotoğrafı yeniden açılır."]},
  {t:"9. Çay saati",l:[
   "<b>Akış:</b> Çay, scone tabağı ve fish and chips masaya gelir. <b>İleri tuşu:</b> 1) gerçek çay, 2) scone, 3) fish and chips. Bir daha basınca sonraki slayta geçer.",

@@ -62,6 +62,20 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
 .cloud{position:absolute;left:0}
 .cloud svg{width:100%;display:block}
 
+/* Shakespeare: tiyatro sahnesi */
+.curtain{position:absolute;top:0;bottom:0;width:51%;z-index:3;background:repeating-linear-gradient(90deg,#8E0E1E 0 1.6cqw,#C8102E 2.6cqw,#E0283F 3.2cqw,#A80F24 4.2cqw,#8E0E1E 5cqw);
+  box-shadow:inset 0 -2cqw 2cqw rgba(0,0,0,.3),0 0 2cqw rgba(0,0,0,.4)}
+.curtain.cl{left:0;transform-origin:0 50%}.curtain.cr{right:0;transform-origin:100% 50%}
+.valance{position:absolute;left:0;right:0;top:0;height:13%;z-index:4}
+.valance svg{width:100%;height:100%;display:block}
+.spot{position:absolute;left:22%;top:-10%;width:56%;height:110%;background:radial-gradient(ellipse 50% 60% at 50% 100%,rgba(255,240,180,.55),rgba(255,240,180,0) 70%);opacity:0;pointer-events:none}
+.flights i{position:absolute;bottom:20.5%;width:1.6cqw;height:1.6cqw;margin-left:-.8cqw;border-radius:50%;background:#FFE58A;box-shadow:0 0 1.4cqw #FFD23F}
+
+/* Manş Tüneli: denizin altından kesit */
+.fish{position:absolute;width:7.5cqw}
+.fish svg{width:100%;display:block}
+.bubble{position:absolute;width:1.5cqw;height:1.5cqw;border-radius:50%;border:.2cqw solid rgba(255,255,255,.75)}
+
 /* gerçek fotoğraf penceresi */
 #photo{position:absolute;inset:0;z-index:35;display:grid;place-items:center;pointer-events:none;visibility:hidden}
 #photo .dim{position:absolute;inset:0;background:rgba(10,20,40,.45)}
@@ -344,6 +358,62 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
   <img class="shadow ball" data-photo="foto/england-team.jpg" src="canva/football.png" alt="" style="width:8cqw;left:16.5%;bottom:6%">
 </section>
 
+<!-- 11. William Shakespeare: tiyatro sahnesi, perde açılır -->
+<section class="slide" id="s-shakespeare" data-auto-photo="foto/shakespeare.jpg|foto/globe.jpg" data-backdrop="linear-gradient(#3A0A14,#6B1424 70%,#7A4A26 70%)">
+  <div class="scene" style="background:radial-gradient(ellipse at 50% 35%,#5A1A2E,#2A0A16 75%)"></div>
+  <svg class="scene" viewBox="0 0 1600 900">
+    <g fill="#FFD23F" class="sstars"><path d="M300 260 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3Z"/><path d="M1290 230 l8 18 20 2 -15 13 4 20 -17 -10 -17 10 4 -20 -15 -13 20 -2Z"/><path d="M1180 420 l6 13 14 2 -10 9 3 14 -13 -7 -13 7 3 -14 -10 -9 14 -2Z"/><path d="M420 450 l6 13 14 2 -10 9 3 14 -13 -7 -13 7 3 -14 -10 -9 14 -2Z"/></g>
+    <rect x="0" y="700" width="1600" height="200" fill="#A86A3A"/>
+    <g stroke="#7A4A26" stroke-width="4"><line x1="0" y1="700" x2="-200.0" y2="900"/><line x1="120" y1="700" x2="-50.0" y2="900"/><line x1="240" y1="700" x2="100.0" y2="900"/><line x1="360" y1="700" x2="250.0" y2="900"/><line x1="480" y1="700" x2="400.0" y2="900"/><line x1="600" y1="700" x2="550.0" y2="900"/><line x1="720" y1="700" x2="700.0" y2="900"/><line x1="840" y1="700" x2="850.0" y2="900"/><line x1="960" y1="700" x2="1000.0" y2="900"/><line x1="1080" y1="700" x2="1150.0" y2="900"/><line x1="1200" y1="700" x2="1300.0" y2="900"/><line x1="1320" y1="700" x2="1450.0" y2="900"/><line x1="1440" y1="700" x2="1600.0" y2="900"/><line x1="1560" y1="700" x2="1750.0" y2="900"/><line x1="1680" y1="700" x2="1900.0" y2="900"/></g>
+    <rect x="0" y="700" width="1600" height="16" fill="#7A4A26"/>
+    <rect x="0" y="820" width="1600" height="80" fill="#5C3418"/>
+  </svg>
+  <div class="spot"></div>
+  <div class="flights"><i style="left:8%"></i><i style="left:20%"></i><i style="left:32%"></i><i style="left:44%"></i><i style="left:56%"></i><i style="left:68%"></i><i style="left:80%"></i><i style="left:92%"></i></div>
+  <img class="shadow hero shk" data-photo="foto/shakespeare.jpg" src="canva/shakespeare.png" alt="" style="width:25cqw;left:37.5%;bottom:18%">
+  <div class="curtain cl"></div><div class="curtain cr"></div>
+  <div class="valance"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0 0 H1600 V70 Q1550 130 1500 70 Q1450 130 1400 70 Q1350 130 1300 70 Q1250 130 1200 70 Q1150 130 1100 70 Q1050 130 1000 70 Q950 130 900 70 Q850 130 800 70 Q750 130 700 70 Q650 130 600 70 Q550 130 500 70 Q450 130 400 70 Q350 130 300 70 Q250 130 200 70 Q150 130 100 70 Q50 130 0 70 Z" fill="#B10E25"/><path d="M0 0 H1600 V22 H0Z" fill="#7A0A1A"/><path d="M0 70 Q50 130 100 70 Q150 130 200 70 Q250 130 300 70 Q350 130 400 70 Q450 130 500 70 Q550 130 600 70 Q650 130 700 70 Q750 130 800 70 Q850 130 900 70 Q950 130 1000 70 Q1050 130 1100 70 Q1150 130 1200 70 Q1250 130 1300 70 Q1350 130 1400 70 Q1450 130 1500 70 Q1550 130 1600 70" stroke="#FFC93C" stroke-width="7" fill="none"/></svg></div>
+</section>
+
+<!-- 12. Manş Tüneli: denizin altından trenle Fransa'ya -->
+<section class="slide" id="s-tunnel" data-auto-photo="foto/eurostar.jpg|foto/tunel.jpg" data-backdrop="linear-gradient(#8FD3FF,#D9F2FF 30%,#2F7DB8 30%,#2F7DB8 65%,#8B6B4A 65%)">
+  <div class="scene" style="background:linear-gradient(#7FCBF7,#DDF3FF 34%)"></div>
+  <div class="cloud" data-cloud style="top:4%;width:10cqw"></div>
+  <div class="cloud" data-cloud style="top:12%;width:7cqw"></div>
+  <svg class="scene" viewBox="0 0 1600 900">
+    <defs><linearGradient id="seaT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB0E6"/><stop offset="1" stop-color="#1E5F96"/></linearGradient></defs>
+    <rect x="0" y="300" width="1600" height="320" fill="url(#seaT)"/>
+    <path class="twave" d="M0 300 Q40 284 80 300 Q120 284 160 300 Q200 284 240 300 Q280 284 320 300 Q360 284 400 300 Q440 284 480 300 Q520 284 560 300 Q600 284 640 300 Q680 284 720 300 Q760 284 800 300 Q840 284 880 300 Q920 284 960 300 Q1000 284 1040 300 Q1080 284 1120 300 Q1160 284 1200 300 Q1240 284 1280 300 Q1320 284 1360 300 Q1400 284 1440 300 Q1480 284 1520 300 Q1560 284 1600 300 Q1640 284 1680 300" stroke="#fff" stroke-width="6" fill="none" opacity=".7"/>
+    <path d="M0 600 Q400 570 800 596 T1600 590 L1600 900 L0 900Z" fill="#E6C98E"/>
+    <path d="M0 640 Q500 615 1000 640 T1600 632 L1600 900 L0 900Z" fill="#B08A5E"/>
+    <rect x="0" y="830" width="1600" height="70" fill="#8B6B4A"/>
+    <!-- İngiltere: beyaz kayalıklar ve bayrak -->
+    <path d="M0 230 L210 230 Q230 240 236 280 L250 360 L262 470 L270 620 L0 620Z" fill="#F4F1E8"/>
+    <path d="M210 230 Q230 240 236 280 L250 360 L262 470 L270 620 L250 620 L238 470 L226 360 L214 280Z" fill="#D9D3C2"/>
+    <path d="M0 222 Q100 208 214 226 L214 240 L0 240Z" fill="#6DB844"/>
+    <rect x="96" y="80" width="8" height="148" fill="#9AA5B1"/>
+    <g class="tflagL"><rect x="104" y="82" width="96" height="62" fill="#fff" stroke="#ddd" stroke-width="2"/><rect x="104" y="105" width="96" height="16" fill="#CE1124"/><rect x="144" y="82" width="16" height="62" fill="#CE1124"/></g>
+    <!-- Fransa: kıyı ve bayrak -->
+    <path d="M1600 236 L1400 236 Q1370 250 1360 300 L1340 420 L1330 620 L1600 620Z" fill="#7CC74F"/>
+    <path d="M1400 236 Q1370 250 1360 300 L1340 420 L1330 620 L1350 620 L1360 420 L1378 300 Q1386 256 1410 244Z" fill="#5FAE3A"/>
+    <rect x="1496" y="86" width="8" height="150" fill="#9AA5B1"/>
+    <g class="tflagR"><rect x="1400" y="88" width="32" height="62" fill="#002395"/><rect x="1432" y="88" width="32" height="62" fill="#fff"/><rect x="1464" y="88" width="32" height="62" fill="#ED2939"/></g>
+    <!-- tünel -->
+    <rect x="-20" y="660" width="1640" height="132" rx="66" fill="#3E4652" stroke="#C9CFD6" stroke-width="10"/>
+    <g><circle cx="30" cy="676" r="5" fill="#FFE58A"/><circle cx="140" cy="676" r="5" fill="#FFE58A"/><circle cx="250" cy="676" r="5" fill="#FFE58A"/><circle cx="360" cy="676" r="5" fill="#FFE58A"/><circle cx="470" cy="676" r="5" fill="#FFE58A"/><circle cx="580" cy="676" r="5" fill="#FFE58A"/><circle cx="690" cy="676" r="5" fill="#FFE58A"/><circle cx="800" cy="676" r="5" fill="#FFE58A"/><circle cx="910" cy="676" r="5" fill="#FFE58A"/><circle cx="1020" cy="676" r="5" fill="#FFE58A"/><circle cx="1130" cy="676" r="5" fill="#FFE58A"/><circle cx="1240" cy="676" r="5" fill="#FFE58A"/><circle cx="1350" cy="676" r="5" fill="#FFE58A"/><circle cx="1460" cy="676" r="5" fill="#FFE58A"/><circle cx="1570" cy="676" r="5" fill="#FFE58A"/></g>
+    <rect x="0" y="774" width="22" height="8" fill="#5A4636"/><rect x="46" y="774" width="22" height="8" fill="#5A4636"/><rect x="92" y="774" width="22" height="8" fill="#5A4636"/><rect x="138" y="774" width="22" height="8" fill="#5A4636"/><rect x="184" y="774" width="22" height="8" fill="#5A4636"/><rect x="230" y="774" width="22" height="8" fill="#5A4636"/><rect x="276" y="774" width="22" height="8" fill="#5A4636"/><rect x="322" y="774" width="22" height="8" fill="#5A4636"/><rect x="368" y="774" width="22" height="8" fill="#5A4636"/><rect x="414" y="774" width="22" height="8" fill="#5A4636"/><rect x="460" y="774" width="22" height="8" fill="#5A4636"/><rect x="506" y="774" width="22" height="8" fill="#5A4636"/><rect x="552" y="774" width="22" height="8" fill="#5A4636"/><rect x="598" y="774" width="22" height="8" fill="#5A4636"/><rect x="644" y="774" width="22" height="8" fill="#5A4636"/><rect x="690" y="774" width="22" height="8" fill="#5A4636"/><rect x="736" y="774" width="22" height="8" fill="#5A4636"/><rect x="782" y="774" width="22" height="8" fill="#5A4636"/><rect x="828" y="774" width="22" height="8" fill="#5A4636"/><rect x="874" y="774" width="22" height="8" fill="#5A4636"/><rect x="920" y="774" width="22" height="8" fill="#5A4636"/><rect x="966" y="774" width="22" height="8" fill="#5A4636"/><rect x="1012" y="774" width="22" height="8" fill="#5A4636"/><rect x="1058" y="774" width="22" height="8" fill="#5A4636"/><rect x="1104" y="774" width="22" height="8" fill="#5A4636"/><rect x="1150" y="774" width="22" height="8" fill="#5A4636"/><rect x="1196" y="774" width="22" height="8" fill="#5A4636"/><rect x="1242" y="774" width="22" height="8" fill="#5A4636"/><rect x="1288" y="774" width="22" height="8" fill="#5A4636"/><rect x="1334" y="774" width="22" height="8" fill="#5A4636"/><rect x="1380" y="774" width="22" height="8" fill="#5A4636"/><rect x="1426" y="774" width="22" height="8" fill="#5A4636"/><rect x="1472" y="774" width="22" height="8" fill="#5A4636"/><rect x="1518" y="774" width="22" height="8" fill="#5A4636"/><rect x="1564" y="774" width="22" height="8" fill="#5A4636"/>
+    <line x1="0" y1="776" x2="1600" y2="776" stroke="#9AA5B1" stroke-width="5"/>
+  </svg>
+  <div class="fishes abs" style="inset:0;pointer-events:none">
+    <div class="fish" style="left:20%;top:42%"><svg viewBox="0 0 100 60"><path d="M10 30 Q35 2 68 30 Q35 58 10 30Z" fill="#FF8A3D"/><path d="M66 30 L95 10 L88 30 L95 50Z" fill="#FF6A1A"/><circle cx="26" cy="26" r="5" fill="#fff"/><circle cx="25" cy="26" r="2.6" fill="#14213D"/></svg></div>
+    <div class="fish" style="left:55%;top:50%;width:6cqw"><svg viewBox="0 0 100 60"><path d="M10 30 Q35 2 68 30 Q35 58 10 30Z" fill="#FFD23F"/><path d="M66 30 L95 10 L88 30 L95 50Z" fill="#F2B705"/><circle cx="26" cy="26" r="5" fill="#fff"/><circle cx="25" cy="26" r="2.6" fill="#14213D"/></svg></div>
+    <div class="fish" style="left:70%;top:38%;width:5.5cqw"><svg viewBox="0 0 100 60"><path d="M10 30 Q35 2 68 30 Q35 58 10 30Z" fill="#FF6FA0"/><path d="M66 30 L95 10 L88 30 L95 50Z" fill="#E84E84"/><circle cx="26" cy="26" r="5" fill="#fff"/><circle cx="25" cy="26" r="2.6" fill="#14213D"/></svg></div>
+  </div>
+  <div class="bubbles abs" style="inset:0;pointer-events:none"><i class="bubble" style="left:30%;top:62%"></i><i class="bubble" style="left:47%;top:62%"></i><i class="bubble" style="left:63%;top:62%"></i><i class="bubble" style="left:78%;top:62%"></i></div>
+  <img class="shadow tboat" src="canva/boat.png" alt="" style="width:13cqw;left:40%;bottom:63.5%">
+  <img class="train" data-photo="foto/eurostar.jpg" src="canva/eurostar.png" alt="" style="width:40cqw;left:-45%;bottom:13.4%">
+</section>
+
 <!-- Hangisi? (resimli sorular, 3 seçenek) -->
 <section class="slide quiz" data-backdrop="radial-gradient(#FFE08A,#FFC94D)" data-steps="1">
   <div class="scene" style="background:radial-gradient(circle at 50% 110%,#FFE9A8,#FFC94D)"></div>
@@ -490,25 +560,40 @@ const NOTES=[
   "<b>Çizim varken — Veli:</b> “Futbol hangi ülkede doğdu biliyor musunuz? İngiltere'de!” Herkes oturduğu yerde topa vuruyormuş gibi ayağını sallasın, top kaleye girince hep birlikte <b>“Goal!”</b> (gool) diye bağırsın.",
   "<b>Fotoğraf açılınca — Veli:</b> “Bu İngiltere'nin futbol takımı! Beyaz formalarının üstünde üç aslanlı arma var. Öndeki çocuklar da sizin yaşınızda; oyuncularla el ele sahaya çıkıyorlar.”",
   "Fotoğrafı tıklayıp ya da geri tuşuyla kapatın; topa tıklayınca yeniden açılır."]},
- {t:"11. Hangisi? Otobüsün rengi",l:[
+ {t:"11. William Shakespeare",l:[
+  "<b>Akış:</b> Tiyatro perdesi açılır, sahnede Shakespeare çıkar, alkış sesi gelir. <b>İleri tuşu:</b> 1) Shakespeare'in gerçek resmi 2) Globe Tiyatrosu. Bir daha basınca sonraki slayta geçer.",
+  "<b>Perde açılınca — Veli:</b> “Bu amcanın adı William Shakespeare (vilyım şekspir). Çok çok uzun zaman önce, 400 yıldan fazla önce yaşamış. Dünyanın en ünlü yazarlarından biri!”",
+  "“Elinde ne var? Tüy kalem! O zamanlar tüy kalemle yazarlarmış.” Herkes havada hayali tüy kalemle yazı yazsın.",
+  "<b>Gerçek resim — Veli:</b> “İşte Shakespeare'in gerçek resmi. Boynundaki beyaz yakaya bakın!”",
+  "<b>Globe — Veli:</b> “Yazdığı oyunlar bu yuvarlak tiyatroda oynanıyor. Adı Globe (glob). Hâlâ Londra'da!”",
+  "<b>Oyun:</b> Herkes oturduğu yerden oyuncu gibi eğilip selam versin, sonra hep birlikte alkış: <b>“Bravo!”</b>"]},
+ {t:"12. Manş Tüneli",l:[
+  "<b>Akış:</b> Tren denizin altındaki tünelden geçer, üstte gemi ve balıklar. <b>İleri tuşu:</b> 1) Gerçek tren (Eurostar) 2) Tünelden çıkan tren. Bir daha basınca sonraki slayta geçer.",
+  "<b>Veli:</b> “İngiltere bir ada demiştik, etrafı deniz. Ama denizin altında kocaman bir tünel var: Manş Tüneli!”",
+  "“Solda İngiltere, sağda Fransa. Tren denizin altından geçip Fransa'ya gidiyor!” Bayrakları gösterin.",
+  "“Üstte gemi yüzüyor, balıklar yüzüyor, altlarından tren geçiyor!” Herkes eliyle balık yapıp yüzdürsün, sonra kollarını önde uzatıp tren olsun: <b>“Vınnn!”</b>",
+  "<b>Gerçek fotoğraf — Veli:</b> “Bu trenin adı Eurostar (yurostar). Çok hızlı gider!”",
+  "<b>Tünel fotoğrafı — Veli:</b> “Bakın, tren tünelden çıkıyor! Denizin altından yaklaşık 20 dakikada geçiyor.”",
+  "Bilgi: Tünel yaklaşık 50 km uzunluğunda, 1994'te açıldı."]},
+ {t:"13. Hangisi? Otobüsün rengi",l:[
   "<b>Veli:</b> “İngiltere'nin meşhur iki katlı otobüsleri hangi renkti? Mavi mi, kırmızı mı, turuncu mu?” Çocuklar parmakla göstersin ve rengi söylesin.",
   "<b>İleri tuşu:</b> doğru resim (kırmızı otobüs) büyür, konfeti patlar. Hep birlikte <b>“Red bus!”</b> (red bas)."]},
- {t:"12. Hangisi? İngiltere'nin meşhur yiyeceği",l:[
+ {t:"14. Hangisi? İngiltere'nin meşhur yiyeceği",l:[
   "<b>Veli:</b> “İngilizlerin en meşhur yemeği hangisi? Pizza mı, simit mi, balık ve patates mi?” Çay saatini hatırlatabilirsiniz.",
   "<b>İleri tuşu:</b> doğru cevap <b>fish and chips</b> (fiş end çips). “Pizza İtalya'dan, simit de bizden!” Herkes karnını ovup “Yummy!” desin."]},
- {t:"13. Hangisi? Hangi dili konuşuyorlar?",l:[
+ {t:"15. Hangisi? Hangi dili konuşuyorlar?",l:[
   "<b>Veli:</b> İki kartı sırayla göstererek sesli okuyun: “Merhaba!”, “Hello!” Sonra sorun: “İngiltere'de insanlar hangi dili konuşur? Nasıl selam verirler?”",
   "<b>İleri tuşu:</b> doğru cevap <b>Hello!</b> “Evet! İngiltere'de <b>İngilizce</b> konuşulur.” Herkes el sallayıp “Hello!” desin. (Merhaba bizim dilimiz, Türkçe.)"]},
- {t:"14. Hangisi? Kral nerede yaşıyor?",l:[
+ {t:"16. Hangisi? Kral nerede yaşıyor?",l:[
   "<b>Veli:</b> “Kral nerede yaşıyordu? Saat kulesinde mi, köprüde mi, sarayda mı?”",
   "<b>İleri tuşu:</b> doğru cevap sarayı gösterir. “Evet! Buckingham Sarayı'nda.” Hep birlikte muhafız gibi hazır ol duruşu yapın."]},
- {t:"15. Hangisi? Ortası açılan köprü",l:[
+ {t:"17. Hangisi? Ortası açılan köprü",l:[
   "<b>Veli:</b> “Büyük gemiler geçerken ortası açılan hangisiydi?” İpucu verebilirsiniz: “Kollarımızla yapmıştık!”",
   "<b>İleri tuşu:</b> doğru cevap Tower Bridge. Herkes kollarıyla köprüyü bir kez daha açsın."]},
- {t:"16. Hangisi? İngiltere'nin bayrağı",l:[
+ {t:"18. Hangisi? İngiltere'nin bayrağı",l:[
   "<b>Veli:</b> “Dikkatli bakın, biraz zor! İngiltere'nin bayrağı hangisi?” Ortadaki ve sağdaki bayraklar birbirine benziyor: biri beyaz üstüne kırmızı artı, diğeri kırmızı üstüne beyaz artı.",
   "<b>İleri tuşu:</b> doğru cevap beyaz üstüne kırmızı artı. Hep birlikte havada artı çizin. (Sağdaki İsviçre bayrağı, soldaki bizim bayrağımız.)"]},
- {t:"17. Goodbye!",l:[
+ {t:"19. Goodbye!",l:[
   "<b>Veli:</b> “Gezimiz bitti, eve dönme zamanı!”",
   "Hep birlikte hareketlerle tekrar: Hello (el salla) – Please (avuçlar birleşik) – Thank you (el kalbe) – Goodbye (iki elle el salla).",
   "<b>Çocuk ve herkes:</b> <b>“Goodbye, England!”</b> (gudbay ingland). Goodbye = hoşça kal."]},
@@ -592,7 +677,7 @@ function hidePhoto(){pvid.pause();gsap.killTweensOf([pframe,photo.querySelector(
 
 
 /* ============ SESLER: gerçek kayıtlar (ses/ klasörü, serbest lisanslı) ============ */
-const SFILES={bigben:'ses/bigben.mp3',ship:'ses/gemi.mp3',rain:'ses/yagmur.mp3',goal:'ses/gol.mp3',bus:'ses/otobus.mp3',plane:'ses/ucak.mp3',clap:'ses/alkis.mp3',whistle:'ses/duduk.mp3'};
+const SFILES={bigben:'ses/bigben.mp3',ship:'ses/gemi.mp3',rain:'ses/yagmur.mp3',goal:'ses/gol.mp3',bus:'ses/otobus.mp3',plane:'ses/ucak.mp3',clap:'ses/alkis.mp3',whistle:'ses/duduk.mp3',train:'ses/tren.mp3'};
 let playing=[];
 // Telefonlarda (özellikle iPhone) ses ancak bir dokunuşla açılabilir: ilk dokunuşta/tuşta ses motorunu açıp dosyaları yükleriz.
 let ACX=null;const BUF={};
@@ -750,6 +835,28 @@ const ENTER={
     .call(()=>{confetti(90,.82,.5);if((s._goals=(s._goals||0)+1)<=2)SND.cheer()},null,1.75)
     .to(k,{y:-cq(5),duration:.25,ease:'power2.out',yoyo:true,repeat:3},1.8)
     .to(b,{opacity:0,duration:.3},2.8);
+   autoPhotos(s)},
+ 's-shakespeare'(s){const cl=R(s,'.cl'),cr=R(s,'.cr'),h=R(s,'.shk');
+   gsap.set([cl,cr],{scaleX:1});gsap.set(h,{opacity:0,y:cq(10)});
+   gsap.to([cl,cr],{scaleX:.2,duration:2,ease:'power2.inOut',delay:.5});
+   gsap.to(R(s,'.spot'),{opacity:1,duration:1,delay:1.2});
+   gsap.to(h,{opacity:1,y:0,duration:1,ease:'back.out(1.5)',delay:1.5});
+   gsap.to(h,{rotation:3,transformOrigin:'50% 100%',duration:1.3,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.6});
+   gsap.delayedCall(2.4,()=>SND.clap());
+   RA(s,'.flights i').forEach(l=>gsap.to(l,{opacity:.45,duration:gsap.utils.random(.5,1),yoyo:true,repeat:-1,ease:'sine.inOut',delay:gsap.utils.random(0,1)}));
+   RA(s,'.sstars path').forEach(t=>gsap.to(t,{opacity:.2,scale:.7,transformOrigin:'50% 50%',duration:gsap.utils.random(.7,1.4),yoyo:true,repeat:-1,ease:'sine.inOut',delay:gsap.utils.random(0,1.5)}));
+   autoPhotos(s)},
+ 's-tunnel'(s){clouds(s);const t=R(s,'.train');
+   gsap.timeline({repeat:-1,repeatDelay:1.2,delay:.6}).fromTo(t,{left:'-45%'},{left:'105%',duration:6.5,ease:'none'});
+   gsap.to(t,{y:-cq(.15),duration:.12,yoyo:true,repeat:-1,ease:'sine.inOut'});
+   gsap.delayedCall(.4,()=>play('train',{vol:.7}));
+   gsap.to(R(s,'.tboat'),{y:cq(-.5),rotation:2,duration:1.2,ease:'sine.inOut',yoyo:true,repeat:-1});
+   gsap.to(R(s,'.twave'),{x:-80,duration:2.4,ease:'none',repeat:-1});
+   RA(s,'.fish').forEach((f,i)=>{const d=[14,11,17][i];
+     gsap.timeline().fromTo(f,{left:`${[20,55,70][i]}%`},{left:'-8%',duration:d*[20,55,70][i]/100,ease:'none'}).fromTo(f,{left:'104%'},{left:'-8%',duration:d,ease:'none',repeat:-1});
+     gsap.to(f,{y:cq(.8),duration:.9+i*.2,ease:'sine.inOut',yoyo:true,repeat:-1})});
+   RA(s,'.bubble').forEach((b,i)=>gsap.fromTo(b,{y:0,opacity:.9},{y:-cq(16),opacity:0,duration:3,ease:'none',repeat:-1,delay:i*.7}));
+   [R(s,'.tflagL'),R(s,'.tflagR')].forEach((f,i)=>gsap.to(f,{skewY:i?-4:4,transformOrigin:i?'100% 50%':'0% 50%',duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut'}));
    autoPhotos(s)},
  'quiz'(s){RA(s,'.qcard').forEach((c,i)=>gsap.fromTo(c,{y:cq(20),opacity:0,rotation:(i-1)*6},{y:0,opacity:1,rotation:0,duration:.8,ease:'back.out(1.4)',delay:.18*i}));
    gsap.fromTo(R(s,'.qbadge'),{scale:0},{scale:1,duration:.6,ease:'back.out(2)',delay:.5});

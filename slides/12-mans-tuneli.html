@@ -48,12 +48,12 @@ class TunnelScene extends Scene{
     gsap.set(pins.map(x=>x[0]),{xPercent:-45,yPercent:-100,opacity:0});apply();
     const lines=RA(L,'.troute,.troute2');lines.forEach(l=>{l.setAttribute('x1',F[0]);l.setAttribute('y1',F[1]);l.setAttribute('x2',F[0]);l.setAttribute('y2',F[1])});
     const km=R(L,'.tkm b');km.textContent='0';
-    const t={v:0},d={v:0},drop=el=>gsap.fromTo(el,{opacity:0,y:-cq(6)},{opacity:1,y:0,duration:.7,ease:'bounce.out'});
-    gsap.timeline({delay:.4})
-     .to(t,{v:1,duration:2.2,ease:'power2.inOut',onUpdate(){V.cx=A.cx+(B.cx-A.cx)*t.v;V.cy=A.cy+(B.cy-A.cy)*t.v;V.k=A.k*Math.pow(B.k/A.k,t.v);apply()}})
-     .add(drop(pins[0][0]),'+=.1').add(drop(pins[1][0]),'+=.2')
+    const t={v:0},d={v:0},drop=el=>gsap.fromTo(el,{opacity:0,y:-cq(6)},{opacity:1,y:0,duration:.5,ease:'bounce.out'});
+    gsap.timeline({delay:.2})
+     .to(t,{v:1,duration:1.2,ease:'power2.inOut',onUpdate(){V.cx=A.cx+(B.cx-A.cx)*t.v;V.cy=A.cy+(B.cy-A.cy)*t.v;V.k=A.k*Math.pow(B.k/A.k,t.v);apply()}})
+     .add(drop(pins[0][0])).add(drop(pins[1][0]),'<')
      .to(R(L,'.tkm'),{opacity:1,duration:.4})
-     .to(d,{v:1,duration:3.5,ease:'none',onUpdate(){const x=F[0]+(C[0]-F[0])*d.v,y=F[1]+(C[1]-F[1])*d.v;
+     .to(d,{v:1,duration:1.5,ease:'none',onUpdate(){const x=F[0]+(C[0]-F[0])*d.v,y=F[1]+(C[1]-F[1])*d.v;
         lines.forEach(l=>{l.setAttribute('x2',x);l.setAttribute('y2',y)});km.textContent=Math.round(TunnelScene.KM*d.v)}})
      .call(()=>confetti(80,.5,.45))}
 }

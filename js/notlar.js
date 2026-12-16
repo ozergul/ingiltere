@@ -94,7 +94,10 @@ const NOTES=[
  {t:"18. Hangisi? İngiltere'nin bayrağı",l:[
   "<b>Veli:</b> “Dikkatli bakın, biraz zor! İngiltere'nin bayrağı hangisi?” Ortadaki ve sağdaki bayraklar birbirine benziyor: biri beyaz üstüne kırmızı artı, diğeri kırmızı üstüne beyaz artı.",
   "<b>İleri tuşu:</b> doğru cevap beyaz üstüne kırmızı artı. Hep birlikte havada artı çizin. (Sağdaki İsviçre bayrağı, soldaki bizim bayrağımız.)"]},
- {t:"19. Goodbye!",l:[
+ {t:"19. Hangisi? Shakespeare hangisi?",l:[
+  "<b>Veli:</b> “Hatırlıyor musunuz, tüy kalemle yazan ünlü yazar? Shakespeare hangisi?” Çocuklar parmakla göstersin.",
+  "<b>İleri tuşu:</b> doğru cevap (sağdaki) parlar, konfeti ve alkış. Bilgi: soldaki Albert Einstein, ünlü bir bilim insanı."]},
+ {t:"20. Goodbye!",l:[
   "<b>Veli:</b> “Gezimiz bitti, eve dönme zamanı!”",
   "Hep birlikte hareketlerle tekrar: Hello (el salla) – Please (avuçlar birleşik) – Thank you (el kalbe) – Goodbye (iki elle el salla).",
   "<b>Çocuk ve herkes:</b> <b>“Goodbye, England!”</b> (gudbay ingland). Goodbye = hoşça kal."]},

@@ -21,7 +21,8 @@ const SAYFALAR=[
   'slides/16-soru-saray.html',
   'slides/17-soru-kopru.html',
   'slides/18-soru-bayrak.html',
-  'slides/19-goodbye.html'
+  'slides/19-soru-shakespeare.html',
+  'slides/20-goodbye.html'
 ];
 function assert(c,msg){if(!c){const e=new Error('ASSERT: '+msg);console.error(e);throw e}}
 const stage=document.getElementById('stage');

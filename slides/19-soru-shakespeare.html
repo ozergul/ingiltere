@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/ortak.css">
+<title>19. Soru Shakespeare</title>
+</head>
+<body class="sayfa">
+<div id="stage">
+<!-- 19. Hangisi? Shakespeare hangisi -->
+<section class="slide active quiz" data-backdrop="radial-gradient(#FFE08A,#FFC94D)" data-steps="1">
+  <div class="scene" style="background:radial-gradient(circle at 50% 110%,#FFE9A8,#FFC94D)"></div>
+  <div class="bunting"></div>
+  <div class="qcard q3" style="left:16%;width:29cqw;height:37cqw;top:20%"><img src="../foto/einstein.jpg" alt="" style="max-width:90%;max-height:90%;border-radius:1cqw"></div>
+  <div class="qcard q3 right" style="left:55%;width:29cqw;height:37cqw;top:20%"><img src="../foto/shakespeare.jpg" alt="" style="max-width:90%;max-height:90%;border-radius:1cqw"></div>
+  <div class="qbadge">?</div>
+</section>
+<canvas id="confetti"></canvas>
+</div>
+<script src="../lib/gsap.min.js"></script>
+<script src="../js/sayfa.js"></script>
+<script src="../js/soru.js"></script>
+<script>
+boot(QuizScene);
+</script>
+</body>
+</html>

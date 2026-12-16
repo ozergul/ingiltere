@@ -37,6 +37,7 @@ class TunnelScene extends Scene{
   static FOLK=[805.096,252.4];static CAL=[807.903,253.635];
   static KM=50;static SEA_KM=38;
   onEnter(){this.mapIntro()}
+  count(el,to,dur,delay=0){const o={v:0};return gsap.to(o,{v:to,duration:dur,delay,ease:'none',onUpdate:()=>el.textContent=Math.round(o.v)})}
   // Harita: İngiltere'den Manş'a yakınlaş, bayraklar düşer, çizgi çizilirken km sayılır
   mapIntro(){const M=HARITA,L=this.$('.tv-map'),cam=R(L,'.tcam'),F=TunnelScene.FOLK,C=TunnelScene.CAL;
     R(L,'.tland').setAttribute('d',M.land);R(L,'.ten').setAttribute('d',M.en);

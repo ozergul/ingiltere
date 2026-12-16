@@ -9,8 +9,8 @@
 </head>
 <body class="sayfa">
 <div id="stage">
-<!-- 12. Manş Tüneli: harita (km sayacı) → 1) yandan kesit (derinlik) → 2) içi: 3 tünel -->
-<section class="slide active" id="s-tunnel" data-steps="2" data-backdrop="linear-gradient(#4FA3DB,#2F7DB8)">
+<!-- 12. Manş Tüneli: harita, Folkestone ↔ Calais, km sayaçları -->
+<section class="slide active" id="s-tunnel" data-backdrop="linear-gradient(#4FA3DB,#2F7DB8)">
   <!-- 1) Harita: Folkestone (İngiltere) ↔ Calais (Fransa) -->
   <div class="tv tv-map on">
     <svg class="scene" viewBox="0 0 1600 900">
@@ -24,57 +24,6 @@
     <div class="pin tpinFR"><div class="pflag"><svg viewBox="0 0 300 200"><rect width="100" height="200" fill="#002395"/><rect x="100" width="100" height="200" fill="#fff"/><rect x="200" width="100" height="200" fill="#ED2939"/></svg></div><i></i></div>
     <div class="chips"><div class="chip tkm">🚆 <b>0</b> km</div><div class="chip sea tsea">🌊 <b>0</b> km</div></div>
   </div>
-  <!-- 2) Yandan kesit: deniz, deniz tabanı, altında tünel -->
-  <div class="tv tv-side">
-    <div class="scene" style="background:linear-gradient(#7FCBF7,#DDF3FF 30%)"></div>
-    <div class="cloud" data-cloud style="top:3%;width:9cqw"></div>
-    <svg class="scene" viewBox="0 0 1600 900">
-      <defs><linearGradient id="seaT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB0E6"/><stop offset="1" stop-color="#1E5F96"/></linearGradient></defs>
-      <rect x="0" y="260" width="1600" height="250" fill="url(#seaT)"/>
-      <path class="twave" d="M0 260 Q40 244 80 260 Q120 244 160 260 Q200 244 240 260 Q280 244 320 260 Q360 244 400 260 Q440 244 480 260 Q520 244 560 260 Q600 244 640 260 Q680 244 720 260 Q760 244 800 260 Q840 244 880 260 Q920 244 960 260 Q1000 244 1040 260 Q1080 244 1120 260 Q1160 244 1200 260 Q1240 244 1280 260 Q1320 244 1360 260 Q1400 244 1440 260 Q1480 244 1520 260 Q1560 244 1600 260 Q1640 244 1680 260" stroke="#fff" stroke-width="6" fill="none" opacity=".7"/>
-      <path d="M0 500 Q400 476 800 498 T1600 492 L1600 900 L0 900Z" fill="#E6C98E"/>
-      <path d="M0 540 Q500 516 1000 540 T1600 532 L1600 900 L0 900Z" fill="#B08A5E"/>
-      <path d="M0 760 Q600 740 1600 770 L1600 900 L0 900Z" fill="#8B6B4A"/>
-      <!-- İngiltere: beyaz kayalıklar / Fransa: yeşil kıyı -->
-      <path d="M0 200 L330 200 Q350 210 356 250 L366 330 L376 520 L0 520Z" fill="#F4F1E8"/><path d="M330 200 Q350 210 356 250 L366 330 L376 520 L356 520 L346 330 L336 250 Q332 214 318 206Z" fill="#D9D3C2"/>
-      <path d="M0 192 Q170 180 334 196 L334 208 L0 208Z" fill="#6DB844"/>
-      <rect x="70" y="70" width="8" height="128" fill="#9AA5B1"/><g class="sflagL"><rect x="78" y="72" width="84" height="54" fill="#fff" stroke="#ddd" stroke-width="2"/><rect x="78" y="92" width="84" height="14" fill="#CE1124"/><rect x="113" y="72" width="14" height="54" fill="#CE1124"/></g>
-      <path d="M1600 206 L1270 206 Q1240 220 1232 270 L1222 400 L1216 520 L1600 520Z" fill="#7CC74F"/><path d="M1270 206 Q1240 220 1232 270 L1222 400 L1216 520 L1236 520 L1242 400 L1252 270 Q1258 226 1284 212Z" fill="#5FAE3A"/>
-      <rect x="1522" y="76" width="8" height="130" fill="#9AA5B1"/><g class="sflagR"><rect x="1438" y="78" width="28" height="54" fill="#002395"/><rect x="1466" y="78" width="28" height="54" fill="#fff"/><rect x="1494" y="78" width="28" height="54" fill="#ED2939"/></g>
-      <!-- tünel -->
-      <path d="M-40 200 L60 200 C230 200 220 650 420 650 L1180 650 C1380 650 1370 206 1540 206 L1640 206" stroke="#C9CFD6" stroke-width="112" fill="none" stroke-linejoin="round"/>
-      <path class="stube" d="M-40 200 L60 200 C230 200 220 650 420 650 L1180 650 C1380 650 1370 206 1540 206 L1640 206" stroke="#3E4652" stroke-width="96" fill="none" stroke-linejoin="round"/>
-      <g><circle cx="450" cy="620" r="5" fill="#FFE58A"/><circle cx="520" cy="620" r="5" fill="#FFE58A"/><circle cx="590" cy="620" r="5" fill="#FFE58A"/><circle cx="660" cy="620" r="5" fill="#FFE58A"/><circle cx="730" cy="620" r="5" fill="#FFE58A"/><circle cx="800" cy="620" r="5" fill="#FFE58A"/><circle cx="870" cy="620" r="5" fill="#FFE58A"/><circle cx="940" cy="620" r="5" fill="#FFE58A"/><circle cx="1010" cy="620" r="5" fill="#FFE58A"/><circle cx="1080" cy="620" r="5" fill="#FFE58A"/><circle cx="1150" cy="620" r="5" fill="#FFE58A"/></g>
-      <!-- derinlik oku: deniz yüzeyinden tünele -->
-      <g class="depth" opacity="0"><line x1="800" y1="270" x2="800" y2="594" stroke="#FFD23F" stroke-width="10" stroke-dasharray="20 12"/>
-        <polygon points="778,270 822,270 800,240" fill="#FFD23F"/><polygon points="778,594 822,594 800,624" fill="#FFD23F"/></g>
-    </svg>
-    <div class="fish" style="left:30%;top:36%"><svg viewBox="0 0 100 60"><path d="M10 30 Q35 2 68 30 Q35 58 10 30Z" fill="#FF8A3D"/><path d="M66 30 L95 10 L88 30 L95 50Z" fill="#FF6A1A"/><circle cx="26" cy="26" r="5" fill="#fff"/><circle cx="25" cy="26" r="2.6" fill="#14213D"/></svg></div>
-    <div class="fish" style="left:62%;top:44%;width:4.5cqw"><svg viewBox="0 0 100 60"><path d="M10 30 Q35 2 68 30 Q35 58 10 30Z" fill="#FFD23F"/><path d="M66 30 L95 10 L88 30 L95 50Z" fill="#F2B705"/><circle cx="26" cy="26" r="5" fill="#fff"/><circle cx="25" cy="26" r="2.6" fill="#14213D"/></svg></div>
-    <img class="shadow sboat" src="../canva/boat.png" alt="" style="width:12cqw;left:42%;bottom:68.6%">
-    <img class="strain" data-photo="foto/eurostar.jpg" src="../canva/eurostar.png" alt="" style="width:15cqw;left:0;top:0;opacity:0">
-    <div class="chip sdepth" style="position:absolute;left:52%;top:42%;background:#FFD23F">↕ <b>0</b> m</div>
-    <div class="chips"><div class="chip skm">🚆 <b>0</b> km</div></div>
-  </div>
-  <!-- 3) İçinden bakış: aslında 3 tünel var -->
-  <div class="tv tv-front">
-    <svg class="scene" viewBox="0 0 1600 900">
-      <rect width="1600" height="900" fill="#A47E58"/><rect x="0" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="90" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="180" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="270" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="360" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="450" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="540" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="630" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="720" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="810" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="900" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="990" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="1080" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="1170" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="1260" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="1350" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="1440" y="0" width="18" height="900" fill="#000" opacity=".05"/><rect x="1530" y="0" width="18" height="900" fill="#000" opacity=".05"/>
-      <rect width="1600" height="150" fill="#2F7DB8"/><path d="M0 150 Q400 130 800 150 T1600 146 L1600 190 L0 190Z" fill="#E6C98E"/>
-      <g fill="#8F6B47"><circle cx="210" cy="300" r="14"/><circle cx="1380" cy="330" r="18"/><circle cx="760" cy="840" r="16"/><circle cx="1500" cy="800" r="12"/><circle cx="120" cy="780" r="15"/></g>
-      <rect class="tpass" x="420" y="548" width="760" height="44" fill="#5A626E" opacity="0"/>
-      <g class="tube1" opacity="0"><circle cx="400" cy="540" r="215" fill="#C9CFD6"/><circle cx="400" cy="540" r="195" fill="#3E4652"/><rect x="230" y="690" width="340" height="18" fill="#6B7380"/>
-        <g class="tfront1"><path d="M300 690 L300 470 Q300 380 400 372 Q500 380 500 470 L500 690Z" fill="#F4F4F2"/><path d="M318 480 Q318 404 400 398 Q482 404 482 480 L482 520 L318 520Z" fill="#14213D"/>
-          <path d="M300 560 L500 560 L500 610 L300 610Z" fill="#FFD23F"/><path d="M300 610 L500 610 L500 625 L300 625Z" fill="#1D4E89"/>
-          <circle class="hl" cx="335" cy="650" r="16" fill="#FFF3B0"/><circle class="hl" cx="465" cy="650" r="16" fill="#FFF3B0"/></g></g>
-      <g class="tube2" opacity="0"><circle cx="800" cy="570" r="115" fill="#C9CFD6"/><circle cx="800" cy="570" r="100" fill="#3E4652"/><rect x="710" y="640" width="180" height="12" fill="#6B7380"/>
-        <g class="tfront2"><rect x="740" y="560" width="120" height="80" rx="16" fill="#F08A24"/><rect x="756" y="574" width="88" height="34" rx="8" fill="#14213D"/><circle class="hl" cx="760" cy="624" r="8" fill="#FFF3B0"/><circle class="hl" cx="840" cy="624" r="8" fill="#FFF3B0"/></g></g>
-      <g class="tube3" opacity="0"><circle cx="1200" cy="540" r="215" fill="#C9CFD6"/><circle cx="1200" cy="540" r="195" fill="#3E4652"/><rect x="1030" y="690" width="340" height="18" fill="#6B7380"/>
-        <g class="tfront3"><rect x="1090" y="400" width="220" height="290" rx="34" fill="#E9EEF2"/><rect x="1112" y="424" width="176" height="96" rx="16" fill="#14213D"/>
-          <rect x="1090" y="560" width="220" height="40" fill="#2A9D5C"/><circle class="hl" cx="1130" cy="650" r="16" fill="#FFF3B0"/><circle class="hl" cx="1270" cy="650" r="16" fill="#FFF3B0"/></g></g>
-    </svg>
-    <div class="tbadge b1" style="left:25%;top:20%">1</div><div class="tbadge b2" style="left:50%;top:44%">3</div><div class="tbadge b3" style="left:75%;top:20%">2</div>
-  </div>
 </section>
 <canvas id="confetti"></canvas>
 </div>
@@ -86,13 +35,9 @@ class TunnelScene extends Scene{
   static id='s-tunnel';
   // Tünel ağızları (Natural Earth Mercator, harita.js ile aynı koordinatlar): Folkestone ve Coquelles/Calais
   static FOLK=[805.096,252.4];static CAL=[807.903,253.635];
-  static KM=50;static SEA_KM=38;static DEPTH_M=75;
-  layer(name){const L=this.$('.tv-'+name);assert(L,`${this.name}: katman yok: ${name}`);
-    this.snd.stopAll();this.$$('.tv').forEach(x=>x.classList.toggle('on',x===L));gsap.fromTo(L,{opacity:0},{opacity:1,duration:.6});return L}
-  count(el,to,dur,delay=0){const o={v:0};return gsap.to(o,{v:to,duration:dur,delay,ease:'none',onUpdate:()=>el.textContent=Math.round(o.v)})}
-  onEnter(){this.$$('.tv').forEach((x,i)=>x.classList.toggle('on',i===0));this.mapIntro()}
-  onStep(k){assert(k===1||k===2,`${this.name}: bilinmeyen adım ${k}`);k===1?this.side():this.front()}
-  // 1) Harita: İngiltere'den Manş'a yakınlaş, bayraklar düşer, çizgi çizilirken km sayılır
+  static KM=50;static SEA_KM=38;
+  onEnter(){this.mapIntro()}
+  // Harita: İngiltere'den Manş'a yakınlaş, bayraklar düşer, çizgi çizilirken km sayılır
   mapIntro(){const M=HARITA,L=this.$('.tv-map'),cam=R(L,'.tcam'),F=TunnelScene.FOLK,C=TunnelScene.CAL;
     R(L,'.tland').setAttribute('d',M.land);R(L,'.ten').setAttribute('d',M.en);
     const mid=[(F[0]+C[0])/2,(F[1]+C[1])/2],A={cx:M.england[0],cy:M.england[1],k:16},B={cx:mid[0],cy:mid[1],k:150},V={...A};
@@ -115,33 +60,6 @@ class TunnelScene extends Scene{
      .to(R(L,'.tsea'),{opacity:1,duration:.4},'+=.4')
      .add(this.count(sea,TunnelScene.SEA_KM,1.6))
      .to(R(L,'.tsea'),{scale:1.15,duration:.3,yoyo:true,repeat:1})}
-  // 2) Yandan kesit: tren tünelde iner, denizin altından geçer, Fransa'da çıkar; km ve derinlik sayılır
-  side(){const L=this.layer('side'),tr=R(L,'.strain'),path=R(L,'.stube'),len=path.getTotalLength(),km=R(L,'.skm b'),dep=R(L,'.sdepth b');
-    this.clouds(L);km.textContent='0';dep.textContent='0';
-    gsap.to(R(L,'.sboat'),{y:cq(-.5),rotation:2,duration:1.2,ease:'sine.inOut',yoyo:true,repeat:-1});
-    gsap.to(R(L,'.twave'),{x:-80,duration:2.4,ease:'none',repeat:-1});
-    RA(L,'.fish').forEach((f,i)=>{gsap.fromTo(f,{x:0},{x:-cq(i?30:18),duration:9+i*3,ease:'sine.inOut',yoyo:true,repeat:-1});gsap.to(f,{y:cq(.8),duration:.9+i*.2,ease:'sine.inOut',yoyo:true,repeat:-1})});
-    [R(L,'.sflagL'),R(L,'.sflagR')].forEach((f,i)=>gsap.to(f,{skewY:i?-4:4,transformOrigin:i?'100% 50%':'0% 50%',duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut'}));
-    gsap.to(R(L,'.depth'),{opacity:1,duration:.5,delay:.3});
-    gsap.fromTo(R(L,'.sdepth'),{opacity:0},{opacity:1,duration:.4,delay:.3});this.count(dep,TunnelScene.DEPTH_M,1.8,.4);
-    gsap.to(R(L,'.skm'),{opacity:1,duration:.4});
-    // tren tünel yolunu izler (SVG path üzerinde konum + eğim)
-    const W=cq(15),H=W*322/1889,place=v=>{const p=path.getPointAtLength(v*len),q=path.getPointAtLength(Math.min(len,v*len+4));
-      const ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;tr.style.left=`calc(${p.x/16}% - ${W/2}px)`;tr.style.top=`calc(${p.y/9}% - ${H/2}px)`;tr.style.transform=`rotate(${ang}deg)`};
-    const o={v:0};place(0);
-    gsap.timeline({delay:.6,repeat:-1,repeatDelay:1}).set(tr,{opacity:1})
-      .fromTo(o,{v:0},{v:1,duration:9,ease:'none',onUpdate(){place(o.v);km.textContent=Math.round(TunnelScene.KM*Math.min(1,Math.max(0,(o.v-.04)/.92)))}})
-      .set(tr,{opacity:0});
-    this.later(.6,()=>this.snd.train())}
-  // 3) İçinden bakış: iki tren tüneli + ortada servis tüneli, aralarında geçitler
-  front(){const L=this.layer('front');
-    [['.tube1','.b1'],['.tube3','.b3'],['.tube2','.b2']].forEach(([t,b],i)=>{
-      gsap.fromTo(R(L,t),{opacity:0,scale:.6,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.7,ease:'back.out(1.6)',delay:.3+i*1.1});
-      gsap.fromTo(R(L,b),{opacity:0,scale:0},{opacity:1,scale:1,duration:.5,ease:'back.out(2.5)',delay:.6+i*1.1})});
-    gsap.to(R(L,'.tpass'),{opacity:1,duration:.6,delay:3.6});
-    gsap.to(RA(L,'.hl'),{opacity:.35,duration:.5,yoyo:true,repeat:-1,ease:'sine.inOut',stagger:.15,delay:1});
-    gsap.fromTo(R(L,'.tfront1'),{scale:.85,transformOrigin:'50% 100%'},{scale:1,duration:1.4,yoyo:true,repeat:-1,ease:'sine.inOut'});
-    gsap.fromTo(R(L,'.tfront3'),{scale:1,transformOrigin:'50% 100%'},{scale:.85,duration:1.4,yoyo:true,repeat:-1,ease:'sine.inOut'})}
 }
 
 boot(TunnelScene);

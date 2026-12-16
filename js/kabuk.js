@@ -15,14 +15,13 @@ const SAYFALAR=[
   'slides/10-futbol.html',
   'slides/11-shakespeare.html',
   'slides/12-mans-tuneli.html',
-  'slides/13-metro.html',
-  'slides/14-soru-otobus.html',
-  'slides/15-soru-yemek.html',
-  'slides/16-soru-dil.html',
-  'slides/17-soru-saray.html',
-  'slides/18-soru-kopru.html',
-  'slides/19-soru-bayrak.html',
-  'slides/20-goodbye.html'
+  'slides/13-soru-otobus.html',
+  'slides/14-soru-yemek.html',
+  'slides/15-soru-dil.html',
+  'slides/16-soru-saray.html',
+  'slides/17-soru-kopru.html',
+  'slides/18-soru-bayrak.html',
+  'slides/19-goodbye.html'
 ];
 function assert(c,msg){if(!c){const e=new Error('ASSERT: '+msg);console.error(e);throw e}}
 const stage=document.getElementById('stage');
@@ -84,10 +83,10 @@ class SoundBank{
       dispose:()=>{dead=true;this.live.forEach(h=>{if(h.scope===id){h.stop();this.live.delete(h)}})},
       bong:()=>p('bigben'),boat:()=>p('ship',{vol:.7}),horn:()=>p('bus'),jet:()=>p('plane',{vol:.6}),
       rainLoop:()=>p('rain',{loop:true,fadeIn:1}),cheer:()=>p('goal'),whistle:()=>p('whistle',{vol:.6}),clap:()=>p('clap',{vol:.7}),
-      train:()=>p('train',{vol:.7}),metro:()=>p('metro',{vol:.8}),gap:()=>p('gap',{vol:1}),
+      train:()=>p('train',{vol:.7}),
       ding(){},chime(){},fanfare(){},firework(){},kick(){},clink(){},pop(){}}}
 }
-const sounds=new SoundBank({bigben:'ses/bigben.mp3',ship:'ses/gemi.mp3',rain:'ses/yagmur.mp3',goal:'ses/gol.mp3',bus:'ses/otobus.mp3',plane:'ses/ucak.mp3',clap:'ses/alkis.mp3',whistle:'ses/duduk.mp3',train:'ses/tren.mp3',metro:'ses/metro.mp3',gap:'ses/mindthegap.mp3'});
+const sounds=new SoundBank({bigben:'ses/bigben.mp3',ship:'ses/gemi.mp3',rain:'ses/yagmur.mp3',goal:'ses/gol.mp3',bus:'ses/otobus.mp3',plane:'ses/ucak.mp3',clap:'ses/alkis.mp3',whistle:'ses/duduk.mp3',train:'ses/tren.mp3'});
 const unlockAudio=()=>sounds.unlock();
 addEventListener('pointerdown',unlockAudio,true);addEventListener('touchend',unlockAudio,true);addEventListener('keydown',unlockAudio,true);
 

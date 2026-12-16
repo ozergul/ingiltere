@@ -65,7 +65,7 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
 .spot{position:absolute;left:22%;top:-10%;width:56%;height:110%;background:radial-gradient(ellipse 50% 60% at 50% 100%,rgba(255,240,180,.55),rgba(255,240,180,0) 70%);opacity:0;pointer-events:none}
 .flights i{position:absolute;bottom:20.5%;width:1.6cqw;height:1.6cqw;margin-left:-.8cqw;border-radius:50%;background:#FFE58A;box-shadow:0 0 1.4cqw #FFD23F}
 
-/* Manş Tüneli: harita → yandan kesit → 3 tünel (her biri bir katman) */
+/* Manş Tüneli: harita ve km sayaçları */
 .tv{position:absolute;inset:0;visibility:hidden}
 .tv.on{visibility:visible}
 .tv .pin{width:6cqw}
@@ -73,13 +73,7 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
 .chip{background:#fff;color:#14213D;border-radius:999px;padding:.6cqw 2.2cqw;font-size:3.4cqw;font-weight:800;box-shadow:0 .5cqw 0 rgba(0,0,0,.18);
   white-space:nowrap;font-variant-numeric:tabular-nums;opacity:0}
 .chip.sea{background:#1E6FB8;color:#fff}
-.fish{position:absolute;width:6cqw}
-.fish svg{width:100%;display:block}
-.bubble{position:absolute;width:1.5cqw;height:1.5cqw;border-radius:50%;border:.2cqw solid rgba(255,255,255,.75)}
-.tbadge{position:absolute;width:6cqw;height:6cqw;margin:-3cqw;border-radius:50%;background:#FFD23F;color:#14213D;font:800 4cqw/6cqw 'Baloo 2',system-ui,sans-serif;text-align:center;box-shadow:0 .4cqw 0 rgba(0,0,0,.2);opacity:0}
 
-/* Londra metrosu */
-.mgap{position:absolute;left:0;right:0;bottom:16.4%;height:1cqw;background:#FFD23F;box-shadow:0 0 2cqw #FFD23F;opacity:0;z-index:3}
 
 /* gerçek fotoğraf penceresi */
 #photo{position:absolute;inset:0;z-index:35;display:grid;place-items:center;pointer-events:none;visibility:hidden}

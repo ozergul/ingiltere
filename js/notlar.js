@@ -75,38 +75,29 @@ const NOTES=[
   "<b>Globe — Veli:</b> “Yazdığı oyunlar bu yuvarlak tiyatroda oynanıyor. Adı Globe (glob). Hâlâ Londra'da!”",
   "<b>Oyun:</b> Herkes oturduğu yerden oyuncu gibi eğilip selam versin, sonra hep birlikte alkış: <b>“Bravo!”</b>"]},
  {t:"12. Manş Tüneli",l:[
-  "<b>Akış:</b> Harita İngiltere'den denize yakınlaşır, bayraklar düşer, tren sesiyle çizgi çizilirken sayaç 50 km'ye kadar sayar, sonra mavi sayaç 38 km'yi gösterir. <b>İleri tuşu:</b> 1) denizin altındaki tünel 2) içeride 3 tünel.",
-  "<b>Harita — Veli:</b> “İngiltere bir ada, etrafı deniz. Ama denizin altında kocaman bir tünel var: Manş Tüneli! Bu taraf İngiltere, bu taraf Fransa.” Bayrakları gösterin.",
-  "Sayaç sayarken: “Tünel tam 50 kilometre! Bunun 38 kilometresi denizin altında!”",
-  "<b>1) Yandan bakış — Veli:</b> “Üstte gemi ve balıklar yüzüyor. Tren denizin altına iniyor, öbür tarafta çıkıyor!” Sarı ok derinliği sayar: “Denizin 75 metre altından geçiyor!” Herkes kollarını uzatıp tren olsun: <b>“Vınnn!”</b>",
-  "<b>2) İçeriden bakış — Veli:</b> “Aslında 3 tünel var! Birinde trenler Fransa'ya gidiyor, birinde İngiltere'ye dönüyor. Ortadaki küçük tünel tamirciler için.” Sayılar çıkarken birlikte sayın: “Bir, iki, üç!”",
+  "<b>Akış:</b> Harita İngiltere'den denize yakınlaşır, bayraklar düşer, tren sesiyle çizgi çizilirken sayaç 50 km'ye kadar sayar, sonra mavi sayaç 38 km'yi gösterir.",
+  "<b>Veli:</b> “İngiltere bir ada, etrafı deniz. Ama denizin altında kocaman bir tünel var: Manş Tüneli! Bu taraf İngiltere, bu taraf Fransa.” Bayrakları gösterin.",
+  "Sayaç sayarken: “Tünel tam 50 kilometre! Bunun 38 kilometresi denizin altında!” Herkes kollarını uzatıp tren olsun: <b>“Vınnn!”</b>",
   "Bilgi: 1994'te açıldı. Tren denizin altından yaklaşık 20 dakikada geçer."]},
- {t:"13. Londra metrosu",l:[
-  "<b>Akış:</b> Sokağın altında tüp şeklinde tünel; metro treni gelip durur. <b>İleri tuşu:</b> 1) “Mind the gap!” anonsu çalar, peron kenarı yanıp söner 2) tren yola çıkar 3-4) gerçek fotoğraflar.",
-  "<b>Veli:</b> “Londra'da yolların altında trenler var: metro! Adı Tube (tüüb), yani tüp. Çünkü tünelleri yuvarlak, tüp gibi.”",
-  "“Dünyanın ilk metrosu Londra'da yapılmış, çok uzun zaman önce, 1863'te!”",
-  "<b>1) Anons:</b> “Trende hep bir ses duyulur: Mind the gap! (maynd dı gep) Yani ‘Boşluğa dikkat!’ Tren ile peron arasında boşluk var.” Herkes 3 kez tekrar etsin: <b>“Mind the gap!”</b>",
-  "<b>2) Tren gidiyor:</b> Herkes el sallasın: “Bye bye!”",
-  "<b>Gerçek fotoğraflar:</b> Metro treni ve istasyon (yuvarlak kırmızı-mavi işaret) · Kırmızı metro treni önden."]},
- {t:"14. Hangisi? Otobüsün rengi",l:[
+ {t:"13. Hangisi? Otobüsün rengi",l:[
   "<b>Veli:</b> “İngiltere'nin meşhur iki katlı otobüsleri hangi renkti? Mavi mi, kırmızı mı, turuncu mu?” Çocuklar parmakla göstersin ve rengi söylesin.",
   "<b>İleri tuşu:</b> doğru resim (kırmızı otobüs) büyür, konfeti patlar. Hep birlikte <b>“Red bus!”</b> (red bas)."]},
- {t:"15. Hangisi? İngiltere'nin meşhur yiyeceği",l:[
+ {t:"14. Hangisi? İngiltere'nin meşhur yiyeceği",l:[
   "<b>Veli:</b> “İngilizlerin en meşhur yemeği hangisi? Pizza mı, simit mi, balık ve patates mi?” Çay saatini hatırlatabilirsiniz.",
   "<b>İleri tuşu:</b> doğru cevap <b>fish and chips</b> (fiş end çips). “Pizza İtalya'dan, simit de bizden!” Herkes karnını ovup “Yummy!” desin."]},
- {t:"16. Hangisi? Hangi dili konuşuyorlar?",l:[
+ {t:"15. Hangisi? Hangi dili konuşuyorlar?",l:[
   "<b>Veli:</b> İki kartı sırayla göstererek sesli okuyun: “Merhaba!”, “Hello!” Sonra sorun: “İngiltere'de insanlar hangi dili konuşur? Nasıl selam verirler?”",
   "<b>İleri tuşu:</b> doğru cevap <b>Hello!</b> “Evet! İngiltere'de <b>İngilizce</b> konuşulur.” Herkes el sallayıp “Hello!” desin. (Merhaba bizim dilimiz, Türkçe.)"]},
- {t:"17. Hangisi? Kral nerede yaşıyor?",l:[
+ {t:"16. Hangisi? Kral nerede yaşıyor?",l:[
   "<b>Veli:</b> “Kral nerede yaşıyordu? Saat kulesinde mi, köprüde mi, sarayda mı?”",
   "<b>İleri tuşu:</b> doğru cevap sarayı gösterir. “Evet! Buckingham Sarayı'nda.” Hep birlikte muhafız gibi hazır ol duruşu yapın."]},
- {t:"18. Hangisi? Ortası açılan köprü",l:[
+ {t:"17. Hangisi? Ortası açılan köprü",l:[
   "<b>Veli:</b> “Büyük gemiler geçerken ortası açılan hangisiydi?” İpucu verebilirsiniz: “Kollarımızla yapmıştık!”",
   "<b>İleri tuşu:</b> doğru cevap Tower Bridge. Herkes kollarıyla köprüyü bir kez daha açsın."]},
- {t:"19. Hangisi? İngiltere'nin bayrağı",l:[
+ {t:"18. Hangisi? İngiltere'nin bayrağı",l:[
   "<b>Veli:</b> “Dikkatli bakın, biraz zor! İngiltere'nin bayrağı hangisi?” Ortadaki ve sağdaki bayraklar birbirine benziyor: biri beyaz üstüne kırmızı artı, diğeri kırmızı üstüne beyaz artı.",
   "<b>İleri tuşu:</b> doğru cevap beyaz üstüne kırmızı artı. Hep birlikte havada artı çizin. (Sağdaki İsviçre bayrağı, soldaki bizim bayrağımız.)"]},
- {t:"20. Goodbye!",l:[
+ {t:"19. Goodbye!",l:[
   "<b>Veli:</b> “Gezimiz bitti, eve dönme zamanı!”",
   "Hep birlikte hareketlerle tekrar: Hello (el salla) – Please (avuçlar birleşik) – Thank you (el kalbe) – Goodbye (iki elle el salla).",
   "<b>Çocuk ve herkes:</b> <b>“Goodbye, England!”</b> (gudbay ingland). Goodbye = hoşça kal."]},

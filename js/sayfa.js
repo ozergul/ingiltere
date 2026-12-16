@@ -108,6 +108,8 @@ let sahne=null;
 function boot(SceneClass){
   const el=document.querySelector('.slide');assert(el,'sayfada .slide yok');
   sahne=new SceneClass(el);sahne.run(()=>sahne.onEnter());
+  // başlık (varsa) zıplayarak gelir
+  sahne.run(()=>el.querySelectorAll('.baslik').forEach(b=>gsap.fromTo(b,{scale:.4,opacity:0},{scale:1,opacity:1,duration:.8,ease:'back.out(2)',delay:.4})));
   window.__sahne=sahne;
   post({t:'hazir',id:el.id||'quiz',seq:sahne.sequence,backdrop:el.dataset.backdrop||''})}
 addEventListener('message',e=>{const m=e.data;if(!m||m.kanal!=='ingiltere'||e.source!==window.parent||!sahne)return;

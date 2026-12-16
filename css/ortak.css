@@ -156,3 +156,9 @@ body.sayfa{background:transparent}
 body.sayfa #stage{width:100vw;height:100vh;aspect-ratio:auto;box-shadow:none}
 body.sayfa .slide{visibility:visible}
 #photo.acik{pointer-events:auto}
+
+/* Slayt başlığı: mekânın/kişinin adı, resmi örtmeyen bir köşede */
+.baslik{position:absolute;z-index:6;pointer-events:none;white-space:nowrap;margin:0;
+  font-family:'Baloo 2','Arial Rounded MT Bold',system-ui,sans-serif;font-weight:800;font-size:6.4cqw;line-height:1;letter-spacing:.15cqw;
+  color:#fff;-webkit-text-stroke:.55cqw #C8102E;paint-order:stroke fill;
+  filter:drop-shadow(.25cqw 0 0 #14213D) drop-shadow(-.25cqw 0 0 #14213D) drop-shadow(0 .25cqw 0 #14213D) drop-shadow(0 -.25cqw 0 #14213D) drop-shadow(0 .8cqw .6cqw rgba(0,0,0,.35))}

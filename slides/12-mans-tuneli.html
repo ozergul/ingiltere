@@ -40,7 +40,7 @@ class TunnelScene extends Scene{
   // Harita: İngiltere'den Manş'a yakınlaş, bayraklar düşer, çizgi çizilirken km sayılır
   mapIntro(){const M=HARITA,L=this.$('.tv-map'),cam=R(L,'.tcam'),F=TunnelScene.FOLK,C=TunnelScene.CAL;
     R(L,'.tland').setAttribute('d',M.land);R(L,'.ten').setAttribute('d',M.en);
-    const mid=[(F[0]+C[0])/2,(F[1]+C[1])/2],A={cx:M.england[0],cy:M.england[1],k:16},B={cx:mid[0],cy:mid[1],k:150},V={...A};
+    const mid=[(F[0]+C[0])/2,(F[1]+C[1])/2],A={cx:(M.england[0]+mid[0])/2,cy:(M.england[1]+mid[1])/2+1.5,k:11},B={cx:mid[0],cy:mid[1],k:150},V={...A};
     const scr=p=>[(p[0]-V.cx)*V.k+800,(p[1]-V.cy)*V.k+450];
     const pins=[[R(L,'.tpinEN'),F],[R(L,'.tpinFR'),C]];
     const apply=()=>{cam.setAttribute('transform',`translate(800 450) scale(${V.k}) translate(${-V.cx} ${-V.cy})`);
@@ -49,8 +49,8 @@ class TunnelScene extends Scene{
     const lines=RA(L,'.troute,.troute2');lines.forEach(l=>{l.setAttribute('x1',F[0]);l.setAttribute('y1',F[1]);l.setAttribute('x2',F[0]);l.setAttribute('y2',F[1])});
     const km=R(L,'.tkm b');km.textContent='0';
     const t={v:0},d={v:0},drop=el=>gsap.fromTo(el,{opacity:0,y:-cq(6)},{opacity:1,y:0,duration:.5,ease:'bounce.out'});
-    gsap.timeline({delay:.2})
-     .to(t,{v:1,duration:1.2,ease:'power2.inOut',onUpdate(){V.cx=A.cx+(B.cx-A.cx)*t.v;V.cy=A.cy+(B.cy-A.cy)*t.v;V.k=A.k*Math.pow(B.k/A.k,t.v);apply()}})
+    gsap.timeline({delay:1.5})
+     .to(t,{v:1,duration:3,ease:'power1.inOut',onUpdate(){V.cx=A.cx+(B.cx-A.cx)*t.v;V.cy=A.cy+(B.cy-A.cy)*t.v;V.k=A.k*Math.pow(B.k/A.k,t.v);apply()}})
      .add(drop(pins[0][0])).add(drop(pins[1][0]),'<')
      .to(R(L,'.tkm'),{opacity:1,duration:.4})
      .to(d,{v:1,duration:1.5,ease:'none',onUpdate(){const x=F[0]+(C[0]-F[0])*d.v,y=F[1]+(C[1]-F[1])*d.v;

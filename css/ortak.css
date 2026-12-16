@@ -76,11 +76,11 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
 
 
 /* gerçek fotoğraf penceresi */
-#photo{position:absolute;inset:0;z-index:35;display:grid;place-items:center;pointer-events:none;visibility:hidden}
-#photo .dim{position:absolute;inset:0;background:rgba(10,20,40,.45)}
-#photo .frame{position:relative;background:#fff;padding:.8cqw;border-radius:.5cqw;box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.45)}
-#photo video{display:none;max-width:94cqw;max-height:52.5cqw}
-#photo img{display:block;max-width:94cqw;max-height:52.5cqw;width:auto;height:auto;object-fit:contain}
+#photo{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;visibility:hidden}
+#photo .dim{position:absolute;inset:0;background:rgba(8,14,30,.82)}
+#photo .frame{position:relative;background:#fff;padding:min(.6vw,1.1vh);border-radius:min(.5vw,.9vh);box-shadow:0 1.5vh 4vh rgba(0,0,0,.5)}
+#photo img,#photo video{display:block;width:auto;height:auto;max-width:96vw;max-height:94vh;max-height:94dvh;object-fit:contain}
+#photo video{display:none}
 
 /* yağmur */
 .rain{position:absolute;inset:0;pointer-events:none}

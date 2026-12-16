@@ -30,21 +30,24 @@ let parts=[]; // eski fotoğraf kodu uyumluluğu (konfeti artık sayfalarda)
 
 /* ---- gerçek fotoğraf penceresi ---- */
 const photo=document.getElementById('photo'),pframe=photo.querySelector('.frame'),pimg=photo.querySelector('img'),pvid=photo.querySelector('video');
+// Fotoğraf/video pencerenin neredeyse tamamını kaplar, en-boy oranı korunur (sahnenin 16:9 kutusundan bağımsız)
+let photoAR=1.5;
+function fitPhoto(){const el=pvid.style.display==='block'?pvid:pimg,pad=2*Math.min(innerWidth*.006,innerHeight*.011);
+  const maxW=innerWidth*.96-pad,maxH=(window.visualViewport?visualViewport.height:innerHeight)*.94-pad;
+  const w=Math.min(maxW,maxH*photoAR);el.style.width=w+'px';el.style.height=(w/photoAR)+'px'}
+addEventListener('resize',()=>{if(photo.style.visibility==='visible')fitPhoto()});
 function showPhoto(src){gsap.killTweensOf([pframe,photo.querySelector('.dim')]);
   const isVid=/\.mp4$/i.test(src);
   const open=()=>{photo.style.visibility='visible';
     if(isVid){pimg.style.display='none';pvid.style.display='block';pvid.src=src;pvid.currentTime=0;pvid.play().catch(()=>{});
-      // video ekranı doldurur
-      const fitV=()=>{const ar=pvid.videoWidth/pvid.videoHeight||16/9;pvid.style.width=Math.min(94,52.5*ar)+'cqw'};
-      pvid.style.width='93cqw';
-      if(pvid.readyState>=1)fitV();else pvid.onloadedmetadata=fitV}
+      const fitV=()=>{photoAR=pvid.videoWidth/pvid.videoHeight||16/9;fitPhoto()};
+      photoAR=16/9;fitPhoto();if(pvid.readyState>=1)fitV();else pvid.onloadedmetadata=fitV}
     else{pvid.pause();pvid.style.display='none';pimg.style.display='block';pimg.src=src;
-      // küçük fotoğraflar da ekranı doldursun: en-boy oranına göre en büyük boyut
-      const fit=()=>{const ar=pimg.naturalWidth/pimg.naturalHeight||1.5;pimg.style.width=Math.min(94,52.5*ar)+'cqw';pimg.style.height='auto'};
+      const fit=()=>{photoAR=pimg.naturalWidth/pimg.naturalHeight||1.5;fitPhoto()};
       if(pimg.complete&&pimg.naturalWidth)fit();else pimg.onload=fit}
     gsap.fromTo(photo.querySelector('.dim'),{opacity:0},{opacity:1,duration:.4});
-    gsap.fromTo(pframe,{scale:.2,rotation:-14,opacity:0},{scale:1,rotation:(Math.random()*2-1),opacity:1,duration:.7,ease:'back.out(1.6)'})};
-  if(photo.style.visibility==='visible')gsap.to(pframe,{x:cq(60),rotation:20,opacity:0,duration:.35,ease:'power2.in',onComplete:()=>{gsap.set(pframe,{x:0});open()}});
+    gsap.fromTo(pframe,{scale:.2,rotation:-14,opacity:0},{scale:1,rotation:(Math.random()*2-1)*.6,opacity:1,duration:.7,ease:'back.out(1.6)'})};
+  if(photo.style.visibility==='visible')gsap.to(pframe,{x:innerWidth*.6,rotation:20,opacity:0,duration:.35,ease:'power2.in',onComplete:()=>{gsap.set(pframe,{x:0});open()}});
   else open()}
 function hidePhoto(){pvid.pause();gsap.killTweensOf([pframe,photo.querySelector('.dim')]);gsap.set(pframe,{x:0});photo.style.visibility='hidden'}
 
@@ -153,7 +156,7 @@ addEventListener('message',e=>{const m=e.data;if(!m||m.kanal!=='ingiltere')retur
   else if(m.t==='hata')console.error('Slayt '+(director.i+1)+': '+m.msg)});
 addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Enter','Backspace'].includes(e.key))e.preventDefault();tus(e.key)});
 // Fotoğraf açıkken tıklamak kapatır (dokunmatikte sağ taraf ileri, sol geri)
-photo.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){const r=stage.getBoundingClientRect();(e.clientX-r.left)>r.width*.35?next():prev()}else hidePhoto()});
+photo.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')e.clientX>innerWidth*.35?next():prev();else hidePhoto()});
 document.getElementById('rotate').addEventListener('click',()=>document.body.classList.add('rot-ok'));
 document.getElementById('bNotes').onclick=e=>{e.stopPropagation();notes.classList.toggle('show')};
 document.getElementById('bFull').onclick=e=>{e.stopPropagation();fullscreen()};

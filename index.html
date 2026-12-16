@@ -24,6 +24,10 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
 
 #s-map .land{fill:#F4EAD2;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
 #s-map .tr{fill:#E30A17;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke}
+#s-map .ldn-o{fill:#E30A17;stroke:#fff;stroke-width:7;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#s-map .ldn-f{fill:#E30A17}
+.larrow{position:absolute;width:11cqw;opacity:0;pointer-events:none;filter:drop-shadow(0 .4cqw .4cqw rgba(0,0,0,.35));z-index:4}
+.larrow svg{width:100%;display:block}
 #s-map .en{fill:#FFC93C;stroke:#B98500;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .mapbtn{position:absolute;border:none;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 .6cqw .5cqw rgba(0,0,0,.3))}
 .mapbtn svg{width:100%;display:block}
@@ -42,9 +46,6 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
 .mapbtn.replay{width:5cqw;left:1.6cqw;top:1.6cqw;visibility:hidden}
 .wflag{position:absolute;filter:drop-shadow(0 1cqw .8cqw rgba(0,0,0,.25))}
 .wflag i{position:absolute;top:0;height:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 300' preserveAspectRatio='none'%3E%3Crect width='500' height='300' fill='white'/%3E%3Crect y='120' width='500' height='60' fill='%23CE1124'/%3E%3Crect x='220' width='60' height='300' fill='%23CE1124'/%3E%3C/svg%3E");background-repeat:no-repeat}
-.ldn{position:absolute;width:0;height:0;pointer-events:none;z-index:4}
-.lstar{position:absolute;left:-3cqw;top:-3cqw;width:6cqw;height:6cqw;display:grid;place-items:center;font-size:6cqw;line-height:1;color:#FFD23F;text-shadow:0 0 1.2cqw #fff,0 0 2.5cqw #FFD23F;-webkit-text-stroke:.25cqw #B98500}
-.lic{position:absolute;height:auto;filter:drop-shadow(0 .5cqw .4cqw rgba(0,0,0,.35))}
 .pin{position:absolute;width:7cqw;opacity:0;pointer-events:none}
 .pin .pflag{width:100%;margin-left:45%;filter:drop-shadow(0 .3cqw .3cqw rgba(0,0,0,.3))}
 .pin .pflag svg{width:100%;display:block}
@@ -144,15 +145,12 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
   <svg class="scene" viewBox="0 0 1600 900">
     <defs><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BB8E8"/><stop offset="1" stop-color="#3A8DC8"/></linearGradient></defs>
     <rect width="1600" height="900" fill="url(#seaG)"/>
-    <g id="cam"><path class="land"/><path class="tr"/><path class="en"/></g>
+    <g id="cam"><path class="land"/><path class="tr"/><path class="en"/><g class="ldnwrap" opacity="0"><path class="ldn-o"/><path class="ldn-f"/></g></g>
   </svg>
   <svg class="scene" viewBox="0 0 1600 900"><line id="route" stroke="#fff" stroke-width="7" stroke-dasharray="18 14" stroke-linecap="round" opacity="0"/></svg>
   <div class="pin" id="pinTR"><div class="pflag"><svg viewBox="0 0 300 200"><rect width="300" height="200" rx="10" fill="#E30A17"/><circle cx="112" cy="100" r="50" fill="#fff"/><circle cx="125" cy="100" r="40" fill="#E30A17"/><polygon points="151.0,100.0 172.2,93.3 172.2,71.7 185.3,89.9 206.7,83.3 193.5,100.0 206.7,116.7 185.3,110.1 172.2,128.3 172.2,106.7" fill="#fff"/></svg></div><i></i></div>
   <div class="pin" id="pinEN"><div class="pflag"><svg viewBox="0 0 300 200"><rect width="300" height="200" rx="10" fill="#fff" stroke="#ddd" stroke-width="4"/><rect y="80" width="300" height="40" fill="#CE1124"/><rect x="130" width="40" height="200" fill="#CE1124"/></svg></div><i></i></div>
-  <div class="ldn"><div class="lstar">★</div>
-    <img class="lic l1" src="canva/bigben.png" alt="" style="width:5.5cqw;left:-16cqw;bottom:5cqw">
-    <img class="lic l2" src="canva/londoneye.png" alt="" style="width:11cqw;left:-8cqw;bottom:13cqw">
-    <img class="lic l3" src="canva/bus.png" alt="" style="width:11cqw;left:5cqw;bottom:5cqw"></div>
+  <div class="larrow"><svg viewBox="0 0 120 120"><path d="M112 8 L40 80" stroke="#fff" stroke-width="22" stroke-linecap="round"/><polygon points="8,112 18,52 68,102" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M112 8 L40 80" stroke="#E30A17" stroke-width="13" stroke-linecap="round"/><polygon points="8,112 18,52 68,102" fill="#E30A17" stroke="#E30A17" stroke-width="2" stroke-linejoin="round"/></svg></div>
   <img class="mplane" src="canva/plane.png" alt="">
   <div class="km">✈️ <b>0</b> km</div>
   <div class="intro">
@@ -433,7 +431,7 @@ const NOTES=[
   "<b>Veli:</b> “Kuş uçuşu tam 2.834 kilometre! Uçakla yaklaşık 4 saat sürüyor.” Sayaç uçakla birlikte sayar.",
   "İngiltere bayrağı düşünce harita İngiltere'ye yaklaşır: “Sarı yer İngiltere! İngiltere bir adanın üstünde, etrafı deniz.”",
   "Bayrağı gösterin: “İngiltere'nin bayrağı: beyaz üstüne kırmızı bir artı.” Çocuklar havada parmaklarıyla artı çizsin.",
-  "Londra'da yıldız parlayınca: “Bizim başkentimiz Ankara, İngiltere'nin başkenti Londra! Başkent, ülkenin en önemli şehri.” Herkes “London!” (landın) desin."]},
+  "Harita Londra'ya yaklaşıp şehir kırmızı yanınca: “Bizim başkentimiz Ankara, İngiltere'nin başkenti Londra! Başkent, ülkenin en önemli şehri.” Herkes “London!” (landın) desin."]},
  {t:"2. İngiltere'nin bayrağı",l:[
   "<b>Veli:</b> “Bakın, bu İngiltere'nin bayrağı! Rüzgârda dalgalanıyor.”",
   "“Hangi renkler var?” Çocuklar söylesin: <b>beyaz</b> ve <b>kırmızı</b>. “Beyazın üstünde kocaman kırmızı bir artı var.”",
@@ -625,8 +623,8 @@ const cq=n=>n*stage.clientWidth/100; // sahne genişliğinin %n'i, piksel olarak
 function autoPhotos(s){}
 const ENTER={
  's-map'(s){const M=HARITA,cam=R(s,'#cam'),pl=R(s,'.mplane'),line=R(s,'#route'),kmB=R(s,'.km b'),pTR=R(s,'#pinTR'),pEN=R(s,'#pinEN');
-   R(s,'.land').setAttribute('d',M.land);R(s,'.tr').setAttribute('d',M.tr);R(s,'.en').setAttribute('d',M.en);
-   const WORLD={cx:800,cy:430,k:1},EU={cx:(M.ankara[0]+M.london[0])/2,cy:(M.ankara[1]+M.london[1])/2,k:5.5},EN={cx:M.england[0],cy:M.england[1],k:16};
+   R(s,'.land').setAttribute('d',M.land);R(s,'.tr').setAttribute('d',M.tr);R(s,'.en').setAttribute('d',M.en);RA(s,'.ldn-o,.ldn-f').forEach(e=>e.setAttribute('d',M.ldn));
+   const WORLD={cx:800,cy:430,k:1},EU={cx:(M.ankara[0]+M.london[0])/2,cy:(M.ankara[1]+M.london[1])/2,k:5.5},EN={cx:M.england[0],cy:M.england[1],k:16},LDN={cx:M.ldnc[0],cy:M.ldnc[1],k:60};
    const C={...WORLD},scr=p=>[(p[0]-C.cx)*C.k+800,(p[1]-C.cy)*C.k+450];
    const place=(el,p)=>{const [x,y]=scr(p);el.style.left=x/16+'%';el.style.top=y/9+'%'};
    const apply=()=>{cam.setAttribute('transform',`translate(800 450) scale(${C.k}) translate(${-C.cx} ${-C.cy})`);place(pTR,M.ankara);place(pEN,M.london)};
@@ -636,7 +634,7 @@ const ENTER={
    if(!tw.querySelector('span'))tw.innerHTML=[...tw.textContent].map(c=>`<span>${c}</span>`).join('');
    const pulse=gsap.fromTo(R(s,'.en'),{fill:'#FFC93C'},{fill:'#FFF0B0',duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut',paused:true});
    const reset=()=>{Object.assign(C,WORLD);apply();fly.v=0;kmB.textContent='0';pulse.pause(0);
-     gsap.set([pl,line,km,pTR,pEN],{opacity:0});gsap.set(R(s,'.ldn'),{autoAlpha:0});gsap.killTweensOf(RA(s,'.lstar,.lic'));gsap.set(bReplay,{autoAlpha:0})};
+     gsap.set([pl,line,km,pTR,pEN],{opacity:0});gsap.killTweensOf(RA(s,'.ldnwrap,.ldn-f,.larrow'));gsap.set(R(s,'.ldnwrap'),{opacity:0});gsap.set(R(s,'.ldn-f'),{fill:'#E30A17'});gsap.set(R(s,'.larrow'),{opacity:0,x:0,y:0});gsap.set(bReplay,{autoAlpha:0})};
    gsap.set([pTR,pEN],{xPercent:-45,yPercent:-100});reset();
    gsap.fromTo(R(s,'.introbg'),{scale:1},{scale:1.12,duration:24,ease:'none'});
    gsap.fromTo(R(s,'.tflag'),{y:-cq(8),opacity:0,rotation:-20},{y:0,opacity:1,rotation:0,duration:.9,ease:'back.out(2)',delay:.2});
@@ -662,12 +660,15 @@ const ENTER={
     .to([line,R(s,'.km')],{opacity:0,duration:.6},10.6)
     .call(()=>pulse.play(),null,9)
     .add(zoom(EU,EN,2.6),10.6)
-    .call(()=>{const L=R(s,'.ldn'),[x,y]=scr(M.london);L.style.left=x/16+'%';L.style.top=(y/9)+'%';gsap.set(L,{autoAlpha:1});
-      gsap.fromTo(R(s,'.lstar'),{scale:0,rotation:-180},{scale:1,rotation:0,duration:.8,ease:'back.out(2)'});
-      gsap.to(R(s,'.lstar'),{scale:1.15,duration:.7,yoyo:true,repeat:-1,ease:'sine.inOut',delay:.8});
-      RA(s,'.lic').forEach((ic,i)=>{gsap.fromTo(ic,{y:cq(6),scale:0,opacity:0},{y:0,scale:1,opacity:1,duration:.7,ease:'back.out(2.2)',delay:.6+i*.35});
-        gsap.to(ic,{y:-cq(.8),duration:.5,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.4+i*.35})});
-      confetti(90,x/1600,y/900)},null,13.3);
+    .to(pEN,{opacity:0,duration:.4},13.2)
+    .add(zoom(EN,LDN,2.4),13.4)
+    .call(()=>{const W=R(s,'.ldnwrap'),A=R(s,'.larrow'),[x,y]=scr(M.ldnc);
+      gsap.to(W,{opacity:1,duration:.5});
+      gsap.fromTo(R(s,'.ldn-f'),{fill:'#E30A17'},{fill:'#FF8A94',duration:.6,yoyo:true,repeat:-1,ease:'sine.inOut',delay:.5});
+      A.style.left=(x/16+5)+'%';A.style.top=(y/9-27)+'%';
+      gsap.fromTo(A,{opacity:0,x:cq(6),y:-cq(6)},{opacity:1,x:0,y:0,duration:.6,ease:'back.out(1.6)'});
+      gsap.to(A,{x:-cq(1.2),y:cq(1.2),duration:.45,yoyo:true,repeat:-1,ease:'sine.inOut',delay:.6});
+      confetti(90,x/1600,y/900)},null,15.9);
    // Başlat: buton ya da ileri tuşu. Yenile: animasyonu baştan oynatır.
    s._start=()=>{if(tl.progress()>0||s._started)return;s._started=true;reset();
      gsap.to(RA(s,'.tword span'),{y:-cq(40),opacity:0,rotation:()=>gsap.utils.random(-40,40),duration:.6,ease:'power2.in',stagger:.04,overwrite:true});

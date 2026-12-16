@@ -677,37 +677,84 @@ function hidePhoto(){pvid.pause();gsap.killTweensOf([pframe,photo.querySelector(
 
 
 /* ============ SESLER: gerçek kayıtlar (ses/ klasörü, serbest lisanslı) ============ */
-const SFILES={bigben:'ses/bigben.mp3',ship:'ses/gemi.mp3',rain:'ses/yagmur.mp3',goal:'ses/gol.mp3',bus:'ses/otobus.mp3',plane:'ses/ucak.mp3',clap:'ses/alkis.mp3',whistle:'ses/duduk.mp3',train:'ses/tren.mp3'};
-let playing=[];
-// Telefonlarda (özellikle iPhone) ses ancak bir dokunuşla açılabilir: ilk dokunuşta/tuşta ses motorunu açıp dosyaları yükleriz.
-let ACX=null;const BUF={};
-function unlockAudio(){try{if(!ACX){ACX=new(window.AudioContext||window.webkitAudioContext)();
-    Object.entries(SFILES).forEach(([k,u])=>fetch(u).then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,no)=>ACX.decodeAudioData(ab,ok,no))).then(b=>BUF[k]=b).catch(()=>{}))}
-  if(ACX.state==='suspended')ACX.resume();
-  const sb=ACX.createBufferSource();sb.buffer=ACX.createBuffer(1,1,22050);sb.connect(ACX.destination);sb.start(0)}catch(e){}}
+// Telefonlarda (özellikle iPhone) ses ancak bir dokunuşla açılabilir: ilk dokunuşta/tuşta ses motoru açılır ve dosyalar yüklenir.
+// Her slayt girişinde scene() yeni bir kapsam açar: önceki tüm sesler susar, eski kapsamdan gelen geç çağrılar (gecikmeli
+// callback, unutulmuş tween) hiçbir şey çalmaz. Slaytlar sese sadece kendilerine verilen kapsamla (snd) erişir.
+class SoundBank{
+  constructor(files){this.files=files;this.ac=null;this.buf={};this.live=new Set();this.id=0}
+  unlock(){try{if(!this.ac){this.ac=new(window.AudioContext||window.webkitAudioContext)();
+      Object.entries(this.files).forEach(([k,u])=>fetch(u).then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,no)=>this.ac.decodeAudioData(ab,ok,no))).then(b=>this.buf[k]=b).catch(()=>{}))}
+    if(this.ac.state==='suspended')this.ac.resume();
+    const sb=this.ac.createBufferSource();sb.buffer=this.ac.createBuffer(1,1,22050);sb.connect(this.ac.destination);sb.start(0)}catch(e){}}
+  play(name,{vol=.8,loop=false,fadeIn=0}={},scope=this.id){const ac=this.ac,b=this.buf[name];let h;
+    if(ac&&b&&ac.state==='running'){const src=ac.createBufferSource(),g=ac.createGain();src.buffer=b;src.loop=loop;
+      const t=ac.currentTime;g.gain.setValueAtTime(fadeIn?0.0001:vol,t);if(fadeIn)g.gain.exponentialRampToValueAtTime(vol,t+fadeIn);
+      src.connect(g).connect(ac.destination);src.start();
+      h={stop:()=>{try{g.gain.setTargetAtTime(0.0001,ac.currentTime,.04);src.stop(ac.currentTime+.2)}catch(e){}}};
+      src.onended=()=>this.live.delete(h)}
+    else{const url=this.files[name];if(!url)return null;const a=new Audio(url);a.volume=vol;a.loop=loop;let stopped=false;
+      a.play().then(()=>{if(stopped)a.pause()}).catch(()=>{});
+      h={stop:()=>{stopped=true;try{gsap.to(a,{volume:0,duration:.15,onComplete:()=>a.pause()})}catch(e){a.pause()}}};
+      a.onended=()=>this.live.delete(h)}
+    h.name=name;h.scope=scope;this.live.add(h);return h}
+  stopAll(){this.live.forEach(h=>h.stop());this.live.clear()}
+  // Yeni sahne kapsamı: önceki tüm sesler susar; dispose() ya da sonraki scene() çağrısından sonra bu kapsam hiçbir şey çalmaz
+  scene(){const id=++this.id;this.stopAll();let dead=false;
+    const alive=()=>!dead&&id===this.id,p=(n,o)=>alive()?this.play(n,o,id):null;
+    // Gerçek kaydı olmayan eski efektler (ding, chime…) sessiz kalır
+    return {alive,play:p,stopAll:()=>{if(alive())this.stopAll()},
+      dispose:()=>{dead=true;this.live.forEach(h=>{if(h.scope===id){h.stop();this.live.delete(h)}})},
+      bong:()=>p('bigben'),boat:()=>p('ship',{vol:.7}),horn:()=>p('bus'),jet:()=>p('plane',{vol:.6}),
+      rainLoop:()=>p('rain',{loop:true,fadeIn:1}),cheer:()=>p('goal'),whistle:()=>p('whistle',{vol:.6}),clap:()=>p('clap',{vol:.7}),
+      train:()=>p('train',{vol:.7}),
+      ding(){},chime(){},fanfare(){},firework(){},kick(){},clink(){},pop(){}}}
+}
+const sounds=new SoundBank({bigben:'ses/bigben.mp3',ship:'ses/gemi.mp3',rain:'ses/yagmur.mp3',goal:'ses/gol.mp3',bus:'ses/otobus.mp3',plane:'ses/ucak.mp3',clap:'ses/alkis.mp3',whistle:'ses/duduk.mp3',train:'ses/tren.mp3'});
+const unlockAudio=()=>sounds.unlock();
 addEventListener('pointerdown',unlockAudio,true);addEventListener('touchend',unlockAudio,true);addEventListener('keydown',unlockAudio,true);
-function play(name,o={}){const vol=o.vol??.8;
-  if(ACX&&BUF[name]&&ACX.state==='running'){const src=ACX.createBufferSource(),g=ACX.createGain();src.buffer=BUF[name];src.loop=!!o.loop;
-    const t=ACX.currentTime;g.gain.setValueAtTime(o.fadeIn?0.0001:vol,t);if(o.fadeIn)g.gain.exponentialRampToValueAtTime(vol,t+o.fadeIn);
-    src.connect(g).connect(ACX.destination);src.start();const h={stop(){try{g.gain.setTargetAtTime(0.0001,ACX.currentTime,.12);src.stop(ACX.currentTime+.5)}catch(e){}}};playing.push(h);return h}
-  const url=SFILES[name];if(!url)return;try{const a=new Audio(url);a.volume=vol;a.loop=!!o.loop;a.play().catch(()=>{});
-    const h={stop(){try{gsap.to(a,{volume:0,duration:.4,onComplete:()=>a.pause()})}catch(e){a.pause()}}};playing.push(h);return h}catch(e){}}
-function stopLoops(){playing.forEach(h=>h.stop());playing=[]}
-// Eski sentetik seslerin yerine: sadece gerçek kaydı olanlar çalar, diğerleri sessiz
-const SND={bong(){play('bigben')},boat(){play('ship',{vol:.7})},horn(){play('bus')},jet(){play('plane',{vol:.6})},
-  rainLoop(){play('rain',{loop:true,fadeIn:1})},cheer(){play('goal')},whistle(){play('whistle',{vol:.6})},clap(){play('clap',{vol:.7})},
-  ding(){},chime(){},fanfare(){},whoosh(){},beep(){},firework(){},kick(){},choo(){},magic(){},clink(){},pop(){},march(){return gsap.timeline()}};
-function noise(){}
 
-/* ============ SLAYT ANİMASYONLARI (GSAP) ============ */
+/* ============ SAHNE MİMARİSİ ============
+   Her slayt bir Scene alt sınıfıdır (Godot/Unity'deki sahne gibi). Yaşam döngüsü:
+     enter(snd) → onEnter()      slayt açılır: animasyonlar, sesler kurulur
+     advance()  → onStep(k)      ileri tuşu: önce gerçek fotoğraflar (Director), sonra sahneye özel adımlar (k = 1, 2…)
+     exit()     → onExit()       slayt kapanır: sahnenin tüm tween/zamanlayıcıları geri alınır, sesleri susar
+   Sahne içindeki her animasyon, gecikme ve ses kendi gsap.context'inde ve kendi ses kapsamında yaşar;
+   exit() sonrası sahneden hiçbir şey çalışamaz. Değişmezler assert ile denetlenir (bkz. Director.check). */
+function assert(c,msg){if(!c){const e=new Error('ASSERT: '+msg);console.error(e);throw e}}
 const R=(s,sel)=>s.querySelector(sel),RA=(s,sel)=>s.querySelectorAll(sel);
-function clouds(s){RA(s,'.cloud:not(.dark)').forEach((c,i)=>{gsap.fromTo(c,{left:`${-20+i*37}%`},{left:'110%',duration:60+i*15,ease:'none',repeat:-1})})}
 const cq=n=>n*stage.clientWidth/100; // sahne genişliğinin %n'i, piksel olarak
-// Otomatik gerçek görseller: data-auto-photo="a|b|c", ilk gecikme data-auto-delay (sn), aralık data-auto-gap (sn)
-// Gerçek fotoğraflar artık kendiliğinden açılmaz; ileri/geri tuşlarıyla sırayla açılır (data-auto-photo listesi)
-function autoPhotos(s){}
-const ENTER={
- 's-map'(s){const M=HARITA,cam=R(s,'#cam'),pl=R(s,'.mplane'),line=R(s,'#route'),kmB=R(s,'.km b'),pTR=R(s,'#pinTR'),pEN=R(s,'#pinEN');
+
+class Scene{
+  static matches(el){return el.id===this.id}
+  constructor(el){this.el=el;this.ctx=null;this.snd=null;this.step=0;this.active=false}
+  get photos(){return (this.el.dataset.autoPhoto||'').split('|').filter(Boolean)}
+  get extraSteps(){return +this.el.dataset.steps||0}
+  get totalSteps(){return this.photos.length+this.extraSteps}
+  $(q){return this.el.querySelector(q)}
+  $$(q){return this.el.querySelectorAll(q)}
+  // Sahne bağlamında çalıştır: sonradan (tıklama vb.) başlatılan animasyonlar da exit()'te geri alınır
+  run(fn){assert(this.active&&this.ctx,`${this.name}: kapalı sahnede run()`);return this.ctx.add(fn)}
+  later(sec,fn){return this.run(()=>gsap.delayedCall(sec,fn))}
+  get name(){return this.constructor.name+(this.el.id?'#'+this.el.id:'')}
+  enter(snd){assert(!this.active,`${this.name}: zaten açık`);assert(snd&&snd.alive(),`${this.name}: ses kapsamı geçersiz`);
+    this.active=true;this.step=0;this.snd=snd;this.el.classList.add('active');
+    // Önce boş bağlam kurulur; onEnter içindeki later()/run() çağrıları this.ctx'e ihtiyaç duyar
+    this.ctx=gsap.context(()=>{},this.el);this.ctx.add(()=>this.onEnter())}
+  advance(){assert(this.active,`${this.name}: kapalı sahnede advance()`);assert(this.step<this.totalSteps,`${this.name}: adım taştı`);
+    this.step++;const k=this.step-this.photos.length;if(k>0)this.run(()=>this.onStep(k))}
+  back(){assert(this.active&&this.step>0&&this.step<=this.photos.length,`${this.name}: geri adım geçersiz`);this.step--}
+  exit(){assert(this.active,`${this.name}: kapalı sahnede exit()`);
+    try{this.ctx.add(()=>this.onExit())}finally{this.snd.dispose();this.ctx.revert();this.ctx=null;this.snd=null;this.active=false;this.step=0;this.el.classList.remove('active')}}
+  onEnter(){}
+  onStep(k){}
+  onExit(){}
+  clouds(){this.$$('.cloud:not(.dark)').forEach((c,i)=>gsap.fromTo(c,{left:`${-20+i*37}%`},{left:'110%',duration:60+i*15,ease:'none',repeat:-1}))}
+}
+
+/* ---- 1. Harita ---- */
+class MapScene extends Scene{
+  static id='s-map';
+  onEnter(){const s=this.el,snd=this.snd,M=HARITA,cam=R(s,'#cam'),pl=R(s,'.mplane'),line=R(s,'#route'),kmB=R(s,'.km b'),pTR=R(s,'#pinTR'),pEN=R(s,'#pinEN');
    R(s,'.land').setAttribute('d',M.land);R(s,'.tr').setAttribute('d',M.tr);R(s,'.en').setAttribute('d',M.en);RA(s,'.ldn-o,.ldn-f').forEach(e=>e.setAttribute('d',M.ldn));
    const WORLD={cx:800,cy:430,k:1},EU={cx:(M.ankara[0]+M.london[0])/2,cy:(M.ankara[1]+M.london[1])/2,k:5.5},EN={cx:M.england[0],cy:M.england[1],k:16},LDN={cx:M.ldnc[0],cy:M.ldnc[1],k:60};
    const C={...WORLD},scr=p=>[(p[0]-C.cx)*C.k+800,(p[1]-C.cy)*C.k+450];
@@ -715,12 +762,12 @@ const ENTER={
    const apply=()=>{cam.setAttribute('transform',`translate(800 450) scale(${C.k}) translate(${-C.cx} ${-C.cy})`);place(pTR,M.ankara);place(pEN,M.london)};
    const zoom=(A,B,dur)=>{const t={v:0};return gsap.to(t,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){C.cx=A.cx+(B.cx-A.cx)*t.v;C.cy=A.cy+(B.cy-A.cy)*t.v;C.k=A.k*Math.pow(B.k/A.k,t.v);apply()}})};
    const fly={v:0};let A0,B0,ang;
-   const km=R(s,'.km'),bStart=R(s,'.intro'),bReplay=R(s,'.replay'),tw=R(s,'.tword');
+   const km=R(s,'.km'),bReplay=R(s,'.replay'),tw=R(s,'.tword');
    if(!tw.querySelector('span'))tw.innerHTML=[...tw.textContent].map(c=>`<span>${c}</span>`).join('');
    const pulse=gsap.fromTo(R(s,'.en'),{fill:'#FFC93C'},{fill:'#FFF0B0',duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut',paused:true});
-   const reset=()=>{Object.assign(C,WORLD);apply();fly.v=0;kmB.textContent='0';pulse.pause(0);
+   this.reset=()=>{Object.assign(C,WORLD);apply();fly.v=0;kmB.textContent='0';pulse.pause(0);
      gsap.set([pl,line,km,pTR,pEN],{opacity:0});gsap.killTweensOf(RA(s,'.ldnwrap,.ldn-f,.larrow'));gsap.set(R(s,'.ldnwrap'),{opacity:0});gsap.set(R(s,'.ldn-f'),{fill:'#E30A17'});gsap.set(R(s,'.larrow'),{opacity:0,x:0,y:0});gsap.set(bReplay,{autoAlpha:0})};
-   gsap.set([pTR,pEN],{xPercent:-45,yPercent:-100});reset();
+   gsap.set([pTR,pEN],{xPercent:-45,yPercent:-100});this.reset();
    gsap.fromTo(R(s,'.introbg'),{scale:1},{scale:1.12,duration:24,ease:'none'});
    gsap.fromTo(R(s,'.tflag'),{y:-cq(8),opacity:0,rotation:-20},{y:0,opacity:1,rotation:0,duration:.9,ease:'back.out(2)',delay:.2});
    gsap.to(R(s,'.tflag'),{rotation:4,skewY:3,duration:1.1,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.1});
@@ -728,18 +775,18 @@ const ENTER={
    gsap.to(RA(s,'.tword span'),{y:-cq(.8),duration:.9,ease:'sine.inOut',stagger:{each:.12,repeat:-1,yoyo:true},delay:2});
    gsap.fromTo(R(s,'.ribbon'),{scaleX:0,opacity:0},{scaleX:1,opacity:1,duration:.7,ease:'back.out(1.8)',delay:1.4});
    const drop=el=>gsap.fromTo(el,{opacity:0,y:-cq(6)},{opacity:1,y:0,duration:.7,ease:'bounce.out'});
-   const tl=gsap.timeline({paused:true,onComplete(){gsap.to(bReplay,{autoAlpha:1,duration:.5})}})
-    .add(drop(pTR),.4).call(()=>SND.ding(),null,.5)
+   this.tl=gsap.timeline({paused:true,onComplete(){gsap.to(bReplay,{autoAlpha:1,duration:.5})}})
+    .add(drop(pTR),.4).call(()=>snd.ding(),null,.5)
     .add(zoom(WORLD,EU,2.4),1.6)
     .call(()=>{A0=scr(M.ankara);B0=scr(M.london);ang=Math.atan2(B0[1]-A0[1],B0[0]-A0[0])*180/Math.PI;
       line.setAttribute('x1',A0[0]);line.setAttribute('y1',A0[1]);line.setAttribute('x2',A0[0]);line.setAttribute('y2',A0[1]);
       pl.style.left=A0[0]/16+'%';pl.style.top=A0[1]/9+'%';pl.style.transform=`translate(-50%,-50%) rotate(${ang-180}deg) scaleX(-1)`},null,4.1)
     .to([pl,line],{opacity:1,duration:.4},4.1).to(R(s,'.km'),{opacity:1,duration:.4},4.1)
-    .call(()=>SND.jet(4.4),null,4.2)
+    .call(()=>snd.jet(),null,4.2)
     .to(fly,{v:1,duration:4.2,ease:'power1.inOut',onUpdate(){const x=A0[0]+(B0[0]-A0[0])*fly.v,y=A0[1]+(B0[1]-A0[1])*fly.v;
       line.setAttribute('x2',x);line.setAttribute('y2',y);pl.style.left=x/16+'%';pl.style.top=y/9+'%';
       kmB.textContent=Math.round(M.km*fly.v).toLocaleString('tr-TR')}},4.4)
-    .add(drop(pEN),8.6).call(()=>{SND.ding();SND.chime()},null,8.7)
+    .add(drop(pEN),8.6).call(()=>{snd.ding();snd.chime()},null,8.7)
     .call(()=>confetti(120,B0[0]/1600,B0[1]/900),null,8.9)
     .to(pl,{opacity:0,duration:.5},9.6)
     .to([line,R(s,'.km')],{opacity:0,duration:.6},10.6)
@@ -753,165 +800,250 @@ const ENTER={
       A.style.left=(x/16+5)+'%';A.style.top=(y/9-27)+'%';
       gsap.fromTo(A,{opacity:0,x:cq(6),y:-cq(6)},{opacity:1,x:0,y:0,duration:.6,ease:'back.out(1.6)'});
       gsap.to(A,{x:-cq(1.2),y:cq(1.2),duration:.45,yoyo:true,repeat:-1,ease:'sine.inOut',delay:.6});
-      confetti(90,x/1600,y/900)},null,15.9);
-   // Başlat: buton ya da ileri tuşu. Yenile: animasyonu baştan oynatır.
-   s._start=()=>{if(tl.progress()>0||s._started)return;s._started=true;reset();
-     gsap.to(RA(s,'.tword span'),{y:-cq(40),opacity:0,rotation:()=>gsap.utils.random(-40,40),duration:.6,ease:'power2.in',stagger:.04,overwrite:true});
-     gsap.to([R(s,'.tflag'),],{opacity:0,y:-cq(4),duration:.4,overwrite:true});
-     gsap.to(R(s,'.introbg'),{scale:1.35,duration:1.2,ease:'power2.in',overwrite:true});
-     gsap.to(bStart,{autoAlpha:0,duration:.8,delay:.5,onComplete:()=>tl.play(0)})};
-   s._started=false;
-   s._tl=tl;
-   s._replay=()=>{reset();tl.play(0)}},
- 'river'(s){clouds(s);
-   if(R(s,'.boat')){gsap.fromTo(R(s,'.boat'),{left:'-20%'},{left:'105%',duration:20,ease:'none',repeat:-1});
-     gsap.to(R(s,'.boat'),{y:cq(-.4),rotation:1.2,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:-1})}
-   if(R(s,'.plane-b')){gsap.fromTo(R(s,'.plane-b'),{left:'-20%'},{left:'110%',duration:14,ease:'none',repeat:-1,delay:1});
-     gsap.to(R(s,'.plane-b'),{y:-cq(1),duration:1.6,ease:'sine.inOut',yoyo:true,repeat:-1});
-     gsap.to(R(s,'.bsunrays'),{rotation:360,svgOrigin:'1400 140',duration:24,ease:'none',repeat:-1});
-     gsap.to(R(s,'.bsun'),{scale:1.06,svgOrigin:'1400 140',duration:1.2,ease:'sine.inOut',yoyo:true,repeat:-1})}
-   if(R(s,'.kite')){RA(s,'.kite').forEach((k,i)=>{gsap.to(k,{rotation:i?-10:10,x:cq(i?-2:2),y:cq(1.5),transformOrigin:'50% 80%',duration:1.8+i*.5,ease:'sine.inOut',yoyo:true,repeat:-1})});
-     RA(s,'.pball').forEach(b=>{gsap.fromTo(b,{top:'105%'},{top:'-30%',duration:gsap.utils.random(10,15),ease:'none',repeat:-1,delay:-gsap.utils.random(0,12)});
-       gsap.to(b,{x:cq(gsap.utils.random(-2,2)),rotation:gsap.utils.random(-8,8),duration:gsap.utils.random(1.5,2.5),ease:'sine.inOut',yoyo:true,repeat:-1})})}
-   gsap.to(RA(s,'.ripples path'),{x:40,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.25});
-   const h=R(s,'.hero');gsap.fromTo(h,{y:cq(25),opacity:0,scale:.85},{y:0,opacity:1,scale:1,duration:1.1,ease:'back.out(1.4)'});
-   if(s.id==='s-bigben')gsap.delayedCall(1,()=>SND.bong());
-   if(s.id==='s-bigben')gsap.fromTo(RA(s,'.bong i'),{scale:.4,opacity:.9},{scale:2.6,opacity:0,duration:1.8,ease:'power1.out',stagger:.6,repeat:-1,delay:1});
-   if(s.id==='s-eye'){gsap.to(h,{scale:1.04,transformOrigin:'50% 100%',duration:1.6,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.1});
-     RA(s,'.tw').forEach(t=>gsap.to(t,{opacity:.2,duration:gsap.utils.random(.6,1.6),yoyo:true,repeat:-1,ease:'sine.inOut',delay:gsap.utils.random(0,2)}));
-     gsap.to(RA(s,'.refl rect'),{x:25,opacity:.25,duration:1.4,yoyo:true,repeat:-1,ease:'sine.inOut',stagger:.2});
-     const fw=R(s,'.fireworks'),cols=['#FFD23F','#FF5E8A','#7EE0FF','#B4FF7A','#FFFFFF','#FF9F43'];
-     const burst=()=>{SND.firework();const x=gsap.utils.random(8,92),y=gsap.utils.random(10,40),c=gsap.utils.random(cols),R0=gsap.utils.random(9,14);
-       [[26,1,1.2],[14,.55,1]].forEach(([n,f,sz])=>{for(let k=0;k<n;k++){const d=document.createElement('i');
-         d.style.cssText=`position:absolute;left:${x}%;top:${y}%;width:${sz}cqw;height:${sz}cqw;margin:-${sz/2}cqw;border-radius:50%;background:${c};box-shadow:0 0 1.2cqw ${c},0 0 .4cqw #fff`;fw.appendChild(d);
-         const a=k/n*Math.PI*2,r=cq(R0*f);
-         gsap.fromTo(d,{x:0,y:0,opacity:1,scale:1.3},{x:Math.cos(a)*r,y:Math.sin(a)*r+cq(1.5),opacity:0,scale:.3,duration:1.8,ease:'power3.out',onComplete:()=>d.remove()})}})};
-     gsap.timeline({repeat:-1,delay:.8}).call(burst).call(burst,null,.5).call(burst,null,1.1).to({},{duration:1.6})}
-   if(s.id==='s-bridge')gsap.delayedCall(1.5,()=>SND.boat());
-   if(s.id==='s-bridge')gsap.to(h,{y:cq(-.4),duration:1.8,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.1});
-   // gerçek fotoğraflar ileri tuşuyla açılır
-   autoPhotos(s)},
- 's-flag'(s){clouds(s);const w=R(s,'.wflag'),st=RA(s,'.wflag i'),N=st.length;
+      confetti(90,x/1600,y/900)},null,15.9)}
+  // Tek ek adım: uçuşu başlat (ileri tuşu ya da ekrana tıklama)
+  onStep(){const s=this.el;
+    gsap.to(RA(s,'.tword span'),{y:-cq(40),opacity:0,rotation:()=>gsap.utils.random(-40,40),duration:.6,ease:'power2.in',stagger:.04,overwrite:true});
+    gsap.to(R(s,'.tflag'),{opacity:0,y:-cq(4),duration:.4,overwrite:true});
+    gsap.to(R(s,'.introbg'),{scale:1.35,duration:1.2,ease:'power2.in',overwrite:true});
+    gsap.to(R(s,'.intro'),{autoAlpha:0,duration:.8,delay:.5,onComplete:()=>this.tl.play(0)})}
+  // ↻ butonu: uçuşu baştan oynat
+  replay(){this.run(()=>{this.reset();this.tl.play(0)})}
+}
+
+/* ---- 2. Bayrak ---- */
+class FlagScene extends Scene{
+  static id='s-flag';
+  onEnter(){const s=this.el,snd=this.snd;this.clouds();const w=R(s,'.wflag'),st=RA(s,'.wflag i'),N=st.length;
    gsap.to(R(s,'.rays'),{rotation:360,svgOrigin:'800 330',duration:90,ease:'none',repeat:-1});
    RA(s,'.balloon').forEach((b,k)=>{gsap.fromTo(b,{y:cq(40)},{y:-cq(60),duration:28+k*6,ease:'none',repeat:-1,delay:-k*9});
      gsap.to(b,{x:cq(2),rotation:4,duration:2.2+k*.4,ease:'sine.inOut',yoyo:true,repeat:-1})});
    gsap.fromTo(RA(s,'.fguard'),{y:cq(20),opacity:0},{y:0,opacity:1,duration:.9,ease:'back.out(1.6)',stagger:.2,delay:.3});
    gsap.to(RA(s,'.fguard'),{y:-cq(1.2),rotation:(i)=>i?-4:4,transformOrigin:'50% 100%',duration:.45,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.22,delay:1.3});
-   gsap.delayedCall(1.6,()=>{if(slides[cur]===s){confetti(140,.35,.25);confetti(140,.65,.25);SND.pop()}});
-   gsap.delayedCall(.4,()=>SND.fanfare());
+   this.later(1.6,()=>{confetti(140,.35,.25);confetti(140,.65,.25);snd.pop()});
+   this.later(.4,()=>snd.fanfare());
    const fl=R(s,'.floaters');fl.innerHTML='';
    for(let k=0;k<16;k++){const d=document.createElement('i');const c=k%2?'#C8102E':'#fff';
      d.textContent='★';d.style.cssText=`position:absolute;left:${gsap.utils.random(3,97)}%;top:105%;font-style:normal;font-size:${gsap.utils.random(1.2,2.4)}cqw;color:${c};text-shadow:0 0 .4cqw rgba(0,0,0,.15)`;fl.appendChild(d);
      gsap.to(d,{top:'-8%',rotation:gsap.utils.random(-180,180),x:cq(gsap.utils.random(-4,4)),duration:gsap.utils.random(9,15),ease:'none',repeat:-1,delay:-gsap.utils.random(0,15)})}
    gsap.fromTo(w,{y:cq(30),opacity:0},{y:0,opacity:1,duration:1.6,ease:'power2.out'});
-   st.forEach((el,i)=>{const a=cq(1.6)*(.15+.85*i/N);gsap.fromTo(el,{y:-a,filter:'brightness(1.08)'},{y:a,filter:'brightness(.86)',duration:.75,ease:'sine.inOut',yoyo:true,repeat:-1,delay:-(i/N)*1.5})})},
- 's-street'(s){clouds(s);gsap.delayedCall(.2,()=>SND.horn());
-   gsap.timeline().to(R(s,'.bus'),{left:'37%',duration:3.2,ease:'power2.out'}).to(R(s,'.bus'),{y:cq(-.35),duration:.35,ease:'sine.inOut',yoyo:true,repeat:-1});
-   gsap.fromTo(R(s,'.taxi'),{left:'-25%'},{left:'110%',duration:11,ease:'none',repeat:-1,delay:1.5});
-   autoPhotos(s)},
- 's-king'(s){clouds(s);
-   gsap.fromTo(RA(s,'.guard'),{y:0},{y:cq(-1),duration:.5,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.25});
-   gsap.fromTo(R(s,'.king'),{y:cq(20),opacity:0},{y:0,opacity:1,duration:1.2,ease:'back.out(1.4)'});
-   gsap.to(R(s,'.king'),{rotation:2,transformOrigin:'50% 100%',duration:1.4,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.2});
-   autoPhotos(s)},
- 's-rain'(s){SND.rainLoop();gsap.to(R(s,'.umbrella'),{rotation:4,transformOrigin:'50% 100%',duration:1.6,ease:'sine.inOut',yoyo:true,repeat:-1});
-   gsap.to(RA(s,'.dark'),{x:cq(1.5),duration:3,ease:'sine.inOut',yoyo:true,repeat:-1});
-   autoPhotos(s)},
- 's-tea'(s){[0,.25,.5].forEach(t=>gsap.delayedCall(t+.5,()=>SND.pop()));gsap.delayedCall(1.6,()=>SND.clink());RA(s,'.food').forEach((f,i)=>gsap.fromTo(f,{y:cq(12),opacity:0},{y:0,opacity:1,duration:.9,ease:'back.out(1.5)',delay:.25*i}));
-   gsap.to(RA(s,'.food'),{y:cq(-.6),duration:1.6,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.4,stagger:.3});
-   autoPhotos(s)},
- 's-football'(s){clouds(s);s._goals=0;gsap.delayedCall(.3,()=>SND.whistle());const b=R(s,'.ball'),g=R(s,'.goal'),k=R(s,'.kicker');
+   st.forEach((el,i)=>{const a=cq(1.6)*(.15+.85*i/N);gsap.fromTo(el,{y:-a,filter:'brightness(1.08)'},{y:a,filter:'brightness(.86)',duration:.75,ease:'sine.inOut',yoyo:true,repeat:-1,delay:-(i/N)*1.5})})}
+  onExit(){this.$('.floaters').innerHTML=''}
+}
+
+/* ---- 3-5. Nehir kıyısı sahneleri: ortak gökyüzü, dalgalar, ana yapı (hero) ---- */
+class RiverScene extends Scene{
+  onEnter(){this.clouds();
+   gsap.to(this.$$('.ripples path'),{x:40,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.25});
+   this.hero=this.$('.hero');gsap.fromTo(this.hero,{y:cq(25),opacity:0,scale:.85},{y:0,opacity:1,scale:1,duration:1.1,ease:'back.out(1.4)'})}
+}
+class BigBenScene extends RiverScene{
+  static id='s-bigben';
+  onEnter(){super.onEnter();const s=this.el;
+   gsap.fromTo(R(s,'.plane-b'),{left:'-20%'},{left:'110%',duration:14,ease:'none',repeat:-1,delay:1});
+   gsap.to(R(s,'.plane-b'),{y:-cq(1),duration:1.6,ease:'sine.inOut',yoyo:true,repeat:-1});
+   gsap.to(R(s,'.bsunrays'),{rotation:360,svgOrigin:'1400 140',duration:24,ease:'none',repeat:-1});
+   gsap.to(R(s,'.bsun'),{scale:1.06,svgOrigin:'1400 140',duration:1.2,ease:'sine.inOut',yoyo:true,repeat:-1});
+   RA(s,'.kite').forEach((k,i)=>gsap.to(k,{rotation:i?-10:10,x:cq(i?-2:2),y:cq(1.5),transformOrigin:'50% 80%',duration:1.8+i*.5,ease:'sine.inOut',yoyo:true,repeat:-1}));
+   RA(s,'.pball').forEach(b=>{gsap.fromTo(b,{top:'105%'},{top:'-30%',duration:gsap.utils.random(10,15),ease:'none',repeat:-1,delay:-gsap.utils.random(0,12)});
+     gsap.to(b,{x:cq(gsap.utils.random(-2,2)),rotation:gsap.utils.random(-8,8),duration:gsap.utils.random(1.5,2.5),ease:'sine.inOut',yoyo:true,repeat:-1})});
+   this.later(1,()=>this.snd.bong());
+   gsap.fromTo(RA(s,'.bong i'),{scale:.4,opacity:.9},{scale:2.6,opacity:0,duration:1.8,ease:'power1.out',stagger:.6,repeat:-1,delay:1})}
+}
+class BridgeScene extends RiverScene{
+  static id='s-bridge';
+  onEnter(){super.onEnter();const b=this.$('.boat');
+   gsap.fromTo(b,{left:'-20%'},{left:'105%',duration:20,ease:'none',repeat:-1});
+   gsap.to(b,{y:cq(-.4),rotation:1.2,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:-1});
+   this.later(1.5,()=>this.snd.boat());
+   gsap.to(this.hero,{y:cq(-.4),duration:1.8,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.1})}
+}
+class EyeScene extends RiverScene{
+  static id='s-eye';
+  onEnter(){super.onEnter();const s=this.el,snd=this.snd,h=this.hero;
+   gsap.to(h,{scale:1.04,transformOrigin:'50% 100%',duration:1.6,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.1});
+   RA(s,'.tw').forEach(t=>gsap.to(t,{opacity:.2,duration:gsap.utils.random(.6,1.6),yoyo:true,repeat:-1,ease:'sine.inOut',delay:gsap.utils.random(0,2)}));
+   gsap.to(RA(s,'.refl rect'),{x:25,opacity:.25,duration:1.4,yoyo:true,repeat:-1,ease:'sine.inOut',stagger:.2});
+   const fw=R(s,'.fireworks'),cols=['#FFD23F','#FF5E8A','#7EE0FF','#B4FF7A','#FFFFFF','#FF9F43'];
+   const burst=()=>{snd.firework();const x=gsap.utils.random(8,92),y=gsap.utils.random(10,40),c=gsap.utils.random(cols),R0=gsap.utils.random(9,14);
+     [[26,1,1.2],[14,.55,1]].forEach(([n,f,sz])=>{for(let k=0;k<n;k++){const d=document.createElement('i');
+       d.style.cssText=`position:absolute;left:${x}%;top:${y}%;width:${sz}cqw;height:${sz}cqw;margin:-${sz/2}cqw;border-radius:50%;background:${c};box-shadow:0 0 1.2cqw ${c},0 0 .4cqw #fff`;fw.appendChild(d);
+       const a=k/n*Math.PI*2,r=cq(R0*f);
+       gsap.fromTo(d,{x:0,y:0,opacity:1,scale:1.3},{x:Math.cos(a)*r,y:Math.sin(a)*r+cq(1.5),opacity:0,scale:.3,duration:1.8,ease:'power3.out',onComplete:()=>d.remove()})}})};
+   gsap.timeline({repeat:-1,delay:.8}).call(burst).call(burst,null,.5).call(burst,null,1.1).to({},{duration:1.6})}
+  onExit(){this.$('.fireworks').innerHTML=''}
+}
+
+/* ---- 6. Kırmızı Londra ---- */
+class StreetScene extends Scene{
+  static id='s-street';
+  onEnter(){this.clouds();this.later(.2,()=>this.snd.horn());
+   gsap.timeline().to(this.$('.bus'),{left:'37%',duration:3.2,ease:'power2.out'}).to(this.$('.bus'),{y:cq(-.35),duration:.35,ease:'sine.inOut',yoyo:true,repeat:-1});
+   gsap.fromTo(this.$('.taxi'),{left:'-25%'},{left:'110%',duration:11,ease:'none',repeat:-1,delay:1.5})}
+}
+
+/* ---- 7. Kral ve muhafızlar ---- */
+class KingScene extends Scene{
+  static id='s-king';
+  onEnter(){this.clouds();
+   gsap.fromTo(this.$$('.guard'),{y:0},{y:cq(-1),duration:.5,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.25});
+   gsap.fromTo(this.$('.king'),{y:cq(20),opacity:0},{y:0,opacity:1,duration:1.2,ease:'back.out(1.4)'});
+   gsap.to(this.$('.king'),{rotation:2,transformOrigin:'50% 100%',duration:1.4,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.2})}
+}
+
+/* ---- 8. Yağmur → gökkuşağı ---- */
+class RainScene extends Scene{
+  static id='s-rain';
+  setDrops(state){this.$$('.drop').forEach(d=>d.style.animationPlayState=state)}
+  onEnter(){this.setDrops('running');this.snd.rainLoop();
+   gsap.to(this.$('.umbrella'),{rotation:4,transformOrigin:'50% 100%',duration:1.6,ease:'sine.inOut',yoyo:true,repeat:-1});
+   gsap.to(this.$$('.dark'),{x:cq(1.5),duration:3,ease:'sine.inOut',yoyo:true,repeat:-1})}
+  // Ek adım: yağmur durur, güneş ve gökkuşağı çıkar
+  onStep(){const s=this.el;this.snd.stopAll();this.snd.chime();this.setDrops('paused');gsap.to(R(s,'.rain'),{opacity:0,duration:.8});
+   gsap.to(R(s,'.sky-blue'),{opacity:1,duration:1.5});gsap.to(R(s,'.dl'),{x:cq(-40),opacity:.2,duration:1.8,ease:'power2.in'});gsap.to(R(s,'.dr'),{x:cq(40),opacity:.2,duration:1.8,ease:'power2.in'});
+   gsap.fromTo(R(s,'.sun'),{opacity:0,y:200},{opacity:1,y:0,duration:1.6,ease:'back.out(1.3)',delay:.4});
+   gsap.to(R(s,'.rays'),{rotation:360,transformOrigin:'1360px 170px',duration:20,ease:'none',repeat:-1});
+   gsap.fromTo(R(s,'.rainbow'),{opacity:0},{opacity:1,duration:2,delay:1});
+   gsap.to(R(s,'.umbrella'),{y:cq(-2),duration:.4,yoyo:true,repeat:1,delay:.6})}
+  onExit(){this.setDrops('paused')}
+}
+
+/* ---- 9. Çay saati ---- */
+class TeaScene extends Scene{
+  static id='s-tea';
+  onEnter(){[0,.25,.5].forEach(t=>this.later(t+.5,()=>this.snd.pop()));this.later(1.6,()=>this.snd.clink());
+   this.$$('.food').forEach((f,i)=>gsap.fromTo(f,{y:cq(12),opacity:0},{y:0,opacity:1,duration:.9,ease:'back.out(1.5)',delay:.25*i}));
+   gsap.to(this.$$('.food'),{y:cq(-.6),duration:1.6,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.4,stagger:.3})}
+}
+
+/* ---- 10. Futbol ---- */
+class FootballScene extends Scene{
+  static id='s-football';
+  onEnter(){const snd=this.snd;this.clouds();let goals=0;this.later(.3,()=>snd.whistle());const b=this.$('.ball'),g=this.$('.goal'),k=this.$('.kicker');
    gsap.fromTo(k,{x:-cq(20),opacity:0},{x:0,opacity:1,duration:.8,ease:'power2.out'});
    gsap.timeline({repeat:-1,repeatDelay:1.2,delay:.8})
     .set(b,{left:'16.5%',bottom:'6%',rotation:0,scale:1,opacity:1})
     .to(k,{rotation:-9,transformOrigin:'40% 95%',duration:.35,ease:'power2.out'},0)
     .to(k,{rotation:7,duration:.15,ease:'power3.in'},.35)
-    .call(()=>SND.kick(),null,.45)
+    .call(()=>snd.kick(),null,.45)
     .to(b,{left:'77%',duration:1.3,ease:'power1.in'},.45)
     .to(b,{bottom:'38%',duration:.65,ease:'power2.out'},.45).to(b,{bottom:'27%',duration:.65,ease:'power2.in'},1.1)
     .to(b,{rotation:720,scale:.75,duration:1.3,ease:'none'},.45)
     .to(k,{rotation:0,duration:.4,ease:'power2.out'},.6)
     .to(g,{x:12,duration:.08,yoyo:true,repeat:5},1.75)
-    .call(()=>{confetti(90,.82,.5);if((s._goals=(s._goals||0)+1)<=2)SND.cheer()},null,1.75)
+    .call(()=>{confetti(90,.82,.5);if(++goals<=2)snd.cheer()},null,1.75)
     .to(k,{y:-cq(5),duration:.25,ease:'power2.out',yoyo:true,repeat:3},1.8)
-    .to(b,{opacity:0,duration:.3},2.8);
-   autoPhotos(s)},
- 's-shakespeare'(s){const cl=R(s,'.cl'),cr=R(s,'.cr'),h=R(s,'.shk');
+    .to(b,{opacity:0,duration:.3},2.8)}
+}
+
+/* ---- 11. William Shakespeare ---- */
+class ShakespeareScene extends Scene{
+  static id='s-shakespeare';
+  onEnter(){const cl=this.$('.cl'),cr=this.$('.cr'),h=this.$('.shk');
    gsap.set([cl,cr],{scaleX:1});gsap.set(h,{opacity:0,y:cq(10)});
    gsap.to([cl,cr],{scaleX:.2,duration:2,ease:'power2.inOut',delay:.5});
-   gsap.to(R(s,'.spot'),{opacity:1,duration:1,delay:1.2});
+   gsap.to(this.$('.spot'),{opacity:1,duration:1,delay:1.2});
    gsap.to(h,{opacity:1,y:0,duration:1,ease:'back.out(1.5)',delay:1.5});
    gsap.to(h,{rotation:3,transformOrigin:'50% 100%',duration:1.3,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.6});
-   gsap.delayedCall(2.4,()=>SND.clap());
-   RA(s,'.flights i').forEach(l=>gsap.to(l,{opacity:.45,duration:gsap.utils.random(.5,1),yoyo:true,repeat:-1,ease:'sine.inOut',delay:gsap.utils.random(0,1)}));
-   RA(s,'.sstars path').forEach(t=>gsap.to(t,{opacity:.2,scale:.7,transformOrigin:'50% 50%',duration:gsap.utils.random(.7,1.4),yoyo:true,repeat:-1,ease:'sine.inOut',delay:gsap.utils.random(0,1.5)}));
-   autoPhotos(s)},
- 's-tunnel'(s){clouds(s);const t=R(s,'.train');
+   this.later(2.4,()=>this.snd.clap());
+   this.$$('.flights i').forEach(l=>gsap.to(l,{opacity:.45,duration:gsap.utils.random(.5,1),yoyo:true,repeat:-1,ease:'sine.inOut',delay:gsap.utils.random(0,1)}));
+   this.$$('.sstars path').forEach(t=>gsap.to(t,{opacity:.2,scale:.7,transformOrigin:'50% 50%',duration:gsap.utils.random(.7,1.4),yoyo:true,repeat:-1,ease:'sine.inOut',delay:gsap.utils.random(0,1.5)}))}
+}
+
+/* ---- 12. Manş Tüneli ---- */
+class TunnelScene extends Scene{
+  static id='s-tunnel';
+  onEnter(){this.clouds();const t=this.$('.train');
    gsap.timeline({repeat:-1,repeatDelay:1.2,delay:.6}).fromTo(t,{left:'-45%'},{left:'105%',duration:6.5,ease:'none'});
    gsap.to(t,{y:-cq(.15),duration:.12,yoyo:true,repeat:-1,ease:'sine.inOut'});
-   gsap.delayedCall(.4,()=>play('train',{vol:.7}));
-   gsap.to(R(s,'.tboat'),{y:cq(-.5),rotation:2,duration:1.2,ease:'sine.inOut',yoyo:true,repeat:-1});
-   gsap.to(R(s,'.twave'),{x:-80,duration:2.4,ease:'none',repeat:-1});
-   RA(s,'.fish').forEach((f,i)=>{const d=[14,11,17][i];
-     gsap.timeline().fromTo(f,{left:`${[20,55,70][i]}%`},{left:'-8%',duration:d*[20,55,70][i]/100,ease:'none'}).fromTo(f,{left:'104%'},{left:'-8%',duration:d,ease:'none',repeat:-1});
+   this.later(.4,()=>this.snd.train());
+   gsap.to(this.$('.tboat'),{y:cq(-.5),rotation:2,duration:1.2,ease:'sine.inOut',yoyo:true,repeat:-1});
+   gsap.to(this.$('.twave'),{x:-80,duration:2.4,ease:'none',repeat:-1});
+   const start=[20,55,70],dur=[14,11,17];
+   this.$$('.fish').forEach((f,i)=>{
+     gsap.timeline().fromTo(f,{left:`${start[i]}%`},{left:'-8%',duration:dur[i]*start[i]/100,ease:'none'}).fromTo(f,{left:'104%'},{left:'-8%',duration:dur[i],ease:'none',repeat:-1});
      gsap.to(f,{y:cq(.8),duration:.9+i*.2,ease:'sine.inOut',yoyo:true,repeat:-1})});
-   RA(s,'.bubble').forEach((b,i)=>gsap.fromTo(b,{y:0,opacity:.9},{y:-cq(16),opacity:0,duration:3,ease:'none',repeat:-1,delay:i*.7}));
-   [R(s,'.tflagL'),R(s,'.tflagR')].forEach((f,i)=>gsap.to(f,{skewY:i?-4:4,transformOrigin:i?'100% 50%':'0% 50%',duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut'}));
-   autoPhotos(s)},
- 'quiz'(s){RA(s,'.qcard').forEach((c,i)=>gsap.fromTo(c,{y:cq(20),opacity:0,rotation:(i-1)*6},{y:0,opacity:1,rotation:0,duration:.8,ease:'back.out(1.4)',delay:.18*i}));
-   gsap.fromTo(R(s,'.qbadge'),{scale:0},{scale:1,duration:.6,ease:'back.out(2)',delay:.5});
-   gsap.to(R(s,'.qbadge'),{rotation:10,duration:.6,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.1})},
- 's-bye'(s){gsap.delayedCall(1,()=>SND.jet(5));gsap.delayedCall(.6,()=>SND.chime());gsap.timeline().to(R(s,'.plane-out'),{left:'110%',top:'2%',scale:.5,duration:7,ease:'power1.in',delay:1});
-   gsap.to(RA(s,'.waves-emoji span'),{rotation:25,transformOrigin:'70% 90%',duration:.35,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.12});
-   gsap.fromTo(R(s,'.sunset'),{attr:{cy:600}},{attr:{cy:760},duration:10,ease:'none'});
-   setTimeout(()=>confetti(120,.5,.3),600)}
-};
-// Fotoğrafsız adımlar (yağmur → gökkuşağı, quiz cevabı)
-const STEP={
- 's-map'(s){s._start()},
- 's-rain'(s){stopLoops();SND.chime();RA(s,'.drop').forEach(d=>d.style.animationPlayState='paused');gsap.to(R(s,'.rain'),{opacity:0,duration:.8});
-   gsap.to(R(s,'.sky-blue'),{opacity:1,duration:1.5});gsap.to(R(s,'.dl'),{x:cq(-40),opacity:.2,duration:1.8,ease:'power2.in'});gsap.to(R(s,'.dr'),{x:cq(40),opacity:.2,duration:1.8,ease:'power2.in'});
-   gsap.fromTo(R(s,'.sun'),{opacity:0,y:200},{opacity:1,y:0,duration:1.6,ease:'back.out(1.3)',delay:.4});
-   gsap.to(R(s,'.rays'),{rotation:360,transformOrigin:'1360px 170px',duration:20,ease:'none',repeat:-1});
-   gsap.fromTo(R(s,'.rainbow'),{opacity:0},{opacity:1,duration:2,delay:1});
-   gsap.to(R(s,'.umbrella'),{y:cq(-2),duration:.4,yoyo:true,repeat:1,delay:.6})},
- 'quiz'(s){const right=R(s,'.qcard.right'),wrong=RA(s,'.qcard:not(.right)');
-   right.classList.add('reveal');gsap.to(right,{scale:1.1,duration:.5,ease:'back.out(2)'});gsap.to(wrong,{opacity:.3,scale:.9,duration:.5});
-   gsap.to(R(s,'.qbadge'),{scale:0,duration:.3});
-   SND.chime();SND.clap();const r=right.getBoundingClientRect(),st=stage.getBoundingClientRect();confetti(180,(r.left+r.width/2-st.left)/st.width,.45)}
-};
+   this.$$('.bubble').forEach((b,i)=>gsap.fromTo(b,{y:0,opacity:.9},{y:-cq(16),opacity:0,duration:3,ease:'none',repeat:-1,delay:i*.7}));
+   [this.$('.tflagL'),this.$('.tflagR')].forEach((f,i)=>gsap.to(f,{skewY:i?-4:4,transformOrigin:i?'100% 50%':'0% 50%',duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut'}))}
+}
 
-/* ============ GEZİNME ============ */
+/* ---- 13-18. Hangisi? ---- */
+class QuizScene extends Scene{
+  static matches(el){return el.classList.contains('quiz')}
+  onEnter(){this.$$('.qcard').forEach((c,i)=>gsap.fromTo(c,{y:cq(20),opacity:0,rotation:(i-1)*6},{y:0,opacity:1,rotation:0,duration:.8,ease:'back.out(1.4)',delay:.18*i}));
+   gsap.fromTo(this.$('.qbadge'),{scale:0},{scale:1,duration:.6,ease:'back.out(2)',delay:.5});
+   gsap.to(this.$('.qbadge'),{rotation:10,duration:.6,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.1})}
+  // Ek adım: doğru cevabı göster
+  onStep(){const right=this.$('.qcard.right'),wrong=this.$$('.qcard:not(.right)');
+   assert(right,`${this.name}: doğru cevap kartı (.qcard.right) yok`);
+   right.classList.add('reveal');gsap.to(right,{scale:1.1,duration:.5,ease:'back.out(2)'});gsap.to(wrong,{opacity:.3,scale:.9,duration:.5});
+   gsap.to(this.$('.qbadge'),{scale:0,duration:.3});
+   this.snd.chime();this.snd.clap();const r=right.getBoundingClientRect(),st=stage.getBoundingClientRect();confetti(180,(r.left+r.width/2-st.left)/st.width,.45)}
+  onExit(){this.$$('.reveal').forEach(x=>x.classList.remove('reveal'))}
+}
+
+/* ---- 19. Goodbye ---- */
+class ByeScene extends Scene{
+  static id='s-bye';
+  onEnter(){this.later(1,()=>this.snd.jet());this.later(.6,()=>this.snd.chime());
+   gsap.timeline().to(this.$('.plane-out'),{left:'110%',top:'2%',scale:.5,duration:7,ease:'power1.in',delay:1});
+   gsap.to(this.$$('.waves-emoji span'),{rotation:25,transformOrigin:'70% 90%',duration:.35,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.12});
+   gsap.fromTo(this.$('.sunset'),{attr:{cy:600}},{attr:{cy:760},duration:10,ease:'none'});
+   this.later(.6,()=>confetti(120,.5,.3))}
+}
+
+const SCENES=[MapScene,FlagScene,BigBenScene,BridgeScene,EyeScene,StreetScene,KingScene,RainScene,TeaScene,FootballScene,ShakespeareScene,TunnelScene,QuizScene,ByeScene];
+
+/* ============ YÖNETMEN: sahne geçişleri ve adımlar ============ */
+const notes=document.getElementById('notes'),dots=document.getElementById('dots'),backdrop=document.getElementById('backdrop');
+class Director{
+  constructor(els){
+    this.scenes=els.map(el=>{const C=SCENES.filter(C=>C.matches(el));
+      assert(C.length===1,`slayt ${el.id||el.className}: ${C.length} sahne sınıfı eşleşti (tam 1 olmalı)`);return new C[0](el)});
+    assert(NOTES.length===this.scenes.length,`veli notu sayısı (${NOTES.length}) slayt sayısına (${this.scenes.length}) eşit değil`);
+    this.i=-1}
+  get scene(){return this.scenes[this.i]}
+  show(n){n=Math.max(0,Math.min(this.scenes.length-1,n));
+    if(this.scene)this.scene.exit();
+    hidePhoto();parts=[];
+    this.i=n;const sc=this.scene;
+    backdrop.style.background=sc.el.dataset.backdrop||'#1d3b5c';
+    sc.enter(sounds.scene());
+    this.render();try{history.replaceState(null,'','#'+(n+1))}catch(e){}
+    this.check()}
+  // İleri: önce slaydın gerçek fotoğrafları sırayla açılır, sonra sahnenin ek adımları, en son sonraki slayt
+  next(){const sc=this.scene,ph=sc.photos;
+    if(sc.step>=sc.totalSteps){if(this.i<this.scenes.length-1)this.show(this.i+1);return}
+    sc.advance();
+    if(sc.step<=ph.length)showPhoto(ph[sc.step-1]);else hidePhoto();
+    this.render();this.check()}
+  // Geri: bir önceki fotoğrafa döner; ilk fotoğraftaysa kapatır; ek adımdaysa slaydı baştan açar; adım yoksa önceki slayt
+  prev(){const sc=this.scene,ph=sc.photos;
+    if(sc.step===0){if(this.i>0)this.show(this.i-1);return}
+    if(sc.step>ph.length){this.show(this.i);return}
+    sc.back();if(sc.step===0)hidePhoto();else showPhoto(ph[sc.step-1]);
+    this.render();this.check()}
+  render(){const sc=this.scene,n=sc.totalSteps;dots.innerHTML=n?Array.from({length:n},(_,i)=>`<i class="${i<sc.step?'on':''}"></i>`).join(''):'';
+    const t=NOTES[this.i];notes.innerHTML=`<h3><span>📝 ${t.t}</span><button id="bPrint">Tüm notları yazdır</button></h3><ul>${t.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+    document.getElementById('bPrint').onclick=e=>{e.stopPropagation();window.print()}}
+  // Değişmezler: her geçiş ve adımdan sonra denetlenir
+  check(){const sc=this.scene;
+    assert(this.scenes.filter(s=>s.active).length===1,'tam bir sahne açık olmalı');
+    assert(document.querySelectorAll('.slide.active').length===1&&sc.el.classList.contains('active'),'DOM\'da tek aktif slayt olmalı');
+    assert(sc.step>=0&&sc.step<=sc.totalSteps,`${sc.name}: adım aralık dışında (${sc.step}/${sc.totalSteps})`);
+    assert(sc.snd&&sc.snd.alive(),`${sc.name}: ses kapsamı ölü`);
+    assert([...sounds.live].every(h=>h.scope===sounds.id),'önceki sahneden çalan ses kaldı');
+    for(const o of this.scenes)if(o!==sc){assert(!o.ctx&&!o.snd,`${o.name}: kapalı sahnede bağlam/ses kaldı`)}}
+}
+const director=new Director(slides);
+window.__app={director,sounds,assert}; // testler için
+
+/* ============ GİRDİ ============ */
 if(location.search.includes('shot')){gsap.ticker.remove(gsap.updateRoot);const t0=performance.now();setInterval(()=>gsap.updateRoot((performance.now()-t0)/1000),16)}
 {const m=location.search.match(/tap=([a-z]+)/);if(m)setTimeout(()=>{const el=m[1]==='bg'?document.querySelector('.slide.active .scene'):document.querySelector(`.slide.active img[src*="${m[1]}"]`);el&&el.dispatchEvent(new MouseEvent('click',{bubbles:true}))},300)}
-if(location.search.includes('end'))setTimeout(()=>{const t=slides[cur]._tl;if(t)t.progress(1)},500);
+if(location.search.includes('end'))setTimeout(()=>{const t=director.scene.tl;if(t)t.progress(1)},500);
 if(location.search.includes('notes'))setTimeout(()=>notes.classList.add('show'),0);
-let cur=0,step=0,ctx=null;
-const notes=document.getElementById('notes'),dots=document.getElementById('dots'),backdrop=document.getElementById('backdrop');
-const keyOf=s=>s.classList.contains('quiz')?'quiz':s.classList.contains('river')?'river':s.id;
-const photosOf=s=>(s.dataset.autoPhoto||'').split('|').filter(Boolean);
-const stepsOf=s=>photosOf(s).length+(+s.dataset.steps||0);
-function renderDots(){const n=stepsOf(slides[cur]);dots.innerHTML=n?Array.from({length:n},(_,i)=>`<i class="${i<step?'on':''}"></i>`).join(''):''}
-function renderNotes(){const n=NOTES[cur];notes.innerHTML=`<h3><span>📝 ${n.t}</span><button id="bPrint">Tüm notları yazdır</button></h3><ul>${n.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-  document.getElementById('bPrint').onclick=e=>{e.stopPropagation();window.print()}}
-function show(n){n=Math.max(0,Math.min(slides.length-1,n));
-  stopLoops();if(ctx)ctx.revert();hidePhoto();parts=[];
-  slides[cur].classList.remove('active');slides[cur].querySelectorAll('.reveal').forEach(x=>x.classList.remove('reveal'));
-  cur=n;step=0;const s=slides[n];s.classList.add('active');
-  s.querySelectorAll('.drop').forEach(d=>d.style.animationPlayState='running');
-  backdrop.style.background=s.dataset.backdrop||'#1d3b5c';
-  ctx=gsap.context(()=>{const f=ENTER[keyOf(s)];if(f)f(s)},s);
-  renderDots();renderNotes();try{history.replaceState(null,'','#'+(n+1))}catch(e){}}
-// İleri: önce slaydın gerçek fotoğrafları sırayla açılır, sonra varsa ek adım (gökkuşağı, quiz cevabı), en son sonraki slayt
-function next(){const s=slides[cur],ph=photosOf(s),n=stepsOf(s);
-  if(step<ph.length){step++;showPhoto(ph[step-1]);renderDots();return}
-  if(photo.style.visibility==='visible')hidePhoto();
-  if(step<n){step++;ctx.add(()=>STEP[keyOf(s)](s));renderDots()}else show(cur+1)}
-// Geri: bir önceki fotoğrafa döner; ilk fotoğraftaysa fotoğrafı kapatır; ek adımdaysa slaydı baştan açar
-function prev(){const s=slides[cur],ph=photosOf(s);
-  if(step===0){show(cur-1);return}
-  if(step<=ph.length){step--;if(step===0)hidePhoto();else showPhoto(ph[step-1]);renderDots();return}
-  show(cur)}
+const next=()=>director.next(),prev=()=>director.prev();
 const fullscreen=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
 
 // Tıklama: resme tıklayınca kendi gerçek fotoğrafı açılır, tekrar tıklayınca kapanır. Boş yere tıklamak slayt değiştirmez.
@@ -923,13 +1055,12 @@ stage.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2&&Date.now()-sw.t<800){swUsed=true;dx<0?next():prev()}sw=null});
 stage.addEventListener('click',e=>{if(e.target.closest('#notes,.ctl'))return;
   if(swUsed){swUsed=false;return}
-  if(lastPtr!=='mouse'){if(e.target.closest('.slide.active .mapbtn')){slides[cur]._replay();return}
-    const r=stage.getBoundingClientRect();(e.clientX-r.left)>r.width*.35?next():prev();return}
+  const sc=director.scene;
+  if(e.target.closest('.slide.active .mapbtn')&&sc instanceof MapScene){sc.replay();return}
+  if(lastPtr!=='mouse'){const r=stage.getBoundingClientRect();(e.clientX-r.left)>r.width*.35?next():prev();return}
   if(photo.style.visibility==='visible'){hidePhoto();return}
-  const mb=e.target.closest('.slide.active .mapbtn');
-  if(mb){slides[cur]._replay();return}
-  // Harita slaytı: başlamadıysa ekranın herhangi bir yerine tıklamak animasyonu başlatır
-  if(slides[cur].id==='s-map'&&step<1){step=1;renderDots();slides[cur]._start();return}
+  // Harita slaytı: başlamadıysa ekranın herhangi bir yerine tıklamak uçuşu başlatır (= ileri adımı)
+  if(sc instanceof MapScene&&sc.step<1){next();return}
   const t=e.target.closest('.slide.active [data-photo]');if(t)showPhoto(t.dataset.photo)});
 document.getElementById('bNotes').onclick=e=>{e.stopPropagation();notes.classList.toggle('show')};
 document.getElementById('bFull').onclick=e=>{e.stopPropagation();fullscreen()};
@@ -937,14 +1068,14 @@ addEventListener('keydown',e=>{
   if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
   else if(e.key==='f'||e.key==='F')fullscreen();
-  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1)});
+  else if(e.key==='Home')director.show(0);else if(e.key==='End')director.show(director.scenes.length-1)});
 let hideT;addEventListener('mousemove',()=>{stage.classList.add('show-ctl');clearTimeout(hideT);hideT=setTimeout(()=>stage.classList.remove('show-ctl'),2500)});
 
 // Yazdırılabilir veli notları
 document.getElementById('printNotes').innerHTML='<h1>İngiltere Gezisi – Veli Notları</h1>'+NOTES.map(n=>`<section><h2>${n.t}</h2><ul>${n.l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('');
 
 // Adres: #3 = 3. slayt, #3.2 = 3. slayt 2. adım
-const [hs,hst]=location.hash.slice(1).split('.'),startAt=parseInt(hs)-1;show(isNaN(startAt)?0:startAt);
+const [hs,hst]=location.hash.slice(1).split('.'),startAt=parseInt(hs)-1;director.show(isNaN(startAt)?0:startAt);
 for(let i=0;i<(parseInt(hst)||0);i++)next();
 </script>
 </body>

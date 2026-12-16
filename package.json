@@ -1,0 +1,10 @@
+{
+  "name": "ingiltere-sunum",
+  "private": true,
+  "scripts": {
+    "test": "node test/sunum.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

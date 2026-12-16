@@ -9,9 +9,9 @@ const ROOT=path.resolve(__dirname,'..');
 const PAGE=process.env.PAGE||(fs.existsSync(path.join(ROOT,'sunum.html'))?'sunum.html':'index.html');
 const NOTES_TXT=['yazı.txt','yazi.txt'].map(f=>path.join(ROOT,f)).find(f=>fs.existsSync(f));
 const SCENE_ORDER=['MapScene','FlagScene','BigBenScene','BridgeScene','EyeScene','StreetScene','KingScene','RainScene','TeaScene','FootballScene',
-  'ShakespeareScene','TunnelScene','QuizScene','QuizScene','QuizScene','QuizScene','QuizScene','QuizScene','ByeScene'];
+  'ShakespeareScene','TunnelScene','MetroScene','QuizScene','QuizScene','QuizScene','QuizScene','QuizScene','QuizScene','ByeScene'];
 // Hangi ses hangi slaytta çalabilir (1 tabanlı slayt numarası)
-const SOUND_OWNER={ucak:[1,19],bigben:[3],gemi:[4],otobus:[6],yagmur:[8],duduk:[10],gol:[10],alkis:[11,13,14,15,16,17,18],tren:[12]};
+const SOUND_OWNER={ucak:[1,20],bigben:[3],gemi:[4],otobus:[6],yagmur:[8],duduk:[10],gol:[10],alkis:[11,14,15,16,17,18,19],tren:[12],metro:[13],mindthegap:[13]};
 
 // ---- küçük statik sunucu (fetch ile ses yükleme file:// üzerinde çalışmaz) ----
 const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.mp3':'audio/mpeg','.mp4':'video/mp4','.txt':'text/plain; charset=utf-8'};
@@ -41,6 +41,7 @@ async function test(title,fn){const pg=await browser.newPage({viewport:{width:12
   finally{await pg.close()}}
 const open=async(pg,hash='1')=>{await pg.goto('about:blank');await pg.goto(`${base}/${PAGE}#${hash}`);await pg.waitForFunction(()=>window.__app&&window.__app.director.scene)};
 const state=pg=>pg.evaluate(()=>{const d=__app.director,s=d.scene;return{i:d.i,step:s.step,total:s.totalSteps,photos:s.photos.length,cls:s.constructor.name,
+  seq:s.sequence.map(x=>x.photo?'photo':'story'),
   photoOpen:document.getElementById('photo').style.visibility==='visible'}});
 // Kapalı slaytlardaki DOM öğelerini hedefleyen canlı tween sayısı (sızıntı)
 const leaked=pg=>pg.evaluate(()=>{const act=__app.director.scene.el,out=[];
@@ -67,6 +68,23 @@ const press=async(pg,k,n=1)=>{for(let i=0;i<n;i++)await pg.keyboard.press(k)};
   await test('her quiz slaytında tam bir doğru cevap var',async pg=>{await open(pg);
     const r=await pg.evaluate(()=>[...document.querySelectorAll('.slide.quiz')].map(q=>q.querySelectorAll('.qcard.right').length));
     assert.deepEqual(r,[1,1,1,1,1,1])});
+  await test('Manş Tüneli: harita sayacı 50 ve 38 km\'ye ulaşır, 2 adım kendi katmanını açar, fotoğraf yok',async pg=>{await open(pg,'12');
+    await pg.waitForTimeout(12000);
+    assert.deepEqual(await pg.evaluate(()=>[...document.querySelectorAll('#s-tunnel .tv-map .chip b')].map(b=>b.textContent)),['50','38']);
+    const on=()=>pg.evaluate(()=>[...document.querySelectorAll('#s-tunnel .tv.on')].map(x=>x.className.replace('tv ','').replace(' on','')));
+    assert.deepEqual(await on(),['tv-map']);assert.equal((await state(pg)).total,2);
+    for(const name of ['tv-side','tv-front']){await press(pg,'ArrowRight');await pg.waitForTimeout(300);assert.deepEqual(await on(),[name]);assert.equal((await state(pg)).photoOpen,false)}
+    await press(pg,'ArrowLeft');assert.equal((await state(pg)).step,0,'hikâye adımından geri: slayt baştan');assert.deepEqual(await on(),['tv-map']);
+    await press(pg,'ArrowRight');await pg.waitForTimeout(2600);
+    assert.equal(await pg.evaluate(()=>document.querySelector('#s-tunnel .sdepth b').textContent),'75');
+    await press(pg,'ArrowRight',2);assert.equal((await state(pg)).i,12,'2 adımdan sonra metroya geçmeli')});
+  await test('Metro: tren gelir, 1. adımda "Mind the gap" çalar, 2. adımda tren gider',async pg=>{await open(pg,'13');await pg.mouse.click(5,5);
+    await pg.waitForTimeout(7000);
+    const x=()=>pg.evaluate(()=>{const r=document.querySelector('#s-metro .mtrain').getBoundingClientRect(),s=document.getElementById('stage').getBoundingClientRect();return (r.left-s.left)/s.width});
+    const x0=await x();assert.ok(x0>.2&&x0<.3,`tren perona durmalı (${x0})`);
+    await press(pg,'ArrowRight');await pg.waitForTimeout(600);
+    assert.ok((await pg.evaluate(()=>__sounds)).some(z=>z.n==='mindthegap'),'Mind the gap çalmadı');
+    await press(pg,'ArrowRight');await pg.waitForTimeout(6000);assert.ok(await x()>1,'tren gitmedi')});
 
   console.log('Sahneler');
   await test('her slayt doğrudan açılır, doğru sahne sınıfı aktif, sayfa hatası yok',async(pg,errors)=>{
@@ -74,8 +92,10 @@ const press=async(pg,k,n=1)=>{for(let i=0;i<n;i++)await pg.keyboard.press(k)};
       assert.equal(s.i,i-1);assert.equal(s.cls,SCENE_ORDER[i-1]);assert.equal(s.step,0)}});
   await test('ileri/geri adımları: önce fotoğraflar, sonra ek adımlar, sonra sonraki slayt',async pg=>{await open(pg);
     for(let i=0;i<SCENE_ORDER.length;i++){let s=await state(pg);assert.equal(s.i,i);assert.equal(s.step,0);
-      for(let k=1;k<=s.total;k++){await press(pg,'ArrowRight');const t=await state(pg);assert.equal(t.i,i);assert.equal(t.step,k);assert.equal(t.photoOpen,k<=s.photos,`slayt ${i+1} adım ${k} foto`)}
-      if(s.photos>0&&s.total===s.photos){await press(pg,'ArrowLeft');const t=await state(pg);assert.equal(t.step,s.photos-1);await press(pg,'ArrowRight')}
+      assert.equal(s.seq.length,s.total);
+      for(let k=1;k<=s.total;k++){await press(pg,'ArrowRight');const t=await state(pg);assert.equal(t.i,i);assert.equal(t.step,k);assert.equal(t.photoOpen,s.seq[k-1]==='photo',`slayt ${i+1} adım ${k} foto`)}
+      // son adım fotoğrafsa geri tuşu bir önceki adıma döner ve fotoğraf durumu ona uyar
+      if(s.seq[s.total-1]==='photo'){await press(pg,'ArrowLeft');const t=await state(pg);assert.equal(t.i,i);assert.equal(t.step,s.total-1);assert.equal(t.photoOpen,s.seq[s.total-2]==='photo',`slayt ${i+1} geri`);await press(pg,'ArrowRight')}
       await press(pg,'ArrowRight')}
     const s=await state(pg);assert.equal(s.i,SCENE_ORDER.length-1,'son slaytta kalmalı');
     await press(pg,'ArrowRight');assert.equal((await state(pg)).i,SCENE_ORDER.length-1);

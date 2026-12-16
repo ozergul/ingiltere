@@ -68,11 +68,10 @@ const NOTES=[
   "<b>Fotoğraf açılınca — Veli:</b> “Bu İngiltere'nin futbol takımı! Beyaz formalarının üstünde üç aslanlı arma var. Öndeki çocuklar da sizin yaşınızda; oyuncularla el ele sahaya çıkıyorlar.”",
   "Fotoğrafı tıklayıp ya da geri tuşuyla kapatın; topa tıklayınca yeniden açılır."]},
  {t:"11. William Shakespeare",l:[
-  "<b>Akış:</b> Tiyatro perdesi açılır, sahnede Shakespeare çıkar, alkış sesi gelir. <b>İleri tuşu:</b> 1) Shakespeare'in gerçek resmi 2) Globe Tiyatrosu. Bir daha basınca sonraki slayta geçer.",
+  "<b>Akış:</b> Tiyatro perdesi açılır, sahnede Shakespeare çıkar, alkış sesi gelir. <b>İleri tuşu:</b> Shakespeare'in gerçek resmi. Bir daha basınca sonraki slayta geçer.",
   "<b>Perde açılınca — Veli:</b> “Bu amcanın adı William Shakespeare (vilyım şekspir). Çok çok uzun zaman önce, 400 yıldan fazla önce yaşamış. Dünyanın en ünlü yazarlarından biri!”",
   "“Elinde ne var? Tüy kalem! O zamanlar tüy kalemle yazarlarmış.” Herkes havada hayali tüy kalemle yazı yazsın.",
   "<b>Gerçek resim — Veli:</b> “İşte Shakespeare'in gerçek resmi. Boynundaki beyaz yakaya bakın!”",
-  "<b>Globe — Veli:</b> “Yazdığı oyunlar bu yuvarlak tiyatroda oynanıyor. Adı Globe (glob). Hâlâ Londra'da!”",
   "<b>Oyun:</b> Herkes oturduğu yerden oyuncu gibi eğilip selam versin, sonra hep birlikte alkış: <b>“Bravo!”</b>"]},
  {t:"12. Manş Tüneli",l:[
   "<b>Akış:</b> Harita İngiltere'den denize yakınlaşır, bayraklar düşer, iki ülke arasına çizgi çizilirken sayaç 50 km'ye kadar sayar.",

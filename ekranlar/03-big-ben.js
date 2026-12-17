@@ -1,17 +1,7 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<style>html,body{background:#1d3b5c}</style>
-<link rel="stylesheet" href="css/ortak.css">
-<title>3. Big Ben</title>
-</head>
-<body data-sayfa="3">
-<div id="backdrop" style="background:linear-gradient(#6EC6F5,#CBEFFF 70%,#7CC74F 70%)"></div>
-<div id="viewport"><div id="stage">
-<!-- Big Ben: meydanda, uçurtmalar ve balonlar -->
+/* 3. ekran: 3. Big Ben */
+'use strict';
+(()=>{
+const html=`<!-- Big Ben: meydanda, uçurtmalar ve balonlar -->
 <section class="slide active river" id="s-bigben" data-auto-photo="resimler/bigben.jpg" data-backdrop="linear-gradient(#6EC6F5,#CBEFFF 70%,#7CC74F 70%)">
   <div class="scene" style="background:linear-gradient(#6EC6F5,#D5F1FF 72%)"></div>
   <div class="cloud" data-cloud style="top:6%;width:12cqw"></div>
@@ -44,19 +34,7 @@
   <div class="bong" style="left:48.9%;top:34.5%"><i></i><i></i><i></i></div>
   <img class="shadow hero" data-photo="resimler/bigben.jpg" src="canva/bigben.png" alt="" style="width:9.5cqw;left:45.25%;bottom:21%">
   <h1 class="baslik" style="left:4%;top:5%">BIG BEN</h1>
-</section>
-<canvas id="confetti"></canvas>
-<div id="notes"></div>
-</div></div>
-<!-- gerçek fotoğraf / video: sahneden bağımsız, tüm pencereyi kullanır (oran korunur) -->
-<div id="photo"><div class="dim"></div><div class="frame"><img alt=""><video muted playsinline preload="metadata"></video></div></div>
-<div id="printNotes"></div>
-<div id="rotate"><div><span class="ic">📱</span>Daha iyi görmek için telefonu yan çevirin.<br><small style="opacity:.7">Dik devam etmek için dokunun</small></div></div>
-<script src="lib/gsap.min.js"></script>
-<script src="js/notlar.js"></script>
-<script src="js/ortak.js"></script>
-<script src="js/nehir.js"></script>
-<script>
+</section>`;
 class BigBenScene extends RiverScene{
   static id='s-bigben';
   onEnter(){super.onEnter();const s=this.el;
@@ -70,7 +48,6 @@ class BigBenScene extends RiverScene{
    this.later(1,()=>this.snd.bong());
    gsap.fromTo(RA(s,'.bong i'),{scale:.4,opacity:.9},{scale:2.6,opacity:0,duration:1.8,ease:'power1.out',stagger:.6,repeat:-1,delay:1})}
 }
-boot(BigBenScene);
-</script>
-</body>
-</html>
+function BigBen(props){return h(Slayt,{...props,html,Sahne:BigBenScene})}
+EKRANLAR[3]=BigBen;
+})();

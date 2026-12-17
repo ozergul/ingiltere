@@ -1,17 +1,7 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<style>html,body{background:#1d3b5c}</style>
-<link rel="stylesheet" href="css/ortak.css">
-<title>4. Tower Bridge</title>
-</head>
-<body data-sayfa="4">
-<div id="backdrop" style="background:linear-gradient(#6EC6F5,#CBEFFF 70%,#3D8FCB 70%)"></div>
-<div id="viewport"><div id="stage">
-<!-- 3. Tower Bridge -->
+/* 4. ekran: 4. Tower Bridge */
+'use strict';
+(()=>{
+const html=`<!-- 3. Tower Bridge -->
 <section class="slide active river" id="s-bridge" data-auto-photo="resimler/bridge.jpg|foto/towerbridge-fb.mp4" data-auto-gap="5" data-backdrop="linear-gradient(#6EC6F5,#CBEFFF 70%,#3D8FCB 70%)">
   <div class="scene" style="background:linear-gradient(#6EC6F5,#D5F1FF 72%)"></div>
   <div class="cloud" data-cloud style="top:6%;width:12cqw"></div>
@@ -29,19 +19,7 @@
   <img class="shadow hero" data-photo="resimler/bridge.jpg" src="canva/towerbridge.png" alt="" style="width:70cqw;left:15%;bottom:19%">
   <img class="shadow boat" src="canva/boat.png" alt="" style="width:15cqw;left:-20%;bottom:15.5%">
   <h1 class="baslik" style="left:50%;top:3%;translate:-50% 0">TOWER BRIDGE</h1>
-</section>
-<canvas id="confetti"></canvas>
-<div id="notes"></div>
-</div></div>
-<!-- gerçek fotoğraf / video: sahneden bağımsız, tüm pencereyi kullanır (oran korunur) -->
-<div id="photo"><div class="dim"></div><div class="frame"><img alt=""><video muted playsinline preload="metadata"></video></div></div>
-<div id="printNotes"></div>
-<div id="rotate"><div><span class="ic">📱</span>Daha iyi görmek için telefonu yan çevirin.<br><small style="opacity:.7">Dik devam etmek için dokunun</small></div></div>
-<script src="lib/gsap.min.js"></script>
-<script src="js/notlar.js"></script>
-<script src="js/ortak.js"></script>
-<script src="js/nehir.js"></script>
-<script>
+</section>`;
 class BridgeScene extends RiverScene{
   static id='s-bridge';
   onEnter(){super.onEnter();const b=this.$('.boat');
@@ -50,7 +28,6 @@ class BridgeScene extends RiverScene{
    this.later(1.5,()=>this.snd.boat());
    gsap.to(this.hero,{y:cq(-.4),duration:1.8,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.1})}
 }
-boot(BridgeScene);
-</script>
-</body>
-</html>
+function TowerBridge(props){return h(Slayt,{...props,html,Sahne:BridgeScene})}
+EKRANLAR[4]=TowerBridge;
+})();

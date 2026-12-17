@@ -1,17 +1,7 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<style>html,body{background:#1d3b5c}</style>
-<link rel="stylesheet" href="css/ortak.css">
-<title>12. Mans Tuneli</title>
-</head>
-<body data-sayfa="12">
-<div id="backdrop" style="background:linear-gradient(#4FA3DB,#2F7DB8)"></div>
-<div id="viewport"><div id="stage">
-<!-- 12. Manş Tüneli: harita, Folkestone ↔ Calais, km sayaçları -->
+/* 12. ekran: 12. Mans Tuneli */
+'use strict';
+(()=>{
+const html=`<!-- 12. Manş Tüneli: harita, Folkestone ↔ Calais, km sayaçları -->
 <section class="slide active" id="s-tunnel" data-steps="1" data-photos-last data-auto-photo="foto/mans-tuneli.mp4" data-backdrop="linear-gradient(#4FA3DB,#2F7DB8)">
   <!-- 1) Harita: Folkestone (İngiltere) ↔ Calais (Fransa) -->
   <div class="tv tv-map on">
@@ -59,19 +49,7 @@
     <img class="strain" src="canva/eurostar.png" alt="" style="width:13cqw;left:0;top:0;opacity:0">
     <h1 class="baslik" style="left:50%;top:5%;translate:-50% 0">MANŞ TÜNELİ</h1>
   </div>
-</section>
-<canvas id="confetti"></canvas>
-<div id="notes"></div>
-</div></div>
-<!-- gerçek fotoğraf / video: sahneden bağımsız, tüm pencereyi kullanır (oran korunur) -->
-<div id="photo"><div class="dim"></div><div class="frame"><img alt=""><video muted playsinline preload="metadata"></video></div></div>
-<div id="printNotes"></div>
-<div id="rotate"><div><span class="ic">📱</span>Daha iyi görmek için telefonu yan çevirin.<br><small style="opacity:.7">Dik devam etmek için dokunun</small></div></div>
-<script src="lib/gsap.min.js"></script>
-<script src="lib/harita.js"></script>
-<script src="js/notlar.js"></script>
-<script src="js/ortak.js"></script>
-<script>
+</section>`;
 class TunnelScene extends Scene{
   static id='s-tunnel';
   // Tünel ağızları (Natural Earth Mercator, harita.js ile aynı koordinatlar): Folkestone ve Coquelles/Calais
@@ -114,8 +92,6 @@ class TunnelScene extends Scene{
       .fromTo(o,{v:0},{v:1,duration:8,ease:'none',onUpdate(){place(o.v)}})
       .set(tr,{opacity:0})}
 }
-
-boot(TunnelScene);
-</script>
-</body>
-</html>
+function MansTuneli(props){return h(Slayt,{...props,html,Sahne:TunnelScene})}
+EKRANLAR[12]=MansTuneli;
+})();

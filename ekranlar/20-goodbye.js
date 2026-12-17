@@ -1,17 +1,7 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<style>html,body{background:#1d3b5c}</style>
-<link rel="stylesheet" href="css/ortak.css">
-<title>20. Goodbye</title>
-</head>
-<body data-sayfa="20">
-<div id="backdrop" style="background:linear-gradient(#FF8A65,#FFC48C 60%,#3B2A55 60%)"></div>
-<div id="viewport"><div id="stage">
-<!-- 11. Goodbye -->
+/* 20. ekran: 20. Goodbye */
+'use strict';
+(()=>{
+const html=`<!-- 11. Goodbye -->
 <section class="slide active" id="s-bye" data-backdrop="linear-gradient(#FF8A65,#FFC48C 60%,#3B2A55 60%)">
   <div class="scene" style="background:linear-gradient(#FF7E5F 0%,#FFB88C 50%,#FFE3B3 80%)"></div>
   <svg class="scene" viewBox="0 0 1600 900">
@@ -24,18 +14,7 @@
   <img class="shadow plane-out" src="canva/plane.png" alt="" style="width:20cqw;left:20%;top:40%">
   <div class="abs waves-emoji" style="left:0;right:0;bottom:2%;display:flex;justify-content:center;gap:8cqw;font-size:7cqw">
     <span>👋</span><span>👋</span><span>👋</span></div>
-</section>
-<canvas id="confetti"></canvas>
-<div id="notes"></div>
-</div></div>
-<!-- gerçek fotoğraf / video: sahneden bağımsız, tüm pencereyi kullanır (oran korunur) -->
-<div id="photo"><div class="dim"></div><div class="frame"><img alt=""><video muted playsinline preload="metadata"></video></div></div>
-<div id="printNotes"></div>
-<div id="rotate"><div><span class="ic">📱</span>Daha iyi görmek için telefonu yan çevirin.<br><small style="opacity:.7">Dik devam etmek için dokunun</small></div></div>
-<script src="lib/gsap.min.js"></script>
-<script src="js/notlar.js"></script>
-<script src="js/ortak.js"></script>
-<script>
+</section>`;
 class ByeScene extends Scene{
   static id='s-bye';
   onEnter(){this.later(1,()=>this.snd.jet());this.later(.6,()=>this.snd.chime());
@@ -44,7 +23,6 @@ class ByeScene extends Scene{
    gsap.fromTo(this.$('.sunset'),{attr:{cy:600}},{attr:{cy:760},duration:10,ease:'none'});
    this.later(.6,()=>confetti(120,.5,.3))}
 }
-boot(ByeScene);
-</script>
-</body>
-</html>
+function Goodbye(props){return h(Slayt,{...props,html,Sahne:ByeScene})}
+EKRANLAR[20]=Goodbye;
+})();

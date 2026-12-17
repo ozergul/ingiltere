@@ -1,17 +1,7 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<style>html,body{background:#1d3b5c}</style>
-<link rel="stylesheet" href="css/ortak.css">
-<title>7. Kral</title>
-</head>
-<body data-sayfa="7">
-<div id="backdrop" style="background:linear-gradient(#8ED1FC,#DDF3FF 65%,#E3D3B0 65%)"></div>
-<div id="viewport"><div id="stage">
-<!-- 4. Kral, saray ve muhafızlar -->
+/* 7. ekran: 7. Kral */
+'use strict';
+(()=>{
+const html=`<!-- 4. Kral, saray ve muhafızlar -->
 <section class="slide active" id="s-king" data-auto-photo="foto/king.jpg|resimler/palace.jpg|foto/muhafiz.jpg" data-auto-delay="3" data-auto-gap="5" data-backdrop="linear-gradient(#8ED1FC,#DDF3FF 65%,#E3D3B0 65%)">
   <div class="scene" style="background:linear-gradient(#86CEFA,#E0F5FF 70%)"></div>
   <div class="cloud" data-cloud style="top:6%;width:10cqw"></div>
@@ -26,18 +16,7 @@
   <img class="shadow guard g2" data-photo="foto/muhafiz.jpg" src="canva/guard.png" alt="" style="width:8.4cqw;left:80.6%;bottom:4%">
   <img class="shadow king" data-photo="foto/king.jpg" src="canva/king.png" alt="" style="width:20cqw;left:40%;bottom:2%">
   <h1 class="baslik" style="left:50%;top:3%;translate:-50% 0;font-size:5.2cqw">BUCKINGHAM SARAYI</h1>
-</section>
-<canvas id="confetti"></canvas>
-<div id="notes"></div>
-</div></div>
-<!-- gerçek fotoğraf / video: sahneden bağımsız, tüm pencereyi kullanır (oran korunur) -->
-<div id="photo"><div class="dim"></div><div class="frame"><img alt=""><video muted playsinline preload="metadata"></video></div></div>
-<div id="printNotes"></div>
-<div id="rotate"><div><span class="ic">📱</span>Daha iyi görmek için telefonu yan çevirin.<br><small style="opacity:.7">Dik devam etmek için dokunun</small></div></div>
-<script src="lib/gsap.min.js"></script>
-<script src="js/notlar.js"></script>
-<script src="js/ortak.js"></script>
-<script>
+</section>`;
 class KingScene extends Scene{
   static id='s-king';
   onEnter(){this.clouds();
@@ -45,8 +24,6 @@ class KingScene extends Scene{
    gsap.fromTo(this.$('.king'),{y:cq(20),opacity:0},{y:0,opacity:1,duration:1.2,ease:'back.out(1.4)'});
    gsap.to(this.$('.king'),{rotation:2,transformOrigin:'50% 100%',duration:1.4,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.2})}
 }
-
-boot(KingScene);
-</script>
-</body>
-</html>
+function Kral(props){return h(Slayt,{...props,html,Sahne:KingScene})}
+EKRANLAR[7]=Kral;
+})();

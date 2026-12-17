@@ -1,17 +1,7 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<style>html,body{background:#1d3b5c}</style>
-<link rel="stylesheet" href="css/ortak.css">
-<title>9. Cay Saati</title>
-</head>
-<body data-sayfa="9">
-<div id="backdrop" style="background:linear-gradient(#FFF1DC 62%,#C8102E 62%)"></div>
-<div id="viewport"><div id="stage">
-<!-- 6. Çay saati -->
+/* 9. ekran: 9. Cay Saati */
+'use strict';
+(()=>{
+const html=`<!-- 6. Çay saati -->
 <section class="slide active" id="s-tea" data-auto-photo="foto/tea.jpg|resimler/creamtea.jpg|resimler/fish.jpg" data-auto-delay="3.5" data-auto-gap="5" data-backdrop="linear-gradient(#FFF1DC 62%,#C8102E 62%)">
   <div class="scene" style="background:repeating-linear-gradient(90deg,#FFF4E0 0 4cqw,#FCE6CC 4cqw 8cqw)"></div>
   <svg class="scene" viewBox="0 0 1600 900">
@@ -25,26 +15,13 @@
   <img class="shadow food f1" data-photo="foto/tea.jpg" src="canva/teacup.png" alt="" style="width:22cqw;left:9%;bottom:20%">
   <img class="shadow food f2" data-photo="resimler/creamtea.jpg" src="canva/scones.png" alt="" style="width:27cqw;left:36.5%;bottom:18%">
   <img class="shadow food f3" data-photo="resimler/fish.jpg" src="canva/fishchips.png" alt="" style="width:24cqw;left:67%;bottom:19%">
-</section>
-<canvas id="confetti"></canvas>
-<div id="notes"></div>
-</div></div>
-<!-- gerçek fotoğraf / video: sahneden bağımsız, tüm pencereyi kullanır (oran korunur) -->
-<div id="photo"><div class="dim"></div><div class="frame"><img alt=""><video muted playsinline preload="metadata"></video></div></div>
-<div id="printNotes"></div>
-<div id="rotate"><div><span class="ic">📱</span>Daha iyi görmek için telefonu yan çevirin.<br><small style="opacity:.7">Dik devam etmek için dokunun</small></div></div>
-<script src="lib/gsap.min.js"></script>
-<script src="js/notlar.js"></script>
-<script src="js/ortak.js"></script>
-<script>
+</section>`;
 class TeaScene extends Scene{
   static id='s-tea';
   onEnter(){[0,.25,.5].forEach(t=>this.later(t+.5,()=>this.snd.pop()));this.later(1.6,()=>this.snd.clink());
    this.$$('.food').forEach((f,i)=>gsap.fromTo(f,{y:cq(12),opacity:0},{y:0,opacity:1,duration:.9,ease:'back.out(1.5)',delay:.25*i}));
    gsap.to(this.$$('.food'),{y:cq(-.6),duration:1.6,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.4,stagger:.3})}
 }
-
-boot(TeaScene);
-</script>
-</body>
-</html>
+function CaySaati(props){return h(Slayt,{...props,html,Sahne:TeaScene})}
+EKRANLAR[9]=CaySaati;
+})();

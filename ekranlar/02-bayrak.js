@@ -1,17 +1,7 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<style>html,body{background:#1d3b5c}</style>
-<link rel="stylesheet" href="css/ortak.css">
-<title>2. Bayrak</title>
-</head>
-<body data-sayfa="2">
-<div id="backdrop" style="background:linear-gradient(#2E9BEA,#BFE8FF 70%,#6DB844 70%)"></div>
-<div id="viewport"><div id="stage">
-<!-- Bayrak: İngiltere bayrağı dalgalanıyor -->
+/* 2. ekran: 2. Bayrak */
+'use strict';
+(()=>{
+const html=`<!-- Bayrak: İngiltere bayrağı dalgalanıyor -->
 <section class="slide active" id="s-flag" data-backdrop="linear-gradient(#2E9BEA,#BFE8FF 70%,#6DB844 70%)">
   <div class="scene" style="background:radial-gradient(circle at 50% 37%,#E8F7FF 0%,#9AD7FB 30%,#3FA4EE 70%,#2B8FDD 100%)"></div>
   <svg class="scene" viewBox="0 0 1600 900"><g class="rays" fill="#fff" opacity=".18"><path d="M800 330 L2200 330 L2152 692Z"/><path d="M800 330 L2012 1030 L1790 1320Z"/><path d="M800 330 L1500 1542 L1162 1682Z"/><path d="M800 330 L800 1730 L438 1682Z"/><path d="M800 330 L100 1542 L-190 1320Z"/><path d="M800 330 L-412 1030 L-552 692Z"/><path d="M800 330 L-600 330 L-552 -32Z"/><path d="M800 330 L-412 -370 L-190 -660Z"/><path d="M800 330 L100 -882 L438 -1022Z"/><path d="M800 330 L800 -1070 L1162 -1022Z"/><path d="M800 330 L1500 -882 L1790 -660Z"/><path d="M800 330 L2012 -370 L2152 -32Z"/></g></svg>
@@ -37,18 +27,7 @@
   <img class="shadow fguard fg2" src="canva/guard.png" alt="" style="width:7.5cqw;left:84%;bottom:3%">
   <div class="floaters abs" style="inset:0;pointer-events:none"></div>
   <div class="wflag" style="left:25%;top:14%;width:50cqw;height:30cqw"></div>
-</section>
-<canvas id="confetti"></canvas>
-<div id="notes"></div>
-</div></div>
-<!-- gerçek fotoğraf / video: sahneden bağımsız, tüm pencereyi kullanır (oran korunur) -->
-<div id="photo"><div class="dim"></div><div class="frame"><img alt=""><video muted playsinline preload="metadata"></video></div></div>
-<div id="printNotes"></div>
-<div id="rotate"><div><span class="ic">📱</span>Daha iyi görmek için telefonu yan çevirin.<br><small style="opacity:.7">Dik devam etmek için dokunun</small></div></div>
-<script src="lib/gsap.min.js"></script>
-<script src="js/notlar.js"></script>
-<script src="js/ortak.js"></script>
-<script>
+</section>`;
 class FlagScene extends Scene{
   static id='s-flag';
   onEnter(){const s=this.el,snd=this.snd;this.clouds();const w=R(s,'.wflag'),st=RA(s,'.wflag i'),N=st.length;
@@ -67,8 +46,6 @@ class FlagScene extends Scene{
    st.forEach((el,i)=>{const a=cq(1.6)*(.15+.85*i/N);gsap.fromTo(el,{y:-a,filter:'brightness(1.08)'},{y:a,filter:'brightness(.86)',duration:.75,ease:'sine.inOut',yoyo:true,repeat:-1,delay:-(i/N)*1.5})})}
   onExit(){this.$('.floaters').innerHTML=''}
 }
-
-boot(FlagScene);
-</script>
-</body>
-</html>
+function Bayrak(props){return h(Slayt,{...props,html,Sahne:FlagScene})}
+EKRANLAR[2]=Bayrak;
+})();

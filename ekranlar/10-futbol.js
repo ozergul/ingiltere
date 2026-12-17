@@ -1,17 +1,7 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<style>html,body{background:#1d3b5c}</style>
-<link rel="stylesheet" href="css/ortak.css">
-<title>10. Futbol</title>
-</head>
-<body data-sayfa="10">
-<div id="backdrop" style="background:linear-gradient(#7CCBF7,#D6F2FF 45%,#4FA83A 45%)"></div>
-<div id="viewport"><div id="stage">
-<!-- 7. Futbol İngiltere'de doğdu -->
+/* 10. ekran: 10. Futbol */
+'use strict';
+(()=>{
+const html=`<!-- 7. Futbol İngiltere'de doğdu -->
 <section class="slide active" id="s-football" data-auto-photo="foto/england-team-2026.jpg" data-auto-delay="5" data-backdrop="linear-gradient(#7CCBF7,#D6F2FF 45%,#4FA83A 45%)">
   <div class="scene" style="background:linear-gradient(#78C9F6,#DDF4FF 60%)"></div>
   <div class="cloud" data-cloud style="top:6%;width:11cqw"></div>
@@ -29,18 +19,7 @@
   </svg>
   <img class="shadow kicker" data-photo="foto/england-team-2026.jpg" src="canva/footballer.png" alt="" style="width:17cqw;left:2%;bottom:4%">
   <img class="shadow ball" data-photo="foto/england-team-2026.jpg" src="canva/football.png" alt="" style="width:8cqw;left:16.5%;bottom:6%">
-</section>
-<canvas id="confetti"></canvas>
-<div id="notes"></div>
-</div></div>
-<!-- gerçek fotoğraf / video: sahneden bağımsız, tüm pencereyi kullanır (oran korunur) -->
-<div id="photo"><div class="dim"></div><div class="frame"><img alt=""><video muted playsinline preload="metadata"></video></div></div>
-<div id="printNotes"></div>
-<div id="rotate"><div><span class="ic">📱</span>Daha iyi görmek için telefonu yan çevirin.<br><small style="opacity:.7">Dik devam etmek için dokunun</small></div></div>
-<script src="lib/gsap.min.js"></script>
-<script src="js/notlar.js"></script>
-<script src="js/ortak.js"></script>
-<script>
+</section>`;
 class FootballScene extends Scene{
   static id='s-football';
   onEnter(){const snd=this.snd;this.clouds();let goals=0;this.later(.3,()=>snd.whistle());const b=this.$('.ball'),g=this.$('.goal'),k=this.$('.kicker');
@@ -59,8 +38,6 @@ class FootballScene extends Scene{
     .to(k,{y:-cq(5),duration:.25,ease:'power2.out',yoyo:true,repeat:3},1.8)
     .to(b,{opacity:0,duration:.3},2.8)}
 }
-
-boot(FootballScene);
-</script>
-</body>
-</html>
+function Futbol(props){return h(Slayt,{...props,html,Sahne:FootballScene})}
+EKRANLAR[10]=Futbol;
+})();

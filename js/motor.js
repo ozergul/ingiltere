@@ -1,19 +1,18 @@
-/* Ortak çalışma zamanı: her slayt ayrı bir sayfadır (index.html = 1. slayt, index-2.html … index-20.html).
-   Sayfa tek bir sahne (Scene alt sınıfı) çalıştırır: açılınca onEnter, ileri tuşuyla adımlar (gerçek fotoğraf/video ya da
-   sahnenin kendi hikâye adımı onStep(k)); adımlar bitince ileri tuşu sonraki sayfaya gider. */
+/* Motor: tüm ekranların ortak parçaları. Her ekran ayrı bir React bileşenidir (ekranlar/NN-ad.js);
+   bileşen takılınca kendi sahnesini (Scene alt sınıfı) kurar, çıkarılınca sahnenin tüm animasyonlarını ve seslerini temizler. */
 'use strict';
-const SAYFALAR=['index.html','index-2.html','index-3.html','index-4.html','index-5.html','index-6.html','index-7.html','index-8.html','index-9.html','index-10.html','index-11.html','index-12.html','index-13.html','index-14.html','index-15.html','index-16.html','index-17.html','index-18.html','index-19.html','index-20.html'];
+const h=React.createElement;
 function assert(c,msg){if(!c){const e=new Error('ASSERT: '+msg);console.error(e);throw e}}
 const stage=document.getElementById('stage');
-const SAYFA_NO=+document.body.dataset.sayfa;
-assert(SAYFA_NO>=1&&SAYFA_NO<=SAYFALAR.length,'body data-sayfa geçersiz');
-assert(typeof NOTES==='undefined'||NOTES.length===SAYFALAR.length,'veli notu sayısı sayfa sayısına eşit değil');
 const R=(s,sel)=>s.querySelector(sel),RA=(s,sel)=>s.querySelectorAll(sel);
 const cq=n=>n*stage.clientWidth/100; // sahne genişliğinin %n'i, piksel olarak
-
-/* ---- çizimde kullanılan ortak parçalar (yalnızca sayfada ilgili öğe varsa çalışır) ---- */
+const EKRANLAR=[]; // EKRANLAR[n] = n. ekranın React bileşeni (1'den başlar)
 const cloudSVG=c=>`<svg viewBox="0 0 200 112"><g fill="${c||'#fff'}"><circle cx="60" cy="66" r="38"/><circle cx="105" cy="48" r="46"/><circle cx="150" cy="68" r="34"/><rect x="36" y="62" width="138" height="44" rx="22"/></g></svg>`;
-document.querySelectorAll('[data-cloud]').forEach(el=>el.innerHTML=cloudSVG(el.dataset.cloud));
+
+/* ---- çizimde kullanılan ortak parçalar: ekran takılınca o ekranın kökünde çalışır ---- */
+function cizimHazirla(root){
+
+root.querySelectorAll('[data-cloud]').forEach(el=>el.innerHTML=cloudSVG(el.dataset.cloud));
 
 // Londra sokağı: sıra evler
 (function(){let s='';const cols=['#C8735A','#E9D3B0','#B85C48','#F2E3C6','#C96E55','#DCC39C','#B9644D','#EBD8B6'];
@@ -24,36 +23,38 @@ document.querySelectorAll('[data-cloud]').forEach(el=>el.innerHTML=cloudSVG(el.d
     s+=`<rect x="${x+60}" y="${y-60}" width="22" height="44" fill="#8B5E3C"/><rect x="${x+130}" y="${y-50}" width="18" height="34" fill="#8B5E3C"/>`}
   s+=`<rect x="0" y="650" width="1600" height="62" fill="#D9D3C7"/><rect x="0" y="706" width="1600" height="10" fill="#A8A296"/><rect x="0" y="714" width="1600" height="186" fill="#6E7680"/>`;
   for(let x=20;x<1600;x+=140)s+=`<rect x="${x}" y="802" width="80" height="10" rx="5" fill="#fff" opacity=".85"/>`;
-  const h=document.getElementById('houses');if(h)h.innerHTML=s})();
+  const h=root.querySelector('#houses');if(h)h.innerHTML=s})();
 
 // Çay evi: tavandan sarkan küçük İngiltere bayrakları
-(function(){if(!document.getElementById('teaFlags'))return;let g='';for(let i=0;i<9;i++){const x=60+i*125,t=x/1120,y=40+2*(1-t)*t*110;
+(function(){if(!root.querySelector('#teaFlags'))return;let g='';for(let i=0;i<9;i++){const x=60+i*125,t=x/1120,y=40+2*(1-t)*t*110;
   g+=`<g transform="translate(${x-34} ${y})"><rect width="68" height="46" fill="#fff" stroke="#ddd" stroke-width="2"/><rect y="17" width="68" height="12" fill="#CE1124"/><rect x="28" width="12" height="46" fill="#CE1124"/></g>`}
-  document.getElementById('teaFlags').innerHTML=g})();
+  root.querySelector('#teaFlags').innerHTML=g})();
 
 // Dalgalanan bayrak: ince şeritler
-(function(){const w=document.querySelector('.wflag'),N=48;if(!w)return;let h='';
+(function(){const w=root.querySelector('.wflag'),N=48;if(!w)return;let h='';
   for(let i=0;i<N;i++)h+=`<i style="left:${(i*100/N).toFixed(3)}%;width:${(100/N+.25).toFixed(3)}%;background-size:${N*100}% 100%;background-position:${(i/(N-1)*100).toFixed(3)}% 0"></i>`;
   w.innerHTML=h})();
 
 // Futbol sahası şeritleri
-(function(){if(!document.getElementById('pitch'))return;let s='';for(let i=0;i<10;i++)s+=`<rect x="${i*160}" y="420" width="160" height="480" fill="${i%2?'#5DB13F':'#4FA335'}"/>`;
-  document.getElementById('pitch').innerHTML=s})();
+(function(){if(!root.querySelector('#pitch'))return;let s='';for(let i=0;i<10;i++)s+=`<rect x="${i*160}" y="420" width="160" height="480" fill="${i%2?'#5DB13F':'#4FA335'}"/>`;
+  root.querySelector('#pitch').innerHTML=s})();
 
 // Güneş ışınları
-(function(){if(!document.querySelector('#s-rain .rays'))return;let s='';for(let i=0;i<12;i++)s+=`<rect x="1352" y="40" width="16" height="50" rx="8" transform="rotate(${i*30} 1360 170)"/>`;
-  document.querySelector('#s-rain .rays').innerHTML=s})();
+(function(){if(!root.querySelector('#s-rain .rays'))return;let s='';for(let i=0;i<12;i++)s+=`<rect x="1352" y="40" width="16" height="50" rx="8" transform="rotate(${i*30} 1360 170)"/>`;
+  root.querySelector('#s-rain .rays').innerHTML=s})();
 
 // Quiz bayrak süsü
-document.querySelectorAll('.bunting').forEach(b=>{let s='';const c=['#C8102E','#fff','#C8102E','#fff'];
+root.querySelectorAll('.bunting').forEach(b=>{let s='';const c=['#C8102E','#fff','#C8102E','#fff'];
   for(let i=0;i<34;i++)s+=`<polygon points="${i*48},4 ${i*48+48},4 ${i*48+24},50" fill="${c[i%4]}" stroke="rgba(0,0,0,.08)"/>`;
   b.innerHTML=`<svg viewBox="0 0 1600 60" preserveAspectRatio="none" style="position:absolute;top:0;left:0;width:100%;height:6.7%"><path d="M0 4 H1600" stroke="#555" stroke-width="3"/>${s}</svg>`});
 
 // Yağmur damlaları
-(function(){const r=document.querySelector('#s-rain .rain');if(!r)return;let h='';
+(function(){const r=root.querySelector('#s-rain .rain');if(!r)return;let h='';
   for(let i=0;i<130;i++)h+=`<i class="drop" style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(.55+Math.random()*.45).toFixed(2)}s;animation-delay:-${(Math.random()*1.2).toFixed(2)}s"></i>`;
   r.innerHTML=h})();
 
+
+}
 
 /* ---- konfeti ---- */
 const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let parts=[],raf=null;
@@ -134,11 +135,10 @@ class SoundBank{
 const sounds=new SoundBank({bigben:'ses/bigben.mp3',ship:'ses/gemi.mp3',rain:'ses/yagmur.mp3',goal:'ses/gol.mp3',bus:'ses/otobus.mp3',plane:'ses/ucak.mp3',clap:'ses/alkis.mp3',whistle:'ses/duduk.mp3'});
 
 
-const snd=sounds.scene();
 
 /* ---- sahne temel sınıfı ---- */
 class Scene{
-  constructor(el){this.el=el;this.snd=snd;this.storyStep=0;this.ctx=gsap.context(()=>{},el)}
+  constructor(el,snd){this.el=el;this.snd=snd;this.storyStep=0;this.ctx=gsap.context(()=>{},el)}
   get name(){return this.constructor.name+(this.el.id?'#'+this.el.id:'')}
   get photos(){return (this.el.dataset.autoPhoto||'').split('|').filter(Boolean)}
   get extraSteps(){return +this.el.dataset.steps||0}
@@ -155,58 +155,15 @@ class Scene{
   clouds(root=this.el){root.querySelectorAll('.cloud:not(.dark)').forEach((c,i)=>gsap.fromTo(c,{left:`${-20+i*37}%`},{left:'110%',duration:60+i*15,ease:'none',repeat:-1}))}
 }
 
-/* ---- sayfa yönetimi: adımlar ve sayfalar arası geçiş ---- */
-const notes=document.getElementById('notes'),backdrop=document.getElementById('backdrop');
-let sahne=null,seq=[],step=0,gidiyor=false;
-function git(n){if(gidiyor||n<1||n>SAYFALAR.length)return;gidiyor=true;sounds.stopAll();location.href=SAYFALAR[n-1]}
-function bastan(){gidiyor=true;sounds.stopAll();history.replaceState(null,'',location.pathname);location.reload()}
-function render(){history.replaceState(null,'',step?'#'+step:location.pathname)}
-function check(){assert(step>=0&&step<=seq.length,`adım aralık dışında (${step}/${seq.length})`)}
-// İleri: adım sırasını izler (fotoğraf/video aç ya da sahnenin hikâye adımı); adımlar bitince sonraki sayfa
-function next(){if(!sahne||gidiyor)return;
-  if(step>=seq.length){git(SAYFA_NO+1);return}
-  step++;const it=seq[step-1];
-  if(it.photo)showPhoto(it.photo);else{hidePhoto();sahne.step(it.story)}
-  render();check()}
-// Geri: fotoğraftaysa bir önceki adım; hikâye adımındaysa sayfa baştan; adım yoksa önceki sayfa
-function prev(){if(!sahne||gidiyor)return;
-  if(step===0){git(SAYFA_NO-1);return}
-  if(seq[step-1].story){bastan();return}
-  step--;const it=step?seq[step-1]:null;if(it&&it.photo)showPhoto(it.photo);else hidePhoto();
-  render();check()}
-function boot(SceneClass){
-  const el=document.querySelector('.slide');assert(el,'sayfada .slide yok');
-  // eski adresler: index.html#12 → index-12.html
-  if(SAYFA_NO===1){const m=location.hash.match(/^#(\d+)(?:\.(\d+))?$/);if(m&&+m[1]>=2&&+m[1]<=SAYFALAR.length){location.replace(SAYFALAR[+m[1]-1]+(m[2]?'#'+m[2]:''));return}}
-  sahne=new SceneClass(el);seq=sahne.sequence;
-  backdrop.style.background=el.dataset.backdrop||'#1d3b5c';
-  sahne.run(()=>sahne.onEnter());
-  // başlık (varsa) zıplayarak gelir
-  sahne.run(()=>el.querySelectorAll('.baslik').forEach(b=>gsap.fromTo(b,{scale:.4,opacity:0},{scale:1,opacity:1,duration:.8,ease:'back.out(2)',delay:.4})));
-  preload(seq.filter(x=>x.photo).map(x=>x.photo));
-  if(SAYFA_NO<SAYFALAR.length){const l=document.createElement('link');l.rel='prefetch';l.href=SAYFALAR[SAYFA_NO];document.head.appendChild(l)}
-  if(typeof NOTES!=='undefined'){const t=NOTES[SAYFA_NO-1];notes.innerHTML=`<h3><span>📝 ${t.t}</span></h3><ul>${t.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-    document.getElementById('printNotes').innerHTML='<h1>İngiltere Gezisi – Veli Notları</h1>'+NOTES.map(n=>`<section><h2>${n.t}</h2><ul>${n.l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}
-  window.__sahne=sahne;window.__app={get step(){return step},seq,sahne,sounds,SAYFA_NO};
-  // adres: #2 = bu sayfanın 2. adımı (render adresi güncellemeden önce okunur)
-  const k=parseInt(location.hash.slice(1))||0;
-  render();for(let i=0;i<Math.min(k,seq.length);i++)next()}
-
-/* ---- girdiler ---- */
-addEventListener('pointerdown',()=>sounds.unlock(),true);addEventListener('touchend',()=>sounds.unlock(),true);addEventListener('keydown',()=>sounds.unlock(),true);
-addEventListener('keydown',e=>{const k=e.key;
-  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
-  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
-  else if(k==='Home'){e.preventDefault();git(1)}else if(k==='End'){e.preventDefault();git(SAYFALAR.length)}});
-// Fare/dokunma: resme tıklayınca kendi gerçek fotoğrafı; dokunmatikte sağ taraf ileri, sol taraf geri, kaydırma
-let lastPtr='mouse',sw=null,swUsed=false;
-stage.addEventListener('pointerdown',e=>{lastPtr=e.pointerType;if(e.pointerType!=='mouse')document.body.classList.add('touch');sw={x:e.clientX,y:e.clientY,t:Date.now()};swUsed=false});
-stage.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
-  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2&&Date.now()-sw.t<800){swUsed=true;dx<0?next():prev()}sw=null});
-stage.addEventListener('click',e=>{if(!sahne||e.target.closest('#notes'))return;if(swUsed){swUsed=false;return}
-  if(lastPtr!=='mouse'){e.clientX>innerWidth*.35?next():prev();return}
-  if(sahne.tiklaBaslat&&sahne.tiklaBaslat()){next();return}
-  const t=e.target.closest('[data-photo]');if(t)showPhoto(t.dataset.photo)});
-// Fotoğraf açıkken: fareyle tıklamak kapatır; dokunmatikte sağ taraf ileri, sol geri
-photo.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')e.clientX>innerWidth*.35?next():prev();else hidePhoto()});
-document.getElementById('rotate').addEventListener('click',()=>document.body.classList.add('rot-ok'));
+/* ---- Slayt: her ekran bileşeninin kullandığı ortak gövde ----
+   Takılınca: çizimi hazırla, sahneyi kur, onEnter; çıkarılınca: sahnenin gsap bağlamını geri al, seslerini sustur. */
+function Slayt({html,Sahne,snd,onHazir}){
+  const ref=React.useRef(null);
+  React.useLayoutEffect(()=>{const el=ref.current.querySelector('.slide');assert(el,'ekranda .slide yok');
+    cizimHazirla(el);
+    const sahne=new Sahne(el,snd);sahne.run(()=>sahne.onEnter());
+    // başlık (varsa) zıplayarak gelir
+    sahne.run(()=>el.querySelectorAll('.baslik').forEach(b=>gsap.fromTo(b,{scale:.4,opacity:0},{scale:1,opacity:1,duration:.8,ease:'back.out(2)',delay:.4})));
+    onHazir&&onHazir(sahne);
+    return ()=>{sahne.ctx.revert();snd.dispose()}},[]);
+  return h('div',{ref,className:'ekran',dangerouslySetInnerHTML:{__html:html}})}

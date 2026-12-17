@@ -1,17 +1,7 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<style>html,body{background:#1d3b5c}</style>
-<link rel="stylesheet" href="css/ortak.css">
-<title>5. London Eye</title>
-</head>
-<body data-sayfa="5">
-<div id="backdrop" style="background:linear-gradient(#2B1E5C,#7B3F8C 60%,#1B2A4A 60%)"></div>
-<div id="viewport"><div id="stage">
-<!-- 4. London Eye: akşam, havai fişekler -->
+/* 5. ekran: 5. London Eye */
+'use strict';
+(()=>{
+const html=`<!-- 4. London Eye: akşam, havai fişekler -->
 <section class="slide active river" id="s-eye" data-auto-photo="resimler/eye.jpg|foto/eye-fireworks.jpg" data-auto-gap="6" data-backdrop="linear-gradient(#2B1E5C,#7B3F8C 60%,#1B2A4A 60%)">
   <div class="scene" style="background:linear-gradient(#24184F 0%,#5B2C83 45%,#C75D8C 72%,#F4A261 88%)"></div>
   <svg class="scene" viewBox="0 0 1600 900">
@@ -27,19 +17,7 @@
   <div class="fireworks abs" style="inset:0;pointer-events:none"></div>
   <img class="shadow hero" data-photo="resimler/eye.jpg" src="canva/londoneye.png" alt="" style="width:37cqw;left:31.5%;bottom:14%;filter:drop-shadow(0 0 1.5cqw rgba(255,240,200,.55))">
   <h1 class="baslik" style="left:3%;top:20%;font-size:5.6cqw;line-height:1.05">LONDON<br>EYE</h1>
-</section>
-<canvas id="confetti"></canvas>
-<div id="notes"></div>
-</div></div>
-<!-- gerçek fotoğraf / video: sahneden bağımsız, tüm pencereyi kullanır (oran korunur) -->
-<div id="photo"><div class="dim"></div><div class="frame"><img alt=""><video muted playsinline preload="metadata"></video></div></div>
-<div id="printNotes"></div>
-<div id="rotate"><div><span class="ic">📱</span>Daha iyi görmek için telefonu yan çevirin.<br><small style="opacity:.7">Dik devam etmek için dokunun</small></div></div>
-<script src="lib/gsap.min.js"></script>
-<script src="js/notlar.js"></script>
-<script src="js/ortak.js"></script>
-<script src="js/nehir.js"></script>
-<script>
+</section>`;
 class EyeScene extends RiverScene{
   static id='s-eye';
   onEnter(){super.onEnter();const s=this.el,snd=this.snd,h=this.hero;
@@ -55,8 +33,6 @@ class EyeScene extends RiverScene{
    gsap.timeline({repeat:-1,delay:.8}).call(burst).call(burst,null,.5).call(burst,null,1.1).to({},{duration:1.6})}
   onExit(){this.$('.fireworks').innerHTML=''}
 }
-
-boot(EyeScene);
-</script>
-</body>
-</html>
+function LondonEye(props){return h(Slayt,{...props,html,Sahne:EyeScene})}
+EKRANLAR[5]=LondonEye;
+})();

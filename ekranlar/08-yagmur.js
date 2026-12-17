@@ -1,17 +1,7 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<style>html,body{background:#1d3b5c}</style>
-<link rel="stylesheet" href="css/ortak.css">
-<title>8. Yagmur</title>
-</head>
-<body data-sayfa="8">
-<div id="backdrop" style="background:linear-gradient(#7F8C9D,#C3CCD6 70%,#6DB844 70%)"></div>
-<div id="viewport"><div id="stage">
-<!-- 5. Yağmur ve gökkuşağı -->
+/* 8. ekran: 8. Yagmur */
+'use strict';
+(()=>{
+const html=`<!-- 5. Yağmur ve gökkuşağı -->
 <section class="slide active" id="s-rain" data-auto-photo="foto/rain.jpg" data-auto-delay="6" data-backdrop="linear-gradient(#7F8C9D,#C3CCD6 70%,#6DB844 70%)">
   <div class="scene sky-grey" style="background:linear-gradient(#7C8A9C,#C9D2DC 75%)"></div>
   <div class="scene sky-blue" style="background:linear-gradient(#5DB9F2,#D3F1FF 75%);opacity:0"></div>
@@ -29,18 +19,7 @@
   <div class="cloud dark dr" data-cloud="#768394" style="top:10%;left:62%;width:27cqw"></div>
   <div class="rain"></div>
   <img class="shadow umbrella" data-photo="foto/rain.jpg" src="canva/umbrella.png" alt="" style="width:29cqw;left:35.5%;bottom:16%">
-</section>
-<canvas id="confetti"></canvas>
-<div id="notes"></div>
-</div></div>
-<!-- gerçek fotoğraf / video: sahneden bağımsız, tüm pencereyi kullanır (oran korunur) -->
-<div id="photo"><div class="dim"></div><div class="frame"><img alt=""><video muted playsinline preload="metadata"></video></div></div>
-<div id="printNotes"></div>
-<div id="rotate"><div><span class="ic">📱</span>Daha iyi görmek için telefonu yan çevirin.<br><small style="opacity:.7">Dik devam etmek için dokunun</small></div></div>
-<script src="lib/gsap.min.js"></script>
-<script src="js/notlar.js"></script>
-<script src="js/ortak.js"></script>
-<script>
+</section>`;
 class RainScene extends Scene{
   static id='s-rain';
   setDrops(state){this.$$('.drop').forEach(d=>d.style.animationPlayState=state)}
@@ -49,8 +28,6 @@ class RainScene extends Scene{
    gsap.to(this.$$('.dark'),{x:cq(1.5),duration:3,ease:'sine.inOut',yoyo:true,repeat:-1})}
   onExit(){this.setDrops('paused')}
 }
-
-boot(RainScene);
-</script>
-</body>
-</html>
+function Yagmur(props){return h(Slayt,{...props,html,Sahne:RainScene})}
+EKRANLAR[8]=Yagmur;
+})();

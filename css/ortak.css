@@ -23,8 +23,6 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
 .larrow svg{width:100%;display:block}
 #s-map .en,#s-tunnel .en{fill:#FFC93C;stroke:#B98500;stroke-width:1.5;vector-effect:non-scaling-stroke}
 #s-tunnel .land{fill:#F4EAD2;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
-.mapbtn{position:absolute;border:none;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 .6cqw .5cqw rgba(0,0,0,.3))}
-.mapbtn svg{width:100%;display:block}
 .intro{position:absolute;inset:0;z-index:5;overflow:hidden}
 .introbg{position:absolute;inset:0;background:url("../foto/intro.jpg") center 40%/cover;transform-origin:55% 45%;filter:saturate(1.08)}
 .introshade{position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(8,16,40,.55))}
@@ -37,7 +35,6 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
 .tword span{display:inline-block}
 .ribbon{margin-top:1.2cqw;background:#14213D;color:#fff;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:2.3cqw;letter-spacing:1.2cqw;
   padding:.4cqw 2.4cqw .4cqw 3.8cqw;border-radius:999px;border:.3cqw solid #fff;box-shadow:0 .6cqw 1cqw rgba(0,0,0,.4)}
-.mapbtn.replay{width:5cqw;left:1.6cqw;top:1.6cqw;visibility:hidden}
 .wflag{position:absolute;filter:drop-shadow(0 1cqw .8cqw rgba(0,0,0,.25))}
 .wflag i{position:absolute;top:0;height:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 300' preserveAspectRatio='none'%3E%3Crect width='500' height='300' fill='white'/%3E%3Crect y='120' width='500' height='60' fill='%23CE1124'/%3E%3Crect x='220' width='60' height='300' fill='%23CE1124'/%3E%3C/svg%3E");background-repeat:no-repeat}
 .pin{position:absolute;width:7cqw;opacity:0;pointer-events:none}
@@ -100,10 +97,6 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
 .qmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9cqw;height:9cqw;border-radius:50%;background:#14213D;color:#FFD23F;
   font-size:6.5cqw;font-weight:800;display:grid;place-items:center;font-family:'Arial Rounded MT Bold',system-ui,sans-serif}
 
-/* adım göstergesi (sunan için) */
-#dots{position:absolute;bottom:1.4cqw;left:50%;transform:translateX(-50%);display:flex;gap:.7cqw;z-index:25;pointer-events:none}
-#dots i{width:.9cqw;height:.9cqw;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 .3cqw rgba(0,0,0,.4)}
-#dots i.on{background:#fff}
 
 /* kontroller: fare oynayınca görünür */
 .ctl{position:absolute;z-index:40;opacity:0;transition:opacity .4s;border:none;cursor:pointer;font-family:inherit}

@@ -156,12 +156,11 @@ class Scene{
 }
 
 /* ---- sayfa yönetimi: adımlar ve sayfalar arası geçiş ---- */
-const dots=document.getElementById('dots'),notes=document.getElementById('notes'),backdrop=document.getElementById('backdrop');
+const notes=document.getElementById('notes'),backdrop=document.getElementById('backdrop');
 let sahne=null,seq=[],step=0,gidiyor=false;
 function git(n){if(gidiyor||n<1||n>SAYFALAR.length)return;gidiyor=true;sounds.stopAll();location.href=SAYFALAR[n-1]}
 function bastan(){gidiyor=true;sounds.stopAll();history.replaceState(null,'',location.pathname);location.reload()}
-function render(){dots.innerHTML=seq.length?seq.map((_,i)=>`<i class="${i<step?'on':''}"></i>`).join(''):'';
-  history.replaceState(null,'',step?'#'+step:location.pathname)}
+function render(){history.replaceState(null,'',step?'#'+step:location.pathname)}
 function check(){assert(step>=0&&step<=seq.length,`adım aralık dışında (${step}/${seq.length})`)}
 // İleri: adım sırasını izler (fotoğraf/video aç ya da sahnenin hikâye adımı); adımlar bitince sonraki sayfa
 function next(){if(!sahne||gidiyor)return;
@@ -205,7 +204,6 @@ stage.addEventListener('pointerdown',e=>{lastPtr=e.pointerType;if(e.pointerType!
 stage.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2&&Date.now()-sw.t<800){swUsed=true;dx<0?next():prev()}sw=null});
 stage.addEventListener('click',e=>{if(!sahne||e.target.closest('#notes'))return;if(swUsed){swUsed=false;return}
-  if(e.target.closest('.mapbtn')&&sahne.replay){sahne.replay();return}
   if(lastPtr!=='mouse'){e.clientX>innerWidth*.35?next():prev();return}
   if(sahne.tiklaBaslat&&sahne.tiklaBaslat()){next();return}
   const t=e.target.closest('[data-photo]');if(t)showPhoto(t.dataset.photo)});

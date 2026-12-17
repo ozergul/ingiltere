@@ -2,13 +2,15 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/ortak.css">
+<style>html,body{background:#1d3b5c}</style>
+<link rel="stylesheet" href="css/ortak.css">
 <title>2. Bayrak</title>
 </head>
-<body class="sayfa">
-<div id="stage">
+<body data-sayfa="2">
+<div id="backdrop" style="background:linear-gradient(#2E9BEA,#BFE8FF 70%,#6DB844 70%)"></div>
+<div id="viewport"><div id="stage">
 <!-- Bayrak: İngiltere bayrağı dalgalanıyor -->
 <section class="slide active" id="s-flag" data-backdrop="linear-gradient(#2E9BEA,#BFE8FF 70%,#6DB844 70%)">
   <div class="scene" style="background:radial-gradient(circle at 50% 37%,#E8F7FF 0%,#9AD7FB 30%,#3FA4EE 70%,#2B8FDD 100%)"></div>
@@ -16,9 +18,9 @@
   <div class="cloud" data-cloud style="top:9%;width:11cqw"></div>
   <div class="cloud" data-cloud style="top:24%;width:7cqw"></div>
   <div class="bunting"></div>
-  <img src="../canva/bigben.png" alt="" style="width:4.2cqw;left:8%;bottom:24%;filter:brightness(0) invert(1) opacity(.55)">
-  <img src="../canva/towerbridge.png" alt="" style="width:24cqw;left:68%;bottom:23.5%;filter:brightness(0) invert(1) opacity(.5)">
-  <img src="../canva/londoneye.png" alt="" style="width:13cqw;left:85%;bottom:24%;filter:brightness(0) invert(1) opacity(.45)">
+  <img src="canva/bigben.png" alt="" style="width:4.2cqw;left:8%;bottom:24%;filter:brightness(0) invert(1) opacity(.55)">
+  <img src="canva/towerbridge.png" alt="" style="width:24cqw;left:68%;bottom:23.5%;filter:brightness(0) invert(1) opacity(.5)">
+  <img src="canva/londoneye.png" alt="" style="width:13cqw;left:85%;bottom:24%;filter:brightness(0) invert(1) opacity(.45)">
   <svg class="scene" viewBox="0 0 1600 900">
     <path d="M0 700 Q300 650 650 690 T1250 670 T1600 680 L1600 900 L0 900Z" fill="#8ED25E"/>
     <g fill="#4E9A35"><circle cx="60" cy="742" r="34"/><circle cx="120" cy="736" r="40"/><circle cx="1480" cy="728" r="40"/><circle cx="1545" cy="734" r="34"/><circle cx="300" cy="770" r="26"/><circle cx="1260" cy="762" r="28"/></g>
@@ -31,15 +33,22 @@
     <circle cx="394" cy="104" r="18" fill="#FFC93C"/><circle cx="388" cy="98" r="6" fill="#fff" opacity=".7"/>
   </svg>
   <svg class="balloon b1" viewBox="0 0 100 160" style="position:absolute;left:10%;top:30%;width:5.5cqw;overflow:visible"><defs><clipPath id="bcb1"><path d="M50 2 C80 2 98 26 98 52 C98 80 70 96 58 108 L42 108 C30 96 2 80 2 52 C2 26 20 2 50 2Z"/></clipPath></defs><path d="M50 2 C80 2 98 26 98 52 C98 80 70 96 58 108 L42 108 C30 96 2 80 2 52 C2 26 20 2 50 2Z" fill="#C8102E"/><g clip-path="url(#bcb1)"><path d="M30 6 Q6 50 38 96" stroke="#fff" stroke-width="9" fill="none"/><path d="M40 6 Q28 50 44 96" stroke="#fff" stroke-width="9" fill="none"/><path d="M50 6 Q50 50 50 96" stroke="#fff" stroke-width="9" fill="none"/><path d="M60 6 Q72 50 56 96" stroke="#fff" stroke-width="9" fill="none"/><path d="M70 6 Q94 50 62 96" stroke="#fff" stroke-width="9" fill="none"/></g><path d="M50 2 C80 2 98 26 98 52 C98 80 70 96 58 108 L42 108 C30 96 2 80 2 52 C2 26 20 2 50 2Z" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2"/><path d="M43 108 L40 128 M57 108 L60 128" stroke="#6b4f2a" stroke-width="2"/><rect x="38" y="127" width="24" height="18" rx="3" fill="#A0522D"/><ellipse cx="30" cy="34" rx="8" ry="14" fill="#fff" opacity=".35" transform="rotate(20 30 34)"/></svg><svg class="balloon b2" viewBox="0 0 100 160" style="position:absolute;left:80%;top:12%;width:4.2cqw;overflow:visible"><defs><clipPath id="bcb2"><path d="M50 2 C80 2 98 26 98 52 C98 80 70 96 58 108 L42 108 C30 96 2 80 2 52 C2 26 20 2 50 2Z"/></clipPath></defs><path d="M50 2 C80 2 98 26 98 52 C98 80 70 96 58 108 L42 108 C30 96 2 80 2 52 C2 26 20 2 50 2Z" fill="#fff"/><g clip-path="url(#bcb2)"><path d="M30 6 Q6 50 38 96" stroke="#C8102E" stroke-width="9" fill="none"/><path d="M40 6 Q28 50 44 96" stroke="#C8102E" stroke-width="9" fill="none"/><path d="M50 6 Q50 50 50 96" stroke="#C8102E" stroke-width="9" fill="none"/><path d="M60 6 Q72 50 56 96" stroke="#C8102E" stroke-width="9" fill="none"/><path d="M70 6 Q94 50 62 96" stroke="#C8102E" stroke-width="9" fill="none"/></g><path d="M50 2 C80 2 98 26 98 52 C98 80 70 96 58 108 L42 108 C30 96 2 80 2 52 C2 26 20 2 50 2Z" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2"/><path d="M43 108 L40 128 M57 108 L60 128" stroke="#6b4f2a" stroke-width="2"/><rect x="38" y="127" width="24" height="18" rx="3" fill="#A0522D"/><ellipse cx="30" cy="34" rx="8" ry="14" fill="#fff" opacity=".35" transform="rotate(20 30 34)"/></svg><svg class="balloon b3" viewBox="0 0 100 160" style="position:absolute;left:62%;top:48%;width:3.4cqw;overflow:visible"><defs><clipPath id="bcb3"><path d="M50 2 C80 2 98 26 98 52 C98 80 70 96 58 108 L42 108 C30 96 2 80 2 52 C2 26 20 2 50 2Z"/></clipPath></defs><path d="M50 2 C80 2 98 26 98 52 C98 80 70 96 58 108 L42 108 C30 96 2 80 2 52 C2 26 20 2 50 2Z" fill="#1D4E89"/><g clip-path="url(#bcb3)"><path d="M30 6 Q6 50 38 96" stroke="#fff" stroke-width="9" fill="none"/><path d="M40 6 Q28 50 44 96" stroke="#fff" stroke-width="9" fill="none"/><path d="M50 6 Q50 50 50 96" stroke="#fff" stroke-width="9" fill="none"/><path d="M60 6 Q72 50 56 96" stroke="#fff" stroke-width="9" fill="none"/><path d="M70 6 Q94 50 62 96" stroke="#fff" stroke-width="9" fill="none"/></g><path d="M50 2 C80 2 98 26 98 52 C98 80 70 96 58 108 L42 108 C30 96 2 80 2 52 C2 26 20 2 50 2Z" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2"/><path d="M43 108 L40 128 M57 108 L60 128" stroke="#6b4f2a" stroke-width="2"/><rect x="38" y="127" width="24" height="18" rx="3" fill="#A0522D"/><ellipse cx="30" cy="34" rx="8" ry="14" fill="#fff" opacity=".35" transform="rotate(20 30 34)"/></svg>
-  <img class="shadow fguard fg1" src="../canva/guard.png" alt="" style="width:7.5cqw;left:6%;bottom:3%">
-  <img class="shadow fguard fg2" src="../canva/guard.png" alt="" style="width:7.5cqw;left:84%;bottom:3%">
+  <img class="shadow fguard fg1" src="canva/guard.png" alt="" style="width:7.5cqw;left:6%;bottom:3%">
+  <img class="shadow fguard fg2" src="canva/guard.png" alt="" style="width:7.5cqw;left:84%;bottom:3%">
   <div class="floaters abs" style="inset:0;pointer-events:none"></div>
   <div class="wflag" style="left:25%;top:14%;width:50cqw;height:30cqw"></div>
 </section>
 <canvas id="confetti"></canvas>
-</div>
-<script src="../lib/gsap.min.js"></script>
-<script src="../js/sayfa.js"></script>
+<div id="dots"></div>
+<div id="notes"></div>
+</div></div>
+<!-- gerçek fotoğraf / video: sahneden bağımsız, tüm pencereyi kullanır (oran korunur) -->
+<div id="photo"><div class="dim"></div><div class="frame"><img alt=""><video muted playsinline preload="metadata"></video></div></div>
+<div id="printNotes"></div>
+<div id="rotate"><div><span class="ic">📱</span>Daha iyi görmek için telefonu yan çevirin.<br><small style="opacity:.7">Dik devam etmek için dokunun</small></div></div>
+<script src="lib/gsap.min.js"></script>
+<script src="js/notlar.js"></script>
+<script src="js/ortak.js"></script>
 <script>
 class FlagScene extends Scene{
   static id='s-flag';

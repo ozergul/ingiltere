@@ -2,13 +2,15 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/ortak.css">
+<style>html,body{background:#1d3b5c}</style>
+<link rel="stylesheet" href="css/ortak.css">
 <title>20. Goodbye</title>
 </head>
-<body class="sayfa">
-<div id="stage">
+<body data-sayfa="20">
+<div id="backdrop" style="background:linear-gradient(#FF8A65,#FFC48C 60%,#3B2A55 60%)"></div>
+<div id="viewport"><div id="stage">
 <!-- 11. Goodbye -->
 <section class="slide active" id="s-bye" data-backdrop="linear-gradient(#FF8A65,#FFC48C 60%,#3B2A55 60%)">
   <div class="scene" style="background:linear-gradient(#FF7E5F 0%,#FFB88C 50%,#FFE3B3 80%)"></div>
@@ -16,17 +18,24 @@
     <circle class="sunset" cx="800" cy="640" r="150" fill="#FFE07A" opacity=".9"/>
     <path d="M0 900 L0 650 L120 650 L120 600 L200 600 L200 640 L300 640 L300 560 L360 560 L360 640 L470 640 L470 590 Q520 520 570 590 L570 640 L700 640 L700 610 L820 610 L820 660 L940 660 L940 590 L1000 590 L1000 650 L1120 650 L1120 600 L1180 600 L1180 650 L1300 650 L1300 620 L1600 620 L1600 900 Z" fill="#3B2A55"/>
   </svg>
-  <img src="../canva/bigben.png" alt="" style="width:7cqw;left:13%;bottom:14%;filter:brightness(0) saturate(0) opacity(.75)">
-  <img src="../canva/londoneye.png" alt="" style="width:20cqw;left:70%;bottom:14%;filter:brightness(0) saturate(0) opacity(.6)">
+  <img src="canva/bigben.png" alt="" style="width:7cqw;left:13%;bottom:14%;filter:brightness(0) saturate(0) opacity(.75)">
+  <img src="canva/londoneye.png" alt="" style="width:20cqw;left:70%;bottom:14%;filter:brightness(0) saturate(0) opacity(.6)">
   <div class="abs" style="left:0;right:0;bottom:0;height:15%;background:#2C1F42"></div>
-  <img class="shadow plane-out" src="../canva/plane.png" alt="" style="width:20cqw;left:20%;top:40%">
+  <img class="shadow plane-out" src="canva/plane.png" alt="" style="width:20cqw;left:20%;top:40%">
   <div class="abs waves-emoji" style="left:0;right:0;bottom:2%;display:flex;justify-content:center;gap:8cqw;font-size:7cqw">
     <span>👋</span><span>👋</span><span>👋</span></div>
 </section>
 <canvas id="confetti"></canvas>
-</div>
-<script src="../lib/gsap.min.js"></script>
-<script src="../js/sayfa.js"></script>
+<div id="dots"></div>
+<div id="notes"></div>
+</div></div>
+<!-- gerçek fotoğraf / video: sahneden bağımsız, tüm pencereyi kullanır (oran korunur) -->
+<div id="photo"><div class="dim"></div><div class="frame"><img alt=""><video muted playsinline preload="metadata"></video></div></div>
+<div id="printNotes"></div>
+<div id="rotate"><div><span class="ic">📱</span>Daha iyi görmek için telefonu yan çevirin.<br><small style="opacity:.7">Dik devam etmek için dokunun</small></div></div>
+<script src="lib/gsap.min.js"></script>
+<script src="js/notlar.js"></script>
+<script src="js/ortak.js"></script>
 <script>
 class ByeScene extends Scene{
   static id='s-bye';

@@ -7,7 +7,7 @@ const html=`<section class="slide active quiz" data-backdrop="radial-gradient(#F
   <div class="qcard q3" style="left:4%"><img src="canva/bigben.png" alt=""></div>
   <div class="qcard q3" style="left:36%"><img src="canva/towerbridge.png" alt=""></div>
   <div class="qcard q3 right" style="left:68%"><img src="canva/palace.png" alt=""></div>
-  <div class="qbadge">?</div>
+  <h1 class="baslik soru">Kral nerede yaşıyor?</h1>
 </section>`;
 
 function SoruSaray(props){return h(Slayt,{...props,html,Sahne:QuizScene})}

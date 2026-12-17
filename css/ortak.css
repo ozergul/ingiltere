@@ -157,3 +157,6 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;heig
 
 /* her ekran bileşeninin kökü */
 #uygulama,.ekran{position:absolute;inset:0}
+
+/* soru ekranları: soru, bayrak süsünün altında ortada */
+.baslik.soru{left:50%;top:8.5%;translate:-50% 0;font-size:4.8cqw}

@@ -7,7 +7,7 @@ const html=`<section class="slide active quiz" data-backdrop="radial-gradient(#F
   <div class="qcard q3" style="left:4%"><img src="canva/pizza.png" alt=""></div>
   <div class="qcard q3" style="left:36%"><img src="canva/simit.png" alt=""></div>
   <div class="qcard q3 right" style="left:68%"><img src="canva/fishchips.png" alt=""></div>
-  <div class="qbadge">?</div>
+  <h1 class="baslik soru">Meşhur yemekleri hangisi?</h1>
 </section>`;
 
 function SoruYemek(props){return h(Slayt,{...props,html,Sahne:QuizScene})}

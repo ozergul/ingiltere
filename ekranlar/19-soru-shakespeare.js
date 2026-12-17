@@ -7,7 +7,7 @@ const html=`<!-- 19. Hangisi? Shakespeare hangisi -->
   <div class="bunting"></div>
   <div class="qcard q3" style="left:16%;width:29cqw;height:37cqw;top:20%"><img src="foto/einstein.jpg" alt="" style="max-width:90%;max-height:90%;border-radius:1cqw"></div>
   <div class="qcard q3 right" style="left:55%;width:29cqw;height:37cqw;top:20%"><img src="foto/shakespeare.jpg" alt="" style="max-width:90%;max-height:90%;border-radius:1cqw"></div>
-  <div class="qbadge">?</div>
+  <h1 class="baslik soru">Shakespeare hangisi?</h1>
 </section>`;
 
 function SoruShakespeare(props){return h(Slayt,{...props,html,Sahne:QuizScene})}
